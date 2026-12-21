@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { App } from '../../src/App';
 import { routeStubs } from '../../src/routes';
+import { headingFor } from '../headings';
 
 function renderAt(path: string) {
   return render(
@@ -15,7 +16,7 @@ function renderAt(path: string) {
 
 const samplePath = (path: string) =>
   path
-    .replace(':n', '5')
+    .replace(':n', '1')
     .replace(':date', '2027-03-01')
     .replace(':kind', 'practice')
     .replace(':id', 'goliath');
@@ -46,9 +47,11 @@ describe('routes', () => {
     ]);
   });
 
-  it.each(routeStubs)('renders $path', ({ path, screen: name }) => {
+  it.each(routeStubs)('renders $path', async ({ path, screen: name }) => {
     renderAt(samplePath(path));
-    expect(screen.getByRole('heading', { level: 1, name })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: headingFor(path, name) }),
+    ).toBeInTheDocument();
   });
 
   it('redirects /reset to SOS', () => {

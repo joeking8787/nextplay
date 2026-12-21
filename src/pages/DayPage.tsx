@@ -1,0 +1,205 @@
+import { useState } from 'react';
+import { Link, Navigate, useParams } from 'react-router';
+
+import { BackButton } from '../components/Chrome';
+import { TruthCard, VerseCard } from '../components/Cards';
+import ui from '../components/ui.module.css';
+import { VideoTile } from '../components/VideoTile';
+import { config } from '../content/load';
+import type { InspirationDay, ScriptureDay } from '../content/schema';
+import { todayKey } from '../lib/dates';
+import { addEntry, saveDayAnswer } from '../lib/journal';
+import { dayKeyFor, getDay, lastOpenableDay } from '../lib/phase1';
+import { useOnline } from '../lib/useAsync';
+import { useSettings } from '../lib/useSettings';
+
+export function DayPage() {
+  const n = Number(useParams().n);
+  const day = getDay(n);
+  const settings = useSettings();
+  if (!day) return <Navigate to="/days" replace />;
+  if (!settings) return null; // never flash a day that is still locked
+  if (n > lastOpenableDay(settings, todayKey())) return <Navigate to="/days" replace />;
+  return day.type === 'inspiration' ? <Inspiration day={day} /> : <Scripture day={day} />;
+}
+
+function Header({ day, pill }: { day: InspirationDay | ScriptureDay; pill?: string }) {
+  return (
+    <>
+      <div className={ui.topBar}>
+        <BackButton to="/" />
+        {pill && <span className={ui.pill}>{pill}</span>}
+      </div>
+      <p className={ui.kicker}>
+        {day.kicker} · Day {day.day} · {day.minutes} min
+      </p>
+      <h1 className={ui.title}>{day.title}</h1>
+    </>
+  );
+}
+
+function Inspiration({ day }: { day: InspirationDay }) {
+  const online = useOnline();
+  const [answer, setAnswer] = useState<string>();
+  const [sheet, setSheet] = useState(false);
+  const pill = !day.clip.reviewed ? 'Clip coming soon' : !online ? 'Needs internet' : undefined;
+  return (
+    <main className={ui.page}>
+      <Header day={day} pill={pill} />
+      <VideoTile clip={day.clip} title={day.clipTitle} />
+      <div>
+        <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 700 }}>
+          {day.clipTitle}
+        </p>
+        <p className={ui.muted} style={{ color: 'var(--muted-2)' }}>
+          {day.story}
+        </p>
+      </div>
+      <section className={ui.card} aria-label="Question">
+        <p className={ui.cardText} style={{ fontWeight: 600, fontSize: 15 }}>
+          {day.question.prompt}
+        </p>
+        {day.question.options.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            className={ui.option}
+            aria-pressed={answer === o.id}
+            onClick={() => setAnswer(o.id)}
+          >
+            {o.text}
+          </button>
+        ))}
+      </section>
+      <TruthCard sourceId={dayKeyFor(day.day)} {...day.truth} />
+      <div className={ui.btnRow}>
+        <button type="button" className={ui.btn} onClick={() => setSheet(true)}>
+          Write a line
+        </button>
+        <Link to={`/day/${day.day}/reset`} className={ui.btnPrimary}>
+          Next play
+        </Link>
+      </div>
+      {sheet && <WriteLineSheet day={day} onClose={() => setSheet(false)} />}
+    </main>
+  );
+}
+
+function WriteLineSheet({ day, onClose }: { day: InspirationDay; onClose: () => void }) {
+  const [text, setText] = useState('');
+  const [saved, setSaved] = useState(false);
+  const save = async () => {
+    if (!text.trim()) return;
+    await addEntry({
+      dayKey: dayKeyFor(day.day),
+      date: todayKey(),
+      type: 'inspiration',
+      prompt: day.journalPrompt,
+      text: text.trim().slice(0, 2000),
+      lionBear: false,
+    });
+    setSaved(true);
+  };
+  return (
+    <div className={ui.sheetBackdrop} onClick={onClose}>
+      <div
+        className={ui.sheet}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Write a line"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <label htmlFor="line" className={ui.cardText} style={{ fontWeight: 700 }}>
+          {day.journalPrompt}
+        </label>
+        <input
+          id="line"
+          className={ui.input}
+          value={text}
+          maxLength={2000}
+          autoFocus
+          onChange={(e) => {
+            setText(e.target.value);
+            setSaved(false);
+          }}
+        />
+        {saved && <p className={ui.saved}>{config.copy.journalPrivacy}</p>}
+        <div className={ui.btnRow}>
+          <button type="button" className={ui.btn} onClick={onClose}>
+            Close
+          </button>
+          <button type="button" className={ui.btnPrimary} onClick={() => void save()}>
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Scripture({ day }: { day: ScriptureDay }) {
+  const [choice, setChoice] = useState<string>();
+  const [text, setText] = useState('');
+  const [saved, setSaved] = useState(false);
+  const save = async () => {
+    if (!choice && !text.trim()) return;
+    await saveDayAnswer({
+      dayKey: dayKeyFor(day.day),
+      date: todayKey(),
+      type: 'scripture',
+      prompt: day.prompt,
+      choice,
+      text: text.trim() ? text.trim().slice(0, 2000) : undefined,
+      lionBear: false,
+    });
+    setSaved(true);
+  };
+  return (
+    <main className={ui.page}>
+      <Header day={day} />
+      <VerseCard sourceId={dayKeyFor(day.day)} verseRef={day.verse.ref} text={day.verse.text} />
+      <p className={ui.muted} style={{ fontSize: 15, color: 'var(--muted-2)' }}>
+        <b style={{ color: 'var(--ink)' }}>In plain words:</b> {day.plainWords}
+      </p>
+      <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 700 }}>
+        {day.prompt}
+      </p>
+      {day.quickTaps.map((t) => (
+        <button
+          key={t}
+          type="button"
+          className={ui.option}
+          aria-pressed={choice === t}
+          onClick={() => {
+            setChoice(choice === t ? undefined : t);
+            setSaved(false);
+          }}
+        >
+          {t}
+        </button>
+      ))}
+      <label htmlFor="own" className={ui.muted}>
+        Or say it in your own words
+      </label>
+      <input
+        id="own"
+        className={ui.input}
+        value={text}
+        maxLength={2000}
+        onChange={(e) => {
+          setText(e.target.value);
+          setSaved(false);
+        }}
+      />
+      {saved && <p className={ui.saved}>{config.copy.journalPrivacy}</p>}
+      <div className={ui.btnRow}>
+        <button type="button" className={ui.btn} onClick={() => void save()}>
+          Save
+        </button>
+        <Link to={`/day/${day.day}/reset`} className={ui.btnPrimary}>
+          Next play
+        </Link>
+      </div>
+    </main>
+  );
+}
