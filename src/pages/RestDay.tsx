@@ -1,4 +1,4 @@
-// Season rest day (#/rest/:date): the Let God Speak template from phase2.restDays, kept cards first.
+// Season rest day (#/rest/:date): the Hear God Speak template from phase2.restDays, kept cards first.
 import { Navigate, useParams } from 'react-router';
 
 import { BackButton } from '../components/Chrome';

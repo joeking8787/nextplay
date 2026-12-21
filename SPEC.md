@@ -60,7 +60,7 @@ Every routine in the app, from a Phase 1 morning to a grading-game Sunday, is ma
 
 | Moment | When | Building blocks | Length |
 | --- | --- | --- | --- |
-| **Inspire** | Before the day | Chosen line → the day's page (Inspired by Others or Let God Speak) → one reset rep | 2–4 min |
+| **Inspire** | Before the day | Chosen line → the day's page (Inspired by Others or Hear God Speak) → one reset rep | 2–4 min |
 | **Lock in** | Before a hard thing: practice, a game, a test, between tournament games | Pick **one controllable** → set a **Goliath-rep target** → read **one play card** → one reset rep | 2–3 min (practice, test); 8–10 min (game) |
 | **Reflect** | After practice and games | How did it go → did I do my controllable → log reps against the target → one line (best rep) → breath prayer | 2 min (practice); 3–4 min (game) |
 
@@ -81,7 +81,7 @@ Rules for the engine:
 | --- | --- | --- |
 | `training` | Inspire (today's numbered day) + **Lock in** (before practice) + **Reflect** (after practice) | Short Inspire (Chosen line + kept verse card, 1 min) + Lock in (2–3 min) + Reflect (2 min) |
 | `game` | Not used in Phase 1 (grading starts after Day 28) | Short Inspire + **game Lock in** (8–10 min) + game Reflect, unlocked **2 hours after tip-off** + Huddle on Sunday evening |
-| `rest` | Inspire only (today's numbered day) | A "Let God Speak" page (reuses the Phase 1 scripture template) |
+| `rest` | Inspire only (today's numbered day) | A "Hear God Speak" page (reuses the Phase 1 scripture template) |
 | `huddle` | Sunday evening overlay, from Day 7 | Sunday evening overlay |
 
 `training` days are the configured `trainingDays` on or after `preseasonStart`. Before `preseasonStart`, every Phase 1 day is a rest day (Inspire only).
@@ -115,7 +115,7 @@ Alternative: a 40-day version (Goliath taunted Israel for 40 days, 1 Samuel 17:1
 | Type | Days | Purpose |
 | --- | --- | --- |
 | `inspiration`: "Inspired by Others" | Odd days (1, 3 … 27): 14 days | A real story on video, a "what did they do next?" question, a truth card |
-| `scripture`: "Let God Speak" | Even days (2, 4 … 28): 14 days | A verse, a plain-words line, one prompt, a quick journal |
+| `scripture`: "Hear God Speak" | Even days (2, 4 … 28): 14 days | A verse, a plain-words line, one prompt, a quick journal |
 
 Every Inspire session ends with one **Ball it up · Blow it out · Next** rep (about 30 seconds), then the Done screen ("Stone gathered").
 
@@ -129,7 +129,7 @@ Begins automatically on `gradingStart` (default Sunday 28 February 2027). It is 
 | --- | --- | --- |
 | `training` | Configured training days (3 per week) | Short Inspire · **Lock in** (pre-practice, 2–3 min: one controllable plus a Goliath-rep target) · **Reflect** after practice (2 min) |
 | `game` | Configured game day (default Sunday) | Short Inspire · **Lock in** pre-game (8–10 min) · **Reflect** unlocked 2 hours after tip-off (tip-off time entered in Lock in or Settings; if none, 6 pm) · Huddle in the evening |
-| `rest` | All other days | A "Let God Speak" page (reuses the Phase 1 scripture template) |
+| `rest` | All other days | A "Hear God Speak" page (reuses the Phase 1 scripture template) |
 | `huddle` | Sunday evening (overlay, after 5 pm) | One family conversation question, answered face to face |
 
 Season content comes from `content/phase2.json` (verses for rest days, Huddle questions, game-day truth cards). Phase 1 days stay available to revisit in Days.
@@ -245,14 +245,14 @@ Today (Season mode)
   ├─ Lock in (pre-game, 8–10 min) → Lock in → Today
   ├─ Reflect (locked until 2 h after tip-off) → Reflect → Today
   ├─ Huddle card (Sunday evening) → Huddle → Today
-  ├─ Rest days: Let God Speak card → Day page
+  ├─ Rest days: Hear God Speak card → Day page
   ├─ Totals: Giants faced · Goliath reps
   └─ Reset now (bottom) → SOS
 
 Welcome back (3+ days away, once) → Today
 Days → 28 days by week; opened, today, locked; open any unlocked day; Season mode date
 Stones → Reset now · reset drill · play cards (Goliath, Next shot, Stuck question, his own) → play card · kept verse cards · lifetime totals
-Journal → all entries, newest first (Write a line, Let God Speak answers, Reflect best reps); filter Lion & bear; private
+Journal → all entries, newest first (Write a line, Hear God Speak answers, Reflect best reps); filter Lion & bear; private
 Settings (parent, PIN) → dates, training/game days, tip-off, preview any day, car-ride card, Huddle, export/import, reset app, About (version and Bible attribution)
 SOS → I'm good. Next play. (back) · Still rough → Rough day
 Rough day → What's still true → I'll go find Mum or Dad · I'm OK for now → Today
@@ -272,7 +272,7 @@ Hash-based (see ARCHITECTURE).
 | `#/day/:n` | Phase 1 day page (inspiration or scripture) |
 | `#/day/:n/reset` | Reset rep at the end of a session |
 | `#/day/:n/done` | Done ("Stone gathered") |
-| `#/rest/:date` | Season rest-day Let God Speak page |
+| `#/rest/:date` | Season rest-day Hear God Speak page |
 | `#/lockin/:kind` | Lock in, `kind` = `practice` \| `game` \| `test` |
 | `#/reflect/:kind` | Reflect, `kind` = `practice` \| `game` |
 | `#/sos` | SOS reset (no logging). `#/reset` redirects here |
@@ -288,7 +288,7 @@ Hash-based (see ARCHITECTURE).
 
 ### Screen list (matches the "Next Play app screens" mockup)
 
-Welcome · Parent setup · Athlete setup · Welcome back · Today (Phase 1) · Inspired by Others day · Let God Speak day · Reset rep · Done · Lock in · Play card (Goliath) · Reflect · Today (Season mode) · Days · Stones · Journal · Settings · SOS reset · Rough day · Parent car-ride card · Sunday Huddle.
+Welcome · Parent setup · Athlete setup · Welcome back · Today (Phase 1) · Inspired by Others day · Hear God Speak day · Reset rep · Done · Lock in · Play card (Goliath) · Reflect · Today (Season mode) · Days · Stones · Journal · Settings · SOS reset · Rough day · Parent car-ride card · Sunday Huddle.
 
 ## 7. Page templates
 
@@ -305,10 +305,10 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 7. Truth card (blue): a "Chosen" line, a short BSB excerpt of the verse in italics, and the reference with `· BSB`, with **Keep card**
 8. Buttons: **Write a line** (opens a one-line journal sheet) · **Next play** (primary → reset rep)
 
-### Let God Speak (`scripture`)
+### Hear God Speak (`scripture`)
 
 1. Top bar: back button
-2. Kicker: `Let God Speak · Day 6 · 2 min`
+2. Kicker: `Hear God Speak · Day 6 · 2 min`
 3. Title (condensed caps)
 4. Verse card (white, large text): the full BSB text, then the reference and `· BSB`, and **Keep card**
 5. "In plain words" line
@@ -342,7 +342,7 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 ### Scripture text
 
 - **Translation:** the Berean Standard Bible (BSB) everywhere. It was dedicated to the public domain on 30 April 2023, so the exact text can live in this public repo. Do not mix in other translations; most modern ones (NIV, ESV, NLT, The Message) are copyrighted.
-- **Where the text lives:** only in `content/*.json` (`verse.text` on Let God Speak pages and rest days, `verseText` on truth and game-day cards). Components never contain verse text.
+- **Where the text lives:** only in `content/*.json` (`verse.text` on Hear God Speak pages and rest days, `verseText` on truth and game-day cards). Components never contain verse text.
 - **Exact wording:** text is copied character for character from the BSB, including its curly quotes and capitalised LORD. Multi-verse passages are the verses joined with a single space. Psalm headings are not shown; where a verse starts with one, the card uses an excerpt.
 - **Excerpts:** a card may show `excerpt` / `verseExcerpt` instead of the whole passage. It must be an exact substring of the BSB text (checked by `npm run content:check`). Show `…` before it when words come before it in the passage, and after it when words (not just punctuation) follow.
 - **Labels:** every verse shows its reference and `· BSB`.

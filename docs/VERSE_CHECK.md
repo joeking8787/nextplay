@@ -8,30 +8,30 @@ Checked on 21 December 2026. Every reference in the content files and the mockup
 
 | Reference | Where used | Result |
 | --- | --- | --- |
-| 1 Samuel 16:7 | Phase 1 Day 1 (truth card); Phase 1 Day 2 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 16:7 | Phase 1 Day 1 (truth card); Phase 1 Day 2 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Ephesians 2:10 | Phase 1 Day 3 (truth card) | Text filled from BSB (was blank, WEB) |
-| 1 Samuel 16:11-13 | Phase 1 Day 4 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 16:11-13 | Phase 1 Day 4 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Jeremiah 1:7 | Phase 1 Day 5 (truth card) | Text filled from BSB (was blank, WEB) |
-| Psalm 139:13-14 | Phase 1 Day 6 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| Psalm 139:13-14 | Phase 1 Day 6 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Matthew 7:24-25 | Phase 1 Day 7 (truth card) | Text filled from BSB (was blank, WEB) |
-| 1 Samuel 17:8-11 | Phase 1 Day 8 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 17:8-11 | Phase 1 Day 8 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | 1 Corinthians 1:27 | Phase 1 Day 9 (truth card) | Text filled from BSB (was blank, WEB) |
-| 1 Samuel 17:16 | Phase 1 Day 10 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 17:16 | Phase 1 Day 10 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Isaiah 41:10 | Phase 1 Day 11 (truth card) | Text filled from BSB (was blank, WEB) |
-| 1 Samuel 17:34-37 | Phase 1 Day 12 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 17:34-37 | Phase 1 Day 12 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | 1 Samuel 17:32 | Phase 1 Day 13 (truth card) | Text filled from BSB (was blank, WEB) |
-| 1 Samuel 17:38-40 | Phase 1 Day 14 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
-| 2 Timothy 1:7 | Phase 1 Day 15 (truth card); Phase 1 Day 20 (Let God Speak verse card); Season game-day card game-03 | Text filled from BSB (was blank, WEB); mockup Let God Speak screen had WEB wording, replaced with BSB |
-| Proverbs 24:16 | Phase 1 Day 16 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 17:38-40 | Phase 1 Day 14 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 2 Timothy 1:7 | Phase 1 Day 15 (truth card); Phase 1 Day 20 (Hear God Speak verse card); Season game-day card game-03 | Text filled from BSB (was blank, WEB); mockup Hear God Speak screen had WEB wording, replaced with BSB |
+| Proverbs 24:16 | Phase 1 Day 16 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Colossians 3:23 | Phase 1 Day 17 (truth card); Season game-day card game-02 | Text filled from BSB (was blank, WEB) |
-| Lamentations 3:22-23 | Phase 1 Day 18 (Let God Speak verse card); Rough day rough-04 | Text filled from BSB (was blank, WEB) |
+| Lamentations 3:22-23 | Phase 1 Day 18 (Hear God Speak verse card); Rough day rough-04 | Text filled from BSB (was blank, WEB) |
 | Nehemiah 8:10 | Phase 1 Day 19 (truth card) | Text filled from BSB (was blank, WEB); BSB excerpt added to the truth card on the Smile at the Giant screen |
 | 1 Samuel 17:39-40 | Phase 1 Day 21 (truth card) | Text filled from BSB (was blank, WEB) |
-| 1 Samuel 17:45-47 | Phase 1 Day 22 (Let God Speak verse card) | Text filled from BSB (was blank, WEB); note: verse 46 is graphic (see CONTENT_REVIEW) |
-| Philippians 4:11-13 | Phase 1 Day 23 (truth card); Phase 1 Day 28 (Let God Speak verse card); Season game-day card game-05 | Text filled from BSB (was blank, WEB) |
-| 2 Corinthians 12:9-10 | Phase 1 Day 24 (Let God Speak verse card); Rough day rough-06 | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 17:45-47 | Phase 1 Day 22 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB); note: verse 46 is graphic (see CONTENT_REVIEW) |
+| Philippians 4:11-13 | Phase 1 Day 23 (truth card); Phase 1 Day 28 (Hear God Speak verse card); Season game-day card game-05 | Text filled from BSB (was blank, WEB) |
+| 2 Corinthians 12:9-10 | Phase 1 Day 24 (Hear God Speak verse card); Rough day rough-06 | Text filled from BSB (was blank, WEB) |
 | 1 Samuel 17:47 | Phase 1 Day 25 (truth card); Season game-day card game-01; Game Lock in closing card | Text filled from BSB (was blank, WEB) |
-| 1 Corinthians 1:27-29 | Phase 1 Day 26 (Let God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 1 Corinthians 1:27-29 | Phase 1 Day 26 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Romans 8:37-39 | Phase 1 Day 27 (truth card); Rough day rough-05 | Text filled from BSB (was blank, WEB) |
 | Joshua 1:9 | Season rest day rest-01; Season game-day card game-04 | New in this pack, BSB |
 | Isaiah 40:31 | Season rest day rest-02 | New in this pack, BSB |
@@ -88,7 +88,7 @@ These print a reference under our own words. They are not quotations, so they ca
 | 27 | Romans 8:37-39 | Truth line | Win or lose on Sunday, you walk off the court chosen. | Win or lose on Sunday, you walk off the court chosen. Nothing can separate you from God's love. |
 | 28 | Philippians 4:11-13 | In plain words | Paul learned to be content in good times and hard times. Christ's strength is for every outcome. | Paul learned to be content whatever happened, good times and hard times. Christ's strength is for every outcome. |
 
-Mockup: the Let God Speak screen's plain-words line now reads "God hasn't given you a spirit of fear." to match the BSB ("has not given us").
+Mockup: the Hear God Speak screen's plain-words line now reads "God hasn't given you a spirit of fear." to match the BSB ("has not given us").
 
 ## Attribution
 

@@ -30,7 +30,7 @@ Done when:
 
 - **M3-1 Today (Phase 1).** Chosen card, Inspire card, totals row, Rough day link, Reset now button, Welcome back (once after 3+ days away), "before start" countdown with Day 1 preview.
 - **M3-2 Inspired by Others page.** Screen 6 in `docs/DESIGN.md`: `VideoTile` click-to-load facade (`youtube-nocookie`, reviewed clips only, offline message), question card, truth card with BSB excerpt and Keep card, Write a line sheet.
-- **M3-3 Let God Speak page.** Screen 7: verse card, plain words, quick taps, text box, Save, Keep card.
+- **M3-3 Hear God Speak page.** Screen 7: verse card, plain words, quick taps, text box, Save, Keep card.
 - **M3-4 Reset rep and Done.** Screens 8 and 9. Breath ring 2 s / 4 s / 1 s, reduced-motion fallback with text cues. Done gathers the stone.
 - **M3-5 Days list.** Screen 14.
 - **M3-6 Journal.** Screen 16, filters All · Lion & bear · Kept cards.
@@ -72,7 +72,7 @@ Done when:
 
 - **M6-1 Season Today.** Screen 13: day-type line, short Inspire (kept card first, else `gameDayCards`), Lock in and Reflect cards by day type, totals Giants faced · Goliath reps.
 - **M6-2 Game day.** Game Lock in (imagery and battle card), tip-off entry, game Reflect unlocking 2 h after tip-off (default 18:00).
-- **M6-3 Rest days.** `#/rest/:date` using the Let God Speak template from `phase2.restDays`, kept cards first, rotation stored.
+- **M6-3 Rest days.** `#/rest/:date` using the Hear God Speak template from `phase2.restDays`, kept cards first, rotation stored.
 - **M6-4 Sunday Huddle.** Screen 21 as an overlay card on Sunday after `huddleFrom` (Phase 1 from Day 7, Season always); "We talked" closes it for the week; the question also shows on the car-ride card.
 - **M6-5 After the content runs out.** New-season dates in Settings restart the engine with his plays, kept cards and totals intact.
 

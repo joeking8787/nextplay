@@ -153,7 +153,7 @@ function Scripture({ day }: { day: ScriptureDay }) {
   );
 }
 
-/** The Let God Speak template: Phase 1 scripture days and Season rest days (SPEC §7). */
+/** The Hear God Speak template: Phase 1 scripture days and Season rest days (SPEC §7). */
 export function LetGodSpeak(p: {
   header: ReactNode;
   sourceId: string;

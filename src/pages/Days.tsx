@@ -28,7 +28,7 @@ export function Days() {
           {phase1.name}
           {current ? ` · Day ${current} of ${phase1.lengthDays}` : ''} · open any day
         </p>
-        <p className={ui.muted}>Story = Inspired by Others · Verse = Let God Speak</p>
+        <p className={ui.muted}>Story = Inspired by Others · Verse = Hear God Speak</p>
         {phase1.weeks.map((w) => (
           <section key={w.week} aria-label={`Week ${w.week}`} className={s.week}>
             <h2 className={s.weekTitle}>

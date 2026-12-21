@@ -11,7 +11,7 @@ Two kinds of data:
 All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shapes are used:
 
 ```ts
-// Full verse card (Let God Speak days, Season rest days)
+// Full verse card (Hear God Speak days, Season rest days)
 { ref: "2 Timothy 1:7", translation: "BSB", text: "For God has not given us a spirit of fear, but of power, love, and self-control.", excerpt?: "..." }
 
 // Card with our own words plus a verse (truth cards, game-day cards, rough-day cards, battle card)
@@ -58,7 +58,7 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
 
 ### `content/phase2.json` (Season mode, active in v1)
 
-`status: "active"`, `dayTypes` (which moments each day type shows), `shortInspire`, `restDays[]` (12 Let God Speak pages: `id`, `title`, `verse`, `plainWords`, `prompt`, `quickTaps`), `gameDayCards[]` (8 cards), `huddleQuestions[]` (12) and `rotation` notes.
+`status: "active"`, `dayTypes` (which moments each day type shows), `shortInspire`, `restDays[]` (12 Hear God Speak pages: `id`, `title`, `verse`, `plainWords`, `prompt`, `quickTaps`), `gameDayCards[]` (8 cards), `huddleQuestions[]` (12) and `rotation` notes.
 
 ### `content/moments.json`
 
