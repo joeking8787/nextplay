@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 
 // The CSP meta tag in index.html blocks inline scripts. The dev server needs an
 // inline script for React Fast Refresh, so strip the tag in `vite dev` only.
@@ -17,7 +18,47 @@ function stripCspInDev(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), stripCspInDev()],
+  plugins: [
+    react(),
+    stripCspInDev(),
+    VitePWA({
+      // External registerSW.js, so the CSP needs no inline script.
+      injectRegister: 'script',
+      registerType: 'autoUpdate',
+      strategies: 'generateSW',
+      // Icons are already matched by globPatterns below; don't list them twice.
+      includeManifestIcons: false,
+      manifest: {
+        name: 'Next Play',
+        short_name: 'Next Play',
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        theme_color: '#0369A1',
+        background_color: '#F0F8FF',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          {
+            src: 'icons/maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        // App shell: everything in dist/. Content JSON is bundled into the JS,
+        // so it is precached with it. No runtime caching: nothing is fetched.
+        globPatterns: ['**/*.{html,js,css,woff2,woff,png,svg}'],
+        navigateFallback: 'index.html',
+        cleanupOutdatedCaches: true,
+        // Take control on the first visit, so the app works offline straight away.
+        clientsClaim: true,
+        skipWaiting: true,
+      },
+    }),
+  ],
   build: {
     outDir: 'dist',
   },
