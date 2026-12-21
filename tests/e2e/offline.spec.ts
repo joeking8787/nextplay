@@ -23,7 +23,7 @@ test('loads in Airplane mode after one visit', async ({ page, context, browserNa
   for (const [hash, name] of [
     ['#/', 'Today'],
     ['#/stones/drill', 'Reset drill'],
-    ['#/sos', 'SOS reset'],
+    ['#/sos', 'Reset'],
   ] as const) {
     await page.goto(`./${hash}`);
     await page.reload();

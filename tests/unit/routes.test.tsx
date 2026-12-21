@@ -56,7 +56,7 @@ describe('routes', () => {
 
   it('redirects /reset to SOS', () => {
     renderAt('/reset');
-    expect(screen.getByRole('heading', { level: 1, name: 'SOS reset' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Reset' })).toBeInTheDocument();
   });
 
   it('sends unknown routes to Today', () => {

@@ -7,6 +7,12 @@ const built: Record<string, string> = {
   '/day/:n/done': 'STONE GATHERED',
   '/days': 'Days',
   '/journal': 'Journal',
+  '/sos': 'Reset',
+  '/reset': 'Reset',
+  '/rough': 'Rough day',
+  '/stones': 'My stones',
+  '/stones/drill': 'Reset drill',
+  '/stones/play/:id': 'GOLIATH play 01',
 };
 
 export function headingFor(path: string, stub: string): string {
