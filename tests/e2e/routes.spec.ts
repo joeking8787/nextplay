@@ -27,7 +27,13 @@ const paths: [string, string][] = [
 ];
 
 for (const [hash, stub] of paths) {
-  const name = headingFor(hash.slice(1).replace(/^\/day\/1/, '/day/:n'), stub);
+  const name = headingFor(
+    hash
+      .slice(1)
+      .replace(/^\/day\/1/, '/day/:n')
+      .replace('/play/goliath', '/play/:id'),
+    stub,
+  );
   test(`${hash} opens and survives a refresh`, async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {

@@ -4,9 +4,14 @@ import { Navigate, Route, Routes } from 'react-router';
 import { Days } from './pages/Days';
 import { DayPage } from './pages/DayPage';
 import { Done } from './pages/Done';
+import { Drill } from './pages/Drill';
 import { Journal } from './pages/Journal';
 import { Placeholder } from './pages/Placeholder';
+import { PlayCard } from './pages/PlayCard';
 import { ResetRep } from './pages/ResetRep';
+import { Rough } from './pages/Rough';
+import { Sos } from './pages/Sos';
+import { Stones } from './pages/Stones';
 import { Today } from './pages/Today';
 import { routeStubs } from './routes';
 
@@ -18,6 +23,11 @@ const built: Record<string, ReactElement> = {
   '/day/:n/done': <Done />,
   '/days': <Days />,
   '/journal': <Journal />,
+  '/sos': <Sos />,
+  '/rough': <Rough />,
+  '/stones': <Stones />,
+  '/stones/drill': <Drill />,
+  '/stones/play/:id': <PlayCard />,
 };
 
 export function App() {

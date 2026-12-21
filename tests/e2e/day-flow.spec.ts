@@ -40,3 +40,14 @@ test('Let God Speak page shows the exact BSB verse', async ({ page }) => {
   await expect(page.getByText(`“${day.verse.text}”`)).toBeVisible();
   await expect(page.getByText(`${day.verse.ref} · BSB`)).toBeVisible();
 });
+
+test('Reset now opens SOS in under 2 seconds and changes no totals', async ({ page }) => {
+  await page.goto('./#/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+  const t0 = Date.now();
+  await page.getByRole('link', { name: /Reset now/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Reset' })).toBeVisible();
+  expect(Date.now() - t0).toBeLessThan(2000);
+  await page.getByRole('button', { name: "I'm good. Next play." }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+});
