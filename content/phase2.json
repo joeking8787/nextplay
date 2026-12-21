@@ -1,0 +1,52 @@
+{
+  "id": "phase2",
+  "name": "SEASON MODE",
+  "status": "roadmap",
+  "about": "Starts on gradingStart. Each day is chosen by weekday: training days, game day, rest days, plus a Sunday evening family huddle.",
+  "dayTypes": {
+    "training": {
+      "title": "LOCK IN · PRACTICE",
+      "minutes": 3,
+      "steps": [
+        "Chosen line",
+        "Pick one controllable for practice (box-outs, talk on defence, sprint back, open shots taken)",
+        "Set a Goliath-rep target (for example: match up on the biggest player twice)",
+        "One Ball · Blow · Next rep",
+        "After practice (that evening): did I hit my focus? Goliath reps count; one thing I learnt"
+      ]
+    },
+    "game": {
+      "title": "LOCK IN · GAME DAY",
+      "minutes": 9,
+      "steps": [
+        "Chosen line",
+        "Pick three controllables",
+        "Read the Goliath and Next shot play cards",
+        "2-minute imagery: bigger defender, miss and recover, own highlight",
+        "Three Ball · Blow · Next reps",
+        "The battle is the LORD's",
+        "Post-game reflection unlocks postGameUnlockHours after tip-off: effort 1-5, controllables, Goliath reps, open shots taken, best rep, one gratitude"
+      ]
+    },
+    "rest": {
+      "title": "LET GOD SPEAK",
+      "minutes": 2,
+      "steps": [
+        "Reuse the Phase 1 scripture template with a new verse rotation (content to be written)"
+      ]
+    },
+    "huddle": {
+      "title": "FAMILY HUDDLE",
+      "minutes": 10,
+      "steps": [
+        "Shown on huddleDay evening as an overlay on Home",
+        "One question for a face-to-face family conversation; nothing is recorded in the app"
+      ]
+    }
+  },
+  "openQuestions": [
+    "Exact training days (set in Settings)",
+    "Game times, to time the Lock in reminder and the post-game unlock",
+    "Whether rest days reuse Phase 1 verses or get a new set"
+  ]
+}

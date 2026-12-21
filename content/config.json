@@ -1,0 +1,81 @@
+{
+  "appName": "NEXT PLAY",
+  "anchors": {
+    "preseasonStart": "2027-02-01",
+    "gradingStart": "2027-02-28"
+  },
+  "defaults": {
+    "phase1StartStrategy": "gradingStartMinusLength",
+    "phase1Start": null,
+    "trainingDays": [
+      "tue",
+      "thu",
+      "sat"
+    ],
+    "gameDay": "sun",
+    "huddleDay": "sun",
+    "postGameUnlockHours": 2
+  },
+  "resetCue": {
+    "name": "Ball it up · Blow it out · Next",
+    "short": "Ball · Blow · Next",
+    "steps": [
+      {
+        "id": "ball",
+        "label": "Ball it up",
+        "seconds": 2,
+        "instruction": "Grab a fistful of shorts in each hand and squeeze. Breathe in through your nose: one deep breath, then a short top-up."
+      },
+      {
+        "id": "blow",
+        "label": "Blow it out",
+        "seconds": 4,
+        "instruction": "Let go. Open your hands and brush them down your legs. Blow out slowly through your mouth, like through a straw."
+      },
+      {
+        "id": "next",
+        "label": "Next",
+        "seconds": 1,
+        "instruction": "Eyes on the rim. Say \"Next\"."
+      }
+    ],
+    "fistsCue": "Fists? Ball it up."
+  },
+  "copy": {
+    "welcomeBack": "Welcome back. Next play.",
+    "dayDone": "Stone gathered. Next play.",
+    "offlineClip": "You're offline. The story still counts; watch it later.",
+    "clipComingSoon": "Clip coming soon.",
+    "journalPrivacy": "Saved. Only you can see this."
+  },
+  "playCards": [
+    {
+      "id": "goliath",
+      "name": "GOLIATH",
+      "number": "01",
+      "if": "He's bigger, stronger or older and I think \"this is unfair\"…",
+      "say": "\"Good. Goliath rep. Win the contact.\"",
+      "do": [
+        "Get there first, before the contact",
+        "Hips low on the box-out",
+        "Use my speed: first step, sprint back"
+      ],
+      "truth": "God picked the smallest on purpose. David left Saul's armour behind and used his sling. Your speed is your sling. The battle is the LORD's.",
+      "verseRef": "1 Samuel 17:34-47"
+    },
+    {
+      "id": "next-shot",
+      "name": "NEXT SHOT",
+      "number": "02",
+      "if": "I miss an open shot and think \"let others shoot\"…",
+      "say": "\"Shooters shoot. Next one's going in.\"",
+      "do": [
+        "Ball it up, blow it out, next",
+        "Open in my range? Shoot. Every time.",
+        "Count open shots taken, not makes"
+      ],
+      "truth": "Your worth was never on the line. Take the next one.",
+      "verseRef": "Lamentations 3:22-23"
+    }
+  ]
+}

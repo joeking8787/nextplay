@@ -1,0 +1,890 @@
+{
+  "id": "phase1",
+  "name": "BUILDING YOUR SLINGSHOT",
+  "lengthDays": 28,
+  "about": "28 days alongside pre-season. Odd days: Inspired by Others. Even days: Let God Speak. Every day ends with one Ball · Blow · Next rep.",
+  "weeks": [
+    {
+      "week": 1,
+      "theme": "chosen",
+      "title": "CHOSEN",
+      "bigIdea": "God picked the youngest and smallest. Your worth is settled before you play."
+    },
+    {
+      "week": 2,
+      "theme": "giants",
+      "title": "GIANTS",
+      "bigIdea": "Name your giant. Fear is real, but it doesn't get the last word."
+    },
+    {
+      "week": 3,
+      "theme": "stones",
+      "title": "STONES",
+      "bigIdea": "Get ready: remember the lion and the bear, use your own tools, drill the reset."
+    },
+    {
+      "week": 4,
+      "theme": "battle",
+      "title": "THE BATTLE IS THE LORD'S",
+      "bigIdea": "Step out. Your effort is yours; the outcome is God's."
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "week": 1,
+      "theme": "chosen",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "CHOSEN, NOT IMPRESSIVE",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "2WDK6NCsxzo",
+        "sourceTitle": "[HD] Jeremy Lin - Identity",
+        "speaker": "Jeremy Lin",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Jeremy Lin: identity",
+      "story": "For years he tried to win over scouts and coaches. Then he decided he wasn't playing to impress anyone, but to glorify God.",
+      "question": {
+        "prompt": "When the scouts doubted him, what changed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He tried harder to impress them"
+          },
+          {
+            "id": "b",
+            "text": "He played for God, not for their approval"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Your worth doesn't come from who's watching. You're chosen.",
+        "verseRef": "1 Samuel 16:7",
+        "verseText": ""
+      },
+      "journalPrompt": "Who am I trying to impress right now?"
+    },
+    {
+      "day": 2,
+      "week": 1,
+      "theme": "chosen",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "GOD SEES THE HEART",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "1 Samuel 16:7",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "People look at height and highlights. God looks at the heart.",
+      "prompt": "What do people notice first about me? What does God see?",
+      "quickTaps": [
+        "My size, but God sees my heart",
+        "My mistakes, but God sees me",
+        "My stats, but God sees who I am"
+      ]
+    },
+    {
+      "day": 3,
+      "week": 1,
+      "theme": "chosen",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "PICKED BY GOD",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "b53MPiPj73I",
+        "sourceTitle": "Stephen Curry Shares When He First Accepted Jesus Christ",
+        "speaker": "Stephen Curry",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "When Steph first accepted Jesus",
+      "story": "Four-time NBA champion Steph Curry talks about when he first accepted Jesus.",
+      "question": {
+        "prompt": "If Steph's worth isn't in his stats, where is mine?",
+        "options": [
+          {
+            "id": "a",
+            "text": "In my stats"
+          },
+          {
+            "id": "b",
+            "text": "In being chosen by God"
+          }
+        ]
+      },
+      "truth": {
+        "text": "You were chosen before you ever stepped on court.",
+        "verseRef": "Ephesians 2:10",
+        "verseText": ""
+      },
+      "journalPrompt": "What's one thing God has already given me?"
+    },
+    {
+      "day": 4,
+      "week": 1,
+      "theme": "chosen",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "THE YOUNGEST GOT THE CALL",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "1 Samuel 16:11-13",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "David was the youngest, out looking after sheep. He was the one God chose.",
+      "prompt": "How does it feel to be picked first by God?",
+      "quickTaps": [
+        "Hard to believe",
+        "Good",
+        "Like I don't have to prove myself"
+      ]
+    },
+    {
+      "day": 5,
+      "week": 1,
+      "theme": "chosen",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "DREAM BIG, START NOW",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "XjCD0R7Fv-c",
+        "sourceTitle": "Aussie Basketball Star Patty Mills as a Teen",
+        "speaker": "Patty Mills",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Patty Mills at 18",
+      "story": "At 18, Patty Mills was learning his trade in Australia with a dream of the NBA. He became an NBA champion and a five-time Olympian.",
+      "question": {
+        "prompt": "What did 18-year-old Patty have that you have too?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A finished career"
+          },
+          {
+            "id": "b",
+            "text": "A dream and the next rep"
+          }
+        ]
+      },
+      "truth": {
+        "text": "God isn't waiting for a finished you. He chose you now.",
+        "verseRef": "Jeremiah 1:7",
+        "verseText": ""
+      },
+      "journalPrompt": "What's my dream, and what's my next rep?"
+    },
+    {
+      "day": 6,
+      "week": 1,
+      "theme": "chosen",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "MADE ON PURPOSE",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "Psalm 139:13-14",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "God made you carefully. Nothing about you is a mistake, including your size.",
+      "prompt": "What's one thing about how God made me that I can thank Him for?",
+      "quickTaps": [
+        "My speed",
+        "My mind for the game",
+        "The people around me"
+      ]
+    },
+    {
+      "day": 7,
+      "week": 1,
+      "theme": "chosen",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "FAITH THAT HOLDS",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "Vj40dzeVHdk",
+        "sourceTitle": "Testimony: Stories of Active Faith: Stephen Curry",
+        "speaker": "Stephen Curry",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Steph Curry on active faith",
+      "story": "Steph talks about his relationship with Jesus and how his faith has helped him through his career.",
+      "question": {
+        "prompt": "When a game goes badly, what holds you steady?",
+        "options": [
+          {
+            "id": "a",
+            "text": "My stats"
+          },
+          {
+            "id": "b",
+            "text": "Knowing I'm chosen"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Wins and losses change. Being chosen doesn't.",
+        "verseRef": "Matthew 7:24-25",
+        "verseText": ""
+      },
+      "journalPrompt": "What holds me steady when a game goes badly?"
+    },
+    {
+      "day": 8,
+      "week": 2,
+      "theme": "giants",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "THE GIANT SHOWS UP",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "1 Samuel 17:8-11",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "Goliath shouted and Israel's whole army froze. Fear is normal, even for soldiers.",
+      "prompt": "What's my giant right now?",
+      "quickTaps": [
+        "Bigger players",
+        "Missing shots",
+        "Something off the court"
+      ]
+    },
+    {
+      "day": 9,
+      "week": 2,
+      "theme": "giants",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "HEART OVER HEIGHT",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "d9e0qGoJAfQ",
+        "sourceTitle": "How Muggsy Bogues Dominated the NBA at 5'3\"",
+        "speaker": "Muggsy Bogues",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Muggsy Bogues at 5'3\"",
+      "story": "At 5'3\", Muggsy Bogues is the shortest player in NBA history. He made it work with heart, preparation and basketball IQ.",
+      "question": {
+        "prompt": "Against bigger players, what did Muggsy use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Size he didn't have"
+          },
+          {
+            "id": "b",
+            "text": "Speed and smarts he did have"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Your size isn't the point. God picked the smallest on purpose.",
+        "verseRef": "1 Corinthians 1:27",
+        "verseText": ""
+      },
+      "journalPrompt": "What's my sling: the strength I do have?"
+    },
+    {
+      "day": 10,
+      "week": 2,
+      "theme": "giants",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "FORTY DAYS OF TAUNTS",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "1 Samuel 17:16",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "Goliath taunted Israel morning and evening for 40 days. Giants keep talking until someone steps out.",
+      "prompt": "What does my giant keep saying to me?",
+      "quickTaps": [
+        "\"You're not good enough\"",
+        "\"It's unfair\"",
+        "\"Let someone else take it\""
+      ]
+    },
+    {
+      "day": 11,
+      "week": 2,
+      "theme": "giants",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "LAST PICK, NOT LAST CHAPTER",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "Ay8KK-d-u38",
+        "sourceTitle": "Isaiah Thomas Knows What it's like being the last pick in the NBA Draft",
+        "speaker": "Isaiah Thomas",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Isaiah Thomas: the last pick",
+      "story": "Isaiah Thomas was the very last pick of the 2011 NBA Draft. He became a two-time All-Star.",
+      "question": {
+        "prompt": "When he was picked last, what did he do next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Believed the label"
+          },
+          {
+            "id": "b",
+            "text": "Kept working and proved it wrong"
+          }
+        ]
+      },
+      "truth": {
+        "text": "People might pick you last. God never does. You're chosen.",
+        "verseRef": "Isaiah 41:10",
+        "verseText": ""
+      },
+      "journalPrompt": "What label do I need to stop believing?"
+    },
+    {
+      "day": 12,
+      "week": 2,
+      "theme": "giants",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "THE LION AND THE BEAR",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "1 Samuel 17:34-37",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "David remembered how God helped him before. Past wins are proof for the next fight.",
+      "prompt": "When did I face something hard and get through it?",
+      "quickTaps": [
+        "In a game",
+        "At school",
+        "At home or with friends"
+      ]
+    },
+    {
+      "day": 13,
+      "week": 2,
+      "theme": "giants",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "THE BIG GUYS",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "PDmMHqSG6Ts",
+        "sourceTitle": "Muggsy Bogues - NBA on NBC Feature Story (1993)",
+        "speaker": "Muggsy Bogues",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Muggsy Bogues, 1993",
+      "story": "A 1993 TV feature on Muggsy Bogues, the shortest player in NBA history, facing much bigger players every night.",
+      "question": {
+        "prompt": "When a giant shows up, what's your play?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stay away from him"
+          },
+          {
+            "id": "b",
+            "text": "Get there first"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Goliath reps are where you grow. The giant is meant to be bigger than you.",
+        "verseRef": "1 Samuel 17:32",
+        "verseText": ""
+      },
+      "journalPrompt": "Who's my Goliath this week, and what's my play?"
+    },
+    {
+      "day": 14,
+      "week": 2,
+      "theme": "giants",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "NO ARMOUR NEEDED",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "1 Samuel 17:38-40",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "David tried on Saul's armour and took it off. He used his own sling and five smooth stones.",
+      "prompt": "What are my stones, the strengths I already have?",
+      "quickTaps": [
+        "Speed",
+        "Ball handling",
+        "Reading the game"
+      ]
+    },
+    {
+      "day": 15,
+      "week": 3,
+      "theme": "stones",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "FAITH OVER FEAR",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "RG1aWnB1yVo",
+        "sourceTitle": "Jeremy Lin Talks About His NBA Return, Life Journey & Faith!",
+        "speaker": "Jeremy Lin",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Jeremy Lin: faith over fear",
+      "story": "Jeremy Lin talks about working his way back toward the NBA and choosing faith over fear.",
+      "question": {
+        "prompt": "When fear shows up, what can you choose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let it decide"
+          },
+          {
+            "id": "b",
+            "text": "Choose faith and take the next step"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Fear gets a voice, not a vote. Ball it up, blow it out, next.",
+        "verseRef": "2 Timothy 1:7",
+        "verseText": ""
+      },
+      "journalPrompt": "What fear do I need to hand to God?"
+    },
+    {
+      "day": 16,
+      "week": 3,
+      "theme": "stones",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "GET BACK UP",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "Proverbs 24:16",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "Good people still fall, often. They just keep getting back up.",
+      "prompt": "What does getting back up look like for me in a game?",
+      "quickTaps": [
+        "Next open shot, I shoot",
+        "Sprint back after a turnover",
+        "Talk to my teammates"
+      ]
+    },
+    {
+      "day": 17,
+      "week": 3,
+      "theme": "stones",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "THE WORK NOBODY SEES",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "cvq49YUjP5M",
+        "sourceTitle": "Teenage Patty Mills on Trans World Sport",
+        "speaker": "Patty Mills",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Patty Mills in 2007",
+      "story": "In 2007, an 18-year-old Patty Mills talked about his dream of playing in the NBA. Watch the work that came before the dream.",
+      "question": {
+        "prompt": "What turns a dream into reality?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Waiting to be noticed"
+          },
+          {
+            "id": "b",
+            "text": "Daily reps nobody sees"
+          }
+        ]
+      },
+      "truth": {
+        "text": "David's lion and bear happened when nobody was watching.",
+        "verseRef": "Colossians 3:23",
+        "verseText": ""
+      },
+      "journalPrompt": "What rep can I do today that nobody will see?"
+    },
+    {
+      "day": 18,
+      "week": 3,
+      "theme": "stones",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "NEW EVERY MORNING",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "Lamentations 3:22-23",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "God's mercy doesn't run out. Every morning, and every possession, is a fresh start.",
+      "prompt": "What do I need a fresh start on?",
+      "quickTaps": [
+        "A bad game",
+        "Something I said",
+        "How I've been feeling"
+      ]
+    },
+    {
+      "day": 19,
+      "week": 3,
+      "theme": "stones",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "SMILE AT THE GIANT",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "zaJ2j8KIqwM",
+        "sourceTitle": "Why Curry Smiled After Missing Two Free Throws",
+        "speaker": "Stephen Curry",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Why Curry smiled after missing two free throws",
+      "story": "Game 7. Two misses in a row. He smiled on purpose, then kept shooting and finished with 50.",
+      "question": {
+        "prompt": "After the miss, what did he do next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stopped shooting"
+          },
+          {
+            "id": "b",
+            "text": "Smiled, reset and took the next one"
+          }
+        ]
+      },
+      "truth": {
+        "text": "You can smile at a miss because your worth was never on the line. You're chosen.",
+        "verseRef": "Nehemiah 8:10",
+        "verseText": ""
+      },
+      "journalPrompt": "What would smiling at my next miss look like?"
+    },
+    {
+      "day": 20,
+      "week": 3,
+      "theme": "stones",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "POWER, LOVE, SELF-CONTROL",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "2 Timothy 1:7",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "God didn't give you a spirit of fear. He gave you power, love and self-control. The reset is self-control in action.",
+      "prompt": "When do I most need self-control?",
+      "quickTaps": [
+        "After a miss",
+        "After a bad call",
+        "When I'm subbed off"
+      ]
+    },
+    {
+      "day": 21,
+      "week": 3,
+      "theme": "stones",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "HEART AND HUSTLE",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "BZ0w_2_NS0U",
+        "sourceTitle": "How Muggsy Bogues Survived Baltimore, Beat the Odds, and Made the NBA",
+        "speaker": "Muggsy Bogues",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false,
+        "reviewNote": "Long interview: choose a 2-3 minute segment"
+      },
+      "clipTitle": "Muggsy Bogues: heart and hustle",
+      "story": "Muggsy Bogues shares how the shortest player in NBA history built a 14-year career with heart and hustle.",
+      "question": {
+        "prompt": "Which of these can you control today?",
+        "options": [
+          {
+            "id": "a",
+            "text": "My height"
+          },
+          {
+            "id": "b",
+            "text": "My hustle"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Use your own stones. You don't need Saul's armour.",
+        "verseRef": "1 Samuel 17:39-40",
+        "verseText": ""
+      },
+      "journalPrompt": "What's in my bag of stones?"
+    },
+    {
+      "day": 22,
+      "week": 4,
+      "theme": "battle",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "THE BATTLE IS THE LORD'S",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "1 Samuel 17:45-47",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "David came in God's name, not in his own strength. The battle belonged to God.",
+      "prompt": "What changes if this week's battle belongs to God, not me?",
+      "quickTaps": [
+        "Less pressure",
+        "More courage",
+        "I can just play"
+      ]
+    },
+    {
+      "day": 23,
+      "week": 4,
+      "theme": "battle",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "WRITTEN ON HIS SHOES",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "QIZ_HhMMKns",
+        "sourceTitle": "The Verse on Steph Curry's Shoes Changed His Entire Career",
+        "speaker": "Stephen Curry",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "The verse on Steph's shoes",
+      "story": "Steph wears a Bible verse on his shoes. Here's the story behind Philippians 4:13.",
+      "question": {
+        "prompt": "\"I can do all things\" means…",
+        "options": [
+          {
+            "id": "a",
+            "text": "I'll win every game"
+          },
+          {
+            "id": "b",
+            "text": "Christ gives me strength in any situation, win or lose"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Philippians 4:13 isn't a promise of wins. It's strength for every outcome.",
+        "verseRef": "Philippians 4:11-13",
+        "verseText": ""
+      },
+      "journalPrompt": "Where do I need strength this week, win or lose?"
+    },
+    {
+      "day": 24,
+      "week": 4,
+      "theme": "battle",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "STRONG WHEN WEAK",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "2 Corinthians 12:9-10",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "God's power shows up best in our weakness. Weak is where He works.",
+      "prompt": "Where do I feel weak right now?",
+      "quickTaps": [
+        "Against bigger players",
+        "My confidence",
+        "Something off the court"
+      ]
+    },
+    {
+      "day": 25,
+      "week": 4,
+      "theme": "battle",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "STRUGGLE AND STAND",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "C32rNVvQe3M",
+        "sourceTitle": "林書豪 Jeremy Lin Testimony at Brooklyn Tabernacle",
+        "speaker": "Jeremy Lin",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false,
+        "reviewNote": "Long talk: choose a 2-3 minute segment"
+      },
+      "clipTitle": "Jeremy Lin's testimony",
+      "story": "Jeremy Lin shares his rise, his struggles in the NBA, and what kept him going.",
+      "question": {
+        "prompt": "When things got hard, what kept him going?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Proving people wrong"
+          },
+          {
+            "id": "b",
+            "text": "Trusting God through it"
+          }
+        ]
+      },
+      "truth": {
+        "text": "The battle is the LORD's. Your job is to step out.",
+        "verseRef": "1 Samuel 17:47",
+        "verseText": ""
+      },
+      "journalPrompt": "What hard thing am I trusting God with?"
+    },
+    {
+      "day": 26,
+      "week": 4,
+      "theme": "battle",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "GOD PICKS THE UNDERDOG",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "1 Corinthians 1:27-29",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "God chooses the ones the world overlooks, so the credit goes to Him.",
+      "prompt": "How can I play this season so God gets the credit?",
+      "quickTaps": [
+        "Play hard every rep",
+        "Encourage my teammates",
+        "Stay humble when I win"
+      ]
+    },
+    {
+      "day": 27,
+      "week": 4,
+      "theme": "battle",
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "title": "GREATER THAN WINNING",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "clip": {
+        "youtubeId": "fzdr7geblis",
+        "sourceTitle": "Testimony Stephen Curry & Sydney Mclaughlin Faith in Jesus Christ",
+        "speaker": "Stephen Curry and Sydney McLaughlin",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": false
+      },
+      "clipTitle": "Steph Curry and Sydney McLaughlin on faith",
+      "story": "Two of the world's best athletes on why what they have in Christ is greater than anything they win.",
+      "question": {
+        "prompt": "What's greater than winning?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing"
+          },
+          {
+            "id": "b",
+            "text": "Knowing I'm chosen and loved by God"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Win or lose on Sunday, you walk off the court chosen.",
+        "verseRef": "Romans 8:37-39",
+        "verseText": ""
+      },
+      "journalPrompt": "What do I want to remember before my first game?"
+    },
+    {
+      "day": 28,
+      "week": 4,
+      "theme": "battle",
+      "type": "scripture",
+      "kicker": "Let God Speak",
+      "title": "READY FOR SUNDAY",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "verse": {
+        "ref": "Philippians 4:11-13",
+        "translation": "WEB",
+        "text": ""
+      },
+      "plainWords": "Paul learned to be content in good times and hard times. Christ's strength is for every outcome.",
+      "prompt": "What do I want to remember tomorrow, win or lose?",
+      "quickTaps": [
+        "I'm chosen",
+        "Next play",
+        "The battle is the LORD's"
+      ]
+    }
+  ]
+}
