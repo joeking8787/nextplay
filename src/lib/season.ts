@@ -78,8 +78,7 @@ export async function restPageFor(date: DateKey, database: NextPlayDB = db): Pro
 }
 
 export type ShortInspirePick =
-  | { kind: 'kept'; card: KeptCardRow }
-  | { kind: 'game'; card: GameDayCard };
+  { kind: 'kept'; card: KeptCardRow } | { kind: 'game'; card: GameDayCard };
 
 /** Short Inspire card on training and game days: a kept card first, else gameDayCards. */
 export async function shortInspireFor(
