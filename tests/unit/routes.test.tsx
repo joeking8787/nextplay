@@ -1,4 +1,6 @@
 import { render, screen } from '@testing-library/react';
+
+import { todayKey } from '../../src/lib/dates';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
@@ -17,7 +19,7 @@ function renderAt(path: string) {
 const samplePath = (path: string) =>
   path
     .replace(':n', '1')
-    .replace(':date', '2027-03-01')
+    .replace(':date', todayKey())
     .replace(':kind', 'practice')
     .replace(':id', 'goliath');
 

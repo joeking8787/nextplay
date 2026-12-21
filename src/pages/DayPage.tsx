@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 
 import { BackButton } from '../components/Chrome';
@@ -138,16 +138,42 @@ function WriteLineSheet({ day, onClose }: { day: InspirationDay; onClose: () => 
 }
 
 function Scripture({ day }: { day: ScriptureDay }) {
+  return (
+    <LetGodSpeak
+      header={<Header day={day} />}
+      sourceId={dayKeyFor(day.day)}
+      verseRef={day.verse.ref}
+      verseText={day.verse.text}
+      plainWords={day.plainWords}
+      prompt={day.prompt}
+      quickTaps={day.quickTaps}
+      journal={{ dayKey: dayKeyFor(day.day), type: 'scripture' }}
+      next={`/day/${day.day}/reset`}
+    />
+  );
+}
+
+/** The Let God Speak template: Phase 1 scripture days and Season rest days (SPEC §7). */
+export function LetGodSpeak(p: {
+  header: ReactNode;
+  sourceId: string;
+  verseRef: string;
+  verseText: string;
+  plainWords?: string;
+  prompt: string;
+  quickTaps: readonly string[];
+  journal: { dayKey: string; type: 'scripture' | 'rest' };
+  next: string;
+}) {
   const [choice, setChoice] = useState<string>();
   const [text, setText] = useState('');
   const [saved, setSaved] = useState(false);
   const save = async () => {
     if (!choice && !text.trim()) return;
     await saveDayAnswer({
-      dayKey: dayKeyFor(day.day),
+      ...p.journal,
       date: todayKey(),
-      type: 'scripture',
-      prompt: day.prompt,
+      prompt: p.prompt,
       choice,
       text: text.trim() ? text.trim().slice(0, 2000) : undefined,
       lionBear: false,
@@ -156,15 +182,17 @@ function Scripture({ day }: { day: ScriptureDay }) {
   };
   return (
     <main className={ui.page}>
-      <Header day={day} />
-      <VerseCard sourceId={dayKeyFor(day.day)} verseRef={day.verse.ref} text={day.verse.text} />
-      <p className={ui.muted} style={{ fontSize: 15, color: 'var(--muted-2)' }}>
-        <b style={{ color: 'var(--ink)' }}>In plain words:</b> {day.plainWords}
-      </p>
+      {p.header}
+      <VerseCard sourceId={p.sourceId} verseRef={p.verseRef} text={p.verseText} />
+      {p.plainWords && (
+        <p className={ui.muted} style={{ fontSize: 15, color: 'var(--muted-2)' }}>
+          <b style={{ color: 'var(--ink)' }}>In plain words:</b> {p.plainWords}
+        </p>
+      )}
       <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 700 }}>
-        {day.prompt}
+        {p.prompt}
       </p>
-      {day.quickTaps.map((t) => (
+      {p.quickTaps.map((t) => (
         <button
           key={t}
           type="button"
@@ -196,7 +224,7 @@ function Scripture({ day }: { day: ScriptureDay }) {
         <button type="button" className={ui.btn} onClick={() => void save()}>
           Save
         </button>
-        <Link to={`/day/${day.day}/reset`} className={ui.btnPrimary}>
+        <Link to={p.next} className={ui.btnPrimary}>
           Next play
         </Link>
       </div>

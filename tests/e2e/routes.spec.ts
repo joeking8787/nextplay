@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { onboard } from './onboard';
 
 import { headingFor } from '../headings';
+import { todayKey } from '../../src/lib/dates';
 
 const paths: [string, string][] = [
   ['#/welcome', 'Welcome'],
@@ -12,7 +13,7 @@ const paths: [string, string][] = [
   ['#/day/1', 'Day page'],
   ['#/day/1/reset', 'Reset rep'],
   ['#/day/1/done', 'Done'],
-  ['#/rest/2027-03-01', 'Rest day'],
+  [`#/rest/${todayKey()}`, 'Rest day'],
   ['#/lockin/game', 'Lock in'],
   ['#/reflect/practice', 'Reflect'],
   ['#/sos', 'SOS reset'],
@@ -33,7 +34,9 @@ for (const [hash, stub] of paths) {
     hash
       .slice(1)
       .replace(/^\/day\/1/, '/day/:n')
-      .replace('/play/goliath', '/play/:id'),
+      .replace('/play/goliath', '/play/:id')
+      .replace(/^\/rest\/.*/, '/rest/:date')
+      .replace(/^\/reflect\/.*/, '/reflect/:kind'),
     stub,
   );
   test(`${hash} opens and survives a refresh`, async ({ page }) => {

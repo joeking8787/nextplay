@@ -2,10 +2,14 @@
 import { BackButton } from '../components/Chrome';
 import ui from '../components/ui.module.css';
 import { moments } from '../content/load';
+import { todayKey } from '../lib/dates';
+import { huddleQuestion } from '../lib/season';
+import { useSettings } from '../lib/useSettings';
 
 const c = moments.carRide;
 
 export function CarRide() {
+  const settings = useSettings();
   return (
     <main className={ui.page}>
       <div className={ui.topBar}>
@@ -31,6 +35,12 @@ export function CarRide() {
           </li>
         ))}
       </ul>
+      {settings && (
+        <section className={ui.card} aria-label="Sunday Huddle question">
+          <p className={ui.cardLabel}>This week's Huddle question</p>
+          <p className={ui.cardText}>“{huddleQuestion(settings, todayKey())}”</p>
+        </section>
+      )}
       <p className={ui.muted}>{c.privacyFooter}</p>
     </main>
   );

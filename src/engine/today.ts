@@ -37,9 +37,11 @@ export interface TodayInput {
   now: Date;
   /** Tip-off entered in today's game Lock in, if any. */
   tipoff?: string;
+  /** "We talked" already tapped for this week's Huddle. */
+  huddleTalked?: boolean;
 }
 
-export function buildToday({ settings, now, tipoff }: TodayInput): TodayPlan {
+export function buildToday({ settings, now, tipoff, huddleTalked }: TodayInput): TodayPlan {
   const date = toDateKey(now);
   const { state, dayNumber, daysUntilStart } = getAppState(settings, date);
   const dayType = getDayType(settings, date);
@@ -74,7 +76,7 @@ export function buildToday({ settings, now, tipoff }: TodayInput): TodayPlan {
     );
   }
 
-  if (isHuddleTime(settings, now)) cards.push({ type: 'huddle' });
+  if (isHuddleTime(settings, now) && !huddleTalked) cards.push({ type: 'huddle' });
 
   return { date, state, dayType, dayNumber, cards };
 }

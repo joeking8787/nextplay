@@ -16,6 +16,7 @@ test('Day 1: day page → Next play → reset rep → stone gathered → Today, 
   const day = getDay(1);
   if (!day) throw new Error('no Day 1');
 
+  await onboard(page);
   await page.goto('./#/day/1');
   await expect(page.getByRole('heading', { level: 1, name: day.title })).toBeVisible();
   await expect(page.locator('iframe')).toHaveCount(0);

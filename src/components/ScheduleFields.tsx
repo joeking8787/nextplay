@@ -46,6 +46,11 @@ export function ScheduleFields({
       {date('phase1Start', 'Day 1 of Phase 1')}
       {full && date('preseasonStart', 'Preseason training starts')}
       {full && date('gradingStart', 'Season (grading) starts')}
+      {full && (
+        <p className={ui.muted}>
+          New season? Set new preseason and season dates. His plays, kept cards and totals stay.
+        </p>
+      )}
       <Field label="Training days">
         <Chips<Weekday>
           label="Training days"

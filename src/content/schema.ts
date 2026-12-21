@@ -157,6 +157,7 @@ export const Phase2 = z.strictObject({
     note: z.string(),
   }),
   restDays: z.array(RestDay).min(7),
+  keptRestPage: z.strictObject({ title: text, prompt: text, quickTaps: z.array(text).min(2) }),
   gameDayCards: z.array(IdVerseCard).min(4),
   huddleQuestions: z.array(text).min(8),
   rotation: z.record(z.string(), z.string()),

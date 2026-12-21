@@ -6,6 +6,7 @@ import { Days } from './pages/Days';
 import { DayPage } from './pages/DayPage';
 import { Done } from './pages/Done';
 import { Drill } from './pages/Drill';
+import { Huddle } from './pages/Huddle';
 import { Journal } from './pages/Journal';
 import { LockIn } from './pages/LockIn';
 import { AthleteSetup, ParentSetup, Welcome } from './pages/Onboarding';
@@ -13,6 +14,7 @@ import { Placeholder } from './pages/Placeholder';
 import { PlayCard } from './pages/PlayCard';
 import { Reflect } from './pages/Reflect';
 import { ResetRep } from './pages/ResetRep';
+import { RestDay } from './pages/RestDay';
 import { Rough } from './pages/Rough';
 import { Settings } from './pages/Settings';
 import { Sos } from './pages/Sos';
@@ -40,6 +42,8 @@ const built: Record<string, ReactElement> = {
   '/reflect/:kind': <Reflect />,
   '/settings': <Settings />,
   '/settings/car-ride': <CarRide />,
+  '/rest/:date': <RestDay />,
+  '/huddle': <Huddle />,
 };
 
 export function App() {

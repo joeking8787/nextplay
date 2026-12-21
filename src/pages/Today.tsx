@@ -2,15 +2,23 @@ import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 
 import { BottomBar } from '../components/Chrome';
-import { ChosenCard } from '../components/Cards';
+import { ChosenCard, TruthCard, VerseCard } from '../components/Cards';
 import ui from '../components/ui.module.css';
-import { config, moments, phase1 } from '../content/load';
+import { config, moments, phase1, phase2 } from '../content/load';
 import { buildToday, type MomentCard } from '../engine/today';
 import { db, type RoutineRow } from '../lib/db';
 import { todayKey } from '../lib/dates';
 import { chosenLineFor, getDay, shouldShowWelcomeBack } from '../lib/phase1';
 import { loadSettings, saveSetting, type Settings } from '../lib/settings';
 import { todaysLockIn } from '../lib/routines';
+import {
+  huddleTalkedThisWeek,
+  restPageFor,
+  seasonWeek,
+  shortInspireFor,
+  type RestPick,
+  type ShortInspirePick,
+} from '../lib/season';
 import { getTotals, type Totals } from '../lib/totals';
 import { formatDay, useAsync } from '../lib/useAsync';
 
@@ -30,7 +38,52 @@ function InspireCard({ n }: { n: number }) {
   );
 }
 
-function Moment({ card, routines }: { card: MomentCard; routines: RoutineRow[] }) {
+const DAY_TYPE_LABEL = { training: 'Training day', game: 'Game day', rest: 'Rest day' } as const;
+
+function ShortInspire({ pick }: { pick?: ShortInspirePick }) {
+  if (!pick) return null;
+  return (
+    <section aria-label="Inspire" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <p className={ui.cardLabel}>Inspire · {phase2.shortInspire.minutes} min</p>
+      {pick.kind === 'game' ? (
+        <TruthCard sourceId={pick.card.id} {...pick.card} />
+      ) : (
+        <>
+          <VerseCard
+            sourceId={pick.card.sourceId}
+            verseRef={pick.card.verseRef}
+            text={pick.card.verseText}
+          />
+          {pick.card.ownWords && <p className={ui.cardText}>{pick.card.ownWords}</p>}
+        </>
+      )}
+    </section>
+  );
+}
+
+function RestCard({ date, pick }: { date: string; pick?: RestPick }) {
+  const title =
+    pick?.kind === 'rest' ? pick.day.title : pick?.kind === 'kept' ? phase2.keptRestPage.title : '';
+  return (
+    <Link to={`/rest/${date}`} className={ui.momentPrimary}>
+      <span className={ui.cardLabel}>Inspire · {phase2.dayTypes.rest.title}</span>
+      <span className={ui.momentTitle}>{title}</span>
+      <span className={ui.momentMeta}>{phase2.dayTypes.rest.minutes} min</span>
+    </Link>
+  );
+}
+
+function Moment({
+  card,
+  routines,
+  date,
+  season,
+}: {
+  card: MomentCard;
+  routines: RoutineRow[];
+  date: string;
+  season?: SeasonExtras;
+}) {
   switch (card.type) {
     case 'countdown':
       return (
@@ -44,6 +97,8 @@ function Moment({ card, routines }: { card: MomentCard; routines: RoutineRow[] }
       );
     case 'inspire':
       if (card.variant === 'phase1Day') return <InspireCard n={card.dayNumber} />;
+      if (card.variant === 'short') return <ShortInspire pick={season?.short} />;
+      if (card.variant === 'restScripture') return <RestCard date={date} pick={season?.rest} />;
       return (
         <Link to="/days" className={ui.momentPrimary}>
           <span className={ui.cardLabel}>Inspire</span>
@@ -95,17 +150,31 @@ function Moment({ card, routines }: { card: MomentCard; routines: RoutineRow[] }
   }
 }
 
-async function loadExtras(date: string): Promise<{ totals: Totals; routines: RoutineRow[] }> {
-  return {
-    totals: await getTotals(),
-    routines: await db.routines.where('date').equals(date).toArray(),
-  };
+interface SeasonExtras {
+  short?: ShortInspirePick;
+  rest?: RestPick;
+}
+
+async function loadExtras(
+  date: string,
+): Promise<{ totals: Totals; routines: RoutineRow[]; season?: SeasonExtras }> {
+  const totals = await getTotals();
+  const routines = await db.routines.where('date').equals(date).toArray();
+  const settings = await loadSettings();
+  const plan = buildToday({ settings, now: new Date() });
+  if (plan.state !== 'phase2') return { totals, routines };
+  // Only advance the rotation the moment shown today uses.
+  const season: SeasonExtras =
+    plan.dayType === 'rest'
+      ? { rest: await restPageFor(date) }
+      : { short: await shortInspireFor(date) };
+  return { totals, routines, season };
 }
 
 /** Reads settings, decides Welcome back once, and records today's open. */
 async function loadToday(
   date: string,
-): Promise<{ settings: Settings; welcomeBack: boolean; tipoff?: string }> {
+): Promise<{ settings: Settings; welcomeBack: boolean; tipoff?: string; huddleTalked?: boolean }> {
   const settings = await loadSettings();
   if (!settings.onboarded) return { settings, welcomeBack: false };
   const welcomeBack = shouldShowWelcomeBack(
@@ -116,7 +185,8 @@ async function loadToday(
   if (welcomeBack) await saveSetting('welcomeBackShownFor', date);
   await saveSetting('lastOpenedDate', date);
   const tipoff = (await todaysLockIn(date))?.tipoff;
-  return { settings, welcomeBack, tipoff };
+  const huddleTalked = await huddleTalkedThisWeek(settings, date);
+  return { settings, welcomeBack, tipoff, huddleTalked };
 }
 
 export function Today() {
@@ -137,8 +207,10 @@ export function Today() {
             <TodayBody
               settings={state.settings}
               tipoff={state.tipoff}
+              huddleTalked={state.huddleTalked}
               totals={extras?.totals}
               routines={extras?.routines ?? []}
+              season={extras?.season}
             />
           ))}
       </main>
@@ -150,15 +222,20 @@ export function Today() {
 function TodayBody({
   settings,
   tipoff,
+  huddleTalked,
   totals,
   routines,
+  season,
 }: {
   settings: Settings;
   tipoff?: string;
+  huddleTalked?: boolean;
   totals?: Totals;
   routines: RoutineRow[];
+  season?: SeasonExtras;
 }) {
-  const plan = buildToday({ settings, now: new Date(), tipoff });
+  const plan = buildToday({ settings, now: new Date(), tipoff, huddleTalked });
+  const inSeason = plan.state === 'phase2';
   const chosen = chosenLineFor(settings, plan.date);
   const week = phase1.weeks.find((w) => w.week === Math.ceil(plan.dayNumber / 7));
   return (
@@ -166,6 +243,9 @@ function TodayBody({
       <p className={ui.kicker}>
         {formatDay(plan.date)}
         {plan.state === 'phase1' && week ? ` · Week ${week.week}: ${week.title}` : ''}
+        {inSeason
+          ? ` · ${DAY_TYPE_LABEL[plan.dayType]} · Season week ${seasonWeek(settings, plan.date)}`
+          : ''}
       </p>
       <p className={ui.title} style={{ fontSize: 32 }}>
         {settings.athleteName ? `Hey ${settings.athleteName}` : 'Hey'}
@@ -174,18 +254,26 @@ function TodayBody({
         card.type === 'chosen' ? (
           <ChosenCard key={i} text={chosen.text} refs={chosen.refs} />
         ) : (
-          <Moment key={i} card={card} routines={routines} />
+          <Moment key={i} card={card} routines={routines} date={plan.date} season={season} />
         ),
       )}
       <div className={ui.totals} aria-label="Totals">
-        <div className={ui.total}>
-          <b>{totals?.stonesGathered ?? 0}</b>
-          <span>Stones gathered</span>
-        </div>
+        {!inSeason && (
+          <div className={ui.total}>
+            <b>{totals?.stonesGathered ?? 0}</b>
+            <span>Stones gathered</span>
+          </div>
+        )}
         <div className={ui.total}>
           <b>{totals?.giants ?? 0}</b>
           <span>Giants faced</span>
         </div>
+        {inSeason && (
+          <div className={ui.total}>
+            <b>{totals?.goliath ?? 0}</b>
+            <span>Goliath reps</span>
+          </div>
+        )}
       </div>
       <Link to="/rough" className={ui.link}>
         {config.copy.roughDayLink}
