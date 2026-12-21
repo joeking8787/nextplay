@@ -32,7 +32,7 @@ Read `SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/DESIGN.md` 
 - One routine engine (`src/engine/`): Inspire, Lock in and Reflect are built from shared step components; the day type picks which moments show. Don't fork a second engine for Season mode.
 - Keep components small; content-driven templates (`InspirationDay`, `ScriptureDay`, `RestDay`) render any day from JSON.
 - Every PR: `npm run lint && npm run typecheck && npm test -- --run && npm run content:check && npm run build` must pass.
-- Small PRs, one milestone item each. Describe what changed and how to test it on an iPhone.
+- One PR per milestone (all its items together). Keep the description short: three bullets on what changed, plus how to test it on an iPhone.
 
 ## Commands
 

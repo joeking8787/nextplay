@@ -1,0 +1,123 @@
+// Dexie database `nextplay`, version 1 (docs/DATA_SCHEMA.md §2).
+// User data lives only here, on the device.
+import Dexie, { type Table } from 'dexie';
+import type { DateKey, Weekday } from './dates.ts';
+
+export type TotalKey = 'giants' | 'goliath' | 'resets';
+
+export interface SettingsValues {
+  phase1Start: DateKey;
+  preseasonStart: DateKey;
+  gradingStart: DateKey;
+  trainingDays: Weekday[];
+  gameDay: Weekday;
+  defaultTipoff: string;
+  huddleFrom: string;
+  athleteName: string;
+  inspireTime: string;
+  parentPinHash: string;
+  onboarded: boolean;
+  lastOpenedDate: DateKey;
+  welcomeBackShownFor: DateKey;
+}
+export type SettingKey = keyof SettingsValues;
+
+export interface SettingRow<K extends SettingKey = SettingKey> {
+  key: K;
+  value: SettingsValues[K];
+}
+export interface TotalRow {
+  key: TotalKey;
+  value: number;
+}
+export interface ProgressRow {
+  dayKey: string;
+  firstOpenedAt: string;
+  completedResetAt?: string;
+}
+export interface RoutineRow {
+  id?: number;
+  date: DateKey;
+  moment: 'lockIn' | 'reflect';
+  kind: 'practice' | 'game' | 'test';
+  controllable?: string;
+  target?: number;
+  playCardId?: string;
+  tipoff?: string;
+  howDidItGo?: 'good' | 'ok' | 'rough';
+  didIt?: 'yes' | 'some' | 'notToday';
+  repsLogged?: number;
+  createdAt: string;
+}
+export interface JournalRow {
+  id?: number;
+  dayKey: string;
+  date: DateKey;
+  type: 'scripture' | 'inspiration' | 'reflect' | 'rest' | 'free';
+  prompt: string;
+  choice?: string;
+  text?: string;
+  lionBear: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface KeptCardRow {
+  id?: number;
+  sourceId: string;
+  verseRef: string;
+  translation: 'BSB';
+  verseText: string;
+  ownWords?: string;
+  keptAt: string;
+}
+export interface PlayRow {
+  id?: number;
+  name: string;
+  if: string;
+  say: string;
+  do: string[];
+  countsAs: 'giant' | 'goliath';
+  createdAt: string;
+}
+export interface RotationRow {
+  key: string;
+  value: unknown;
+}
+
+export class NextPlayDB extends Dexie {
+  settings!: Table<SettingRow, SettingKey>;
+  totals!: Table<TotalRow, TotalKey>;
+  progress!: Table<ProgressRow, string>;
+  routines!: Table<RoutineRow, number>;
+  journal!: Table<JournalRow, number>;
+  keptCards!: Table<KeptCardRow, number>;
+  plays!: Table<PlayRow, number>;
+  rotation!: Table<RotationRow, string>;
+
+  constructor(name = 'nextplay') {
+    super(name);
+    this.version(1).stores({
+      settings: 'key',
+      totals: 'key',
+      progress: 'dayKey, firstOpenedAt',
+      routines: '++id, date, moment, kind',
+      journal: '++id, dayKey, date, createdAt, type, lionBear',
+      keptCards: '++id, sourceId, keptAt',
+      plays: '++id, createdAt',
+      rotation: 'key',
+    });
+  }
+}
+
+export const db = new NextPlayDB();
+
+/** Ask the browser not to evict our data. Safe to call more than once. */
+export async function requestPersistence(): Promise<boolean> {
+  try {
+    if (typeof navigator === 'undefined' || !navigator.storage?.persist) return false;
+    if (await navigator.storage.persisted?.()) return true;
+    return await navigator.storage.persist();
+  } catch {
+    return false;
+  }
+}

@@ -11,6 +11,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 
 import { App } from './App';
+import { requestPersistence } from './lib/db';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root');
@@ -22,3 +23,5 @@ createRoot(root).render(
     </HashRouter>
   </StrictMode>,
 );
+
+void requestPersistence();

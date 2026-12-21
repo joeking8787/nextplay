@@ -1,0 +1,78 @@
+import 'fake-indexeddb/auto';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { NextPlayDB } from '../../src/lib/db';
+import { defaultSettings, loadSettings, mergeSettings, saveSetting } from '../../src/lib/settings';
+import * as totals from '../../src/lib/totals';
+
+let db: NextPlayDB;
+let n = 0;
+beforeEach(async () => {
+  db = new NextPlayDB(`test-${n++}`);
+  await db.open();
+});
+afterEach(async () => {
+  await db.delete();
+});
+
+describe('db', () => {
+  it('has every DATA_SCHEMA table', () => {
+    expect(db.tables.map((t) => t.name).sort()).toEqual(
+      [
+        'journal',
+        'keptCards',
+        'plays',
+        'progress',
+        'rotation',
+        'routines',
+        'settings',
+        'totals',
+      ].sort(),
+    );
+    expect(db.verno).toBe(1);
+  });
+});
+
+describe('settings', () => {
+  it('saved values override config defaults', async () => {
+    expect(await loadSettings(db)).toMatchObject(defaultSettings());
+    await saveSetting('phase1Start', '2027-01-24', db);
+    await saveSetting('trainingDays', ['mon', 'wed'], db);
+    const s = await loadSettings(db);
+    expect(s.phase1Start).toBe('2027-01-24');
+    expect(s.trainingDays).toEqual(['mon', 'wed']);
+    expect(s.gradingStart).toBe('2027-02-28');
+  });
+  it('ignores null values', () => {
+    expect(mergeSettings(defaultSettings(), [{ key: 'gameDay', value: null }]).gameDay).toBe('sun');
+  });
+});
+
+describe('totals', () => {
+  it('only go up', async () => {
+    await totals.addGiants(3, {}, db);
+    await totals.addGiants(2, { goliath: true }, db);
+    await totals.addReset(db);
+    await totals.gatherStone('p1-01', new Date(), db);
+    await totals.gatherStone('p1-01', new Date(), db);
+    await totals.gatherStone('p1-02', new Date(), db);
+    expect(await totals.getTotals(db)).toEqual({
+      giants: 5,
+      goliath: 2,
+      resets: 1,
+      stonesGathered: 2,
+    });
+  });
+  it('reject zero, negative and fractional counts', async () => {
+    for (const bad of [0, -1, 1.5, Number.NaN])
+      await expect(totals.addGiants(bad, {}, db)).rejects.toThrow(RangeError);
+    expect((await totals.getTotals(db)).giants).toBe(0);
+  });
+  it('the API exposes no subtract, set or reset path', () => {
+    expect(Object.keys(totals).sort()).toEqual([
+      'addGiants',
+      'addReset',
+      'gatherStone',
+      'getTotals',
+    ]);
+  });
+});
