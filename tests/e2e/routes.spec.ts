@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { onboard } from './onboard';
+
 import { headingFor } from '../headings';
 
 const paths: [string, string][] = [
@@ -40,6 +42,7 @@ for (const [hash, stub] of paths) {
       if (msg.type() === 'error') errors.push(msg.text());
     });
 
+    if (hash === '#/') await onboard(page);
     await page.goto(`./${hash}`);
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
     await page.reload();

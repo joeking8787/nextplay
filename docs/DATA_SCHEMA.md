@@ -203,6 +203,7 @@ db.version(1).stores({
 | `onboarded` | boolean | `true` |
 | `lastOpenedDate` | ISO date | used for "Welcome back" |
 | `welcomeBackShownFor` | ISO date | so it shows once per return |
+| `previewAll` | boolean | parent Preview: every Phase 1 day can be opened |
 
 ### `totals`
 
