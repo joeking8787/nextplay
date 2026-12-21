@@ -61,7 +61,7 @@ const keptItems = (kept: KeptCardRow[]): RotationItem<KeptCardRow>[] =>
 
 export type RestPick = { kind: 'kept'; card: KeptCardRow } | { kind: 'rest'; day: RestDay };
 
-/** The Let God Speak page for a Season rest day (stored rotation, kept cards first). */
+/** The Hear God Speak page for a Season rest day (stored rotation, kept cards first). */
 export async function restPageFor(date: DateKey, database: NextPlayDB = db): Promise<RestPick> {
   const pool: RotationItem<RestPick>[] = [
     ...keptItems(await database.keptCards.toArray()).map((k) => ({

@@ -24,7 +24,7 @@ function source(e: JournalRow): string {
       return `${d}Write a line`;
     case 'scripture':
     case 'rest':
-      return `${d}Let God Speak`;
+      return `${d}Hear God Speak`;
     case 'reflect':
       return 'Reflect after training';
     default:

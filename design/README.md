@@ -12,7 +12,7 @@ Export the screens from the "Next Play app screens" design canvas with **Share â
 | `04-welcome-back.png` | Welcome back |
 | `05-today-phase1.png` | Today (Phase 1) |
 | `06-inspired-by-others.png` | Inspired by Others day (SMILE AT THE GIANT, the template) |
-| `07-let-god-speak.png` | Let God Speak day |
+| `07-let-god-speak.png` | Hear God Speak day |
 | `08-reset-rep.png` | Reset rep |
 | `09-done.png` | Done |
 | `10-lock-in.png` | Lock in |

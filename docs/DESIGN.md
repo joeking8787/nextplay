@@ -71,12 +71,12 @@ Date and week ("Thursday 18 Feb · Week 3: Stones"), greeting with his chosen na
 
 Day 19 example: truth "You can smile at a miss because your worth was never on the line. You're chosen." + "…the joy of the LORD is your strength." + "Nehemiah 8:10 · BSB".
 
-### 7. Let God Speak day (`#/day/:n`, Template B; also Season rest days at `#/rest/:date`)
+### 7. Hear God Speak day (`#/day/:n`, Template B; also Season rest days at `#/rest/:date`)
 
 | # | Element | Spec |
 | --- | --- | --- |
 | 1 | Top bar | Back button only |
-| 2 | Kicker | `LET GOD SPEAK · DAY 20 · 2 MIN` (rest days: `LET GOD SPEAK · SEASON · 2 MIN`) |
+| 2 | Kicker | `HEAR GOD SPEAK · DAY 20 · 2 MIN` (rest days: `HEAR GOD SPEAK · SEASON · 2 MIN`) |
 | 3 | Title | Barlow Condensed 40 px |
 | 4 | Verse card | Full BSB text, `ref · BSB`, Keep card. If text is ever empty: "Open your Bible to 2 Timothy 1:7" |
 | 5 | In plain words | 15 px/1.45 `--muted-2`, prefixed "In plain words:" in 700 `--ink` |
@@ -101,16 +101,16 @@ Large card: "GOLIATH PLAY 01"; IF / I SAY / I DO blocks; the card's own truth pa
 Close button, kicker `REFLECT · AFTER TRAINING · 2 MIN`, title `WHAT I CONTROLLED`. How did it go? Good · OK · Rough one (Rough one → `#/rough`, nothing else saved). "My controllable: Goliath reps. Did I do it?" Yes · Some · Not today. Goliath reps stepper with "Target 3" beside it and the target line from `moments.reflect.targetLine` (never "missed"). One line: my best rep (text). Breath prayer card: "Breathe in: *I am chosen.* Breathe out: *The battle is yours.*" Primary "Done. Next play."
 
 ### 13. Today, Season mode (`#/`)
-"Season mode · Sun 7 Mar · 5:10 pm", greeting "Game day, [name]". Chosen card (kept card first, with "your kept card" under the ref). Lock in card (done state shows controllable and target). Reflect card, locked until tip-off + 2 h. Huddle card on Sunday evening ("TONIGHT · SUNDAY HUDDLE · One question for the family, face to face"). Totals: Giants faced · Goliath reps. Rough day link, Reset now, tab bar. Rest days show a Let God Speak card instead.
+"Season mode · Sun 7 Mar · 5:10 pm", greeting "Game day, [name]". Chosen card (kept card first, with "your kept card" under the ref). Lock in card (done state shows controllable and target). Reflect card, locked until tip-off + 2 h. Huddle card on Sunday evening ("TONIGHT · SUNDAY HUDDLE · One question for the family, face to face"). Totals: Giants faced · Goliath reps. Rough day link, Reset now, tab bar. Rest days show a Hear God Speak card instead.
 
 ### 14. Days (`#/days`)
-"DAYS · Building your slingshot · Day 19 of 28 · open any day". Legend "Story = Inspired by Others · Verse = Let God Speak". Four week sections (title + big idea), 7 tiles each: number and type; opened tiles filled; today with 2 px `--primary` border; future tiles locked at 40% opacity with a lock icon. Footer "Season mode starts Sunday 28 Feb. All 28 days stay here to revisit."
+"DAYS · Building your slingshot · Day 19 of 28 · open any day". Legend "Story = Inspired by Others · Verse = Hear God Speak". Four week sections (title + big idea), 7 tiles each: number and type; opened tiles filled; today with 2 px `--primary` border; future tiles locked at 40% opacity with a lock icon. Footer "Season mode starts Sunday 28 Feb. All 28 days stay here to revisit."
 
 ### 15. Stones (`#/stones`)
 "MY STONES · David picked five smooth stones. These are yours." Banner "EVERY PLAY STARTS WITH BALL · BLOW · NEXT" with "Drill" and "Reset now". Lifetime totals: Giants faced · Goliath reps · Resets. "My plays": Goliath, Next shot, Stuck question (name, subtitle, reps) and his own; "+ Write my own play". "Kept cards" grid (ref · BSB and the excerpt, or "My words" and his wording).
 
 ### 16. Journal (`#/journal`)
-"JOURNAL · Private. Only you can read this." "Back up" link (to Settings export, PIN). Filters: All · Lion & bear · Kept cards. Entries newest first: date, source (Day 19 · Write a line / Reflect after training / Let God Speak), text, Lion & bear tag.
+"JOURNAL · Private. Only you can read this." "Back up" link (to Settings export, PIN). Filters: All · Lion & bear · Kept cards. Entries newest first: date, source (Day 19 · Write a line / Reflect after training / Hear God Speak), text, Lion & bear tag.
 
 ### 17. Settings (`#/settings`, parent PIN)
 "PARENT · PIN UNLOCKED", title "SETTINGS". Season: Day 1 of 28, Pre-season training, First grading game, Training days, Game day, Usual tip-off. For parents: Preview any day, Car-ride card, Sunday Huddle question. Export, Import, Reset app (double confirm). **About** (version and the BSB attribution from `config.scripture.attribution`). Footer "Settings can't open his journal or moods. By design." and "Bible text: Berean Standard Bible (BSB), public domain."

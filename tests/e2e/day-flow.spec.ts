@@ -31,7 +31,7 @@ test('Day 1: day page → Next play → reset rep → stone gathered → Today, 
   expect(youtube).toEqual([]);
 });
 
-test('Let God Speak page shows the exact BSB verse', async ({ page }) => {
+test('Hear God Speak page shows the exact BSB verse', async ({ page }) => {
   const day = getDay(2);
   if (!day?.verse) return;
   // Day 2 opens once Phase 1 has reached it; before that the app sends him to Days.

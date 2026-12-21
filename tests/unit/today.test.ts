@@ -87,7 +87,7 @@ describe('Today engine (SPEC §2 day-type table)', () => {
     ]);
   });
 
-  it('Season rest: a Let God Speak page', () => {
+  it('Season rest: a Hear God Speak page', () => {
     expect(types(buildToday({ settings: s, now: at('2027-03-03') }).cards)).toEqual([
       'chosen',
       'inspire:restScripture',

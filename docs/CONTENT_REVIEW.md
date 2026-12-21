@@ -34,7 +34,7 @@ Some videos may be removed or have embedding turned off by their owners. If a cl
 
 Every verse is filled in from the **Berean Standard Bible (BSB)**, which is public domain, so it is safe in the public repo. The full list, with where each verse is used and what changed, is in `docs/VERSE_CHECK.md`.
 
-- [ ] Read each Let God Speak verse aloud with its "In plain words" line. If a plain-words line doesn't fit, change **our line**, never the verse text.
+- [ ] Read each Hear God Speak verse aloud with its "In plain words" line. If a plain-words line doesn't fit, change **our line**, never the verse text.
 - [ ] Read each truth card's excerpt with the line above it. To show more or less of the verse, change `verseExcerpt` to another exact piece of the BSB text (`content:check` will catch a typo).
 - [ ] **Day 22 (1 Samuel 17:45–47)** includes verse 46 ("cut off your head… the carcasses of the Philistines…"). Keep it, or narrow the day to 1 Samuel 17:47 and ask Claude Code to refill the text from the BSB.
 - [ ] **Rough day card** now uses John 21:15–17 (Jesus restoring Peter) instead of 15–19, because verses 18–19 are about Peter's death.
