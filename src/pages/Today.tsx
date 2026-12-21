@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, Navigate } from 'react-router';
 
 import { BottomBar } from '../components/Chrome';
 import { ChosenCard } from '../components/Cards';
@@ -10,6 +10,7 @@ import { db, type RoutineRow } from '../lib/db';
 import { todayKey } from '../lib/dates';
 import { chosenLineFor, getDay, shouldShowWelcomeBack } from '../lib/phase1';
 import { loadSettings, saveSetting, type Settings } from '../lib/settings';
+import { todaysLockIn } from '../lib/routines';
 import { getTotals, type Totals } from '../lib/totals';
 import { formatDay, useAsync } from '../lib/useAsync';
 
@@ -102,8 +103,11 @@ async function loadExtras(date: string): Promise<{ totals: Totals; routines: Rou
 }
 
 /** Reads settings, decides Welcome back once, and records today's open. */
-async function loadToday(date: string): Promise<{ settings: Settings; welcomeBack: boolean }> {
+async function loadToday(
+  date: string,
+): Promise<{ settings: Settings; welcomeBack: boolean; tipoff?: string }> {
   const settings = await loadSettings();
+  if (!settings.onboarded) return { settings, welcomeBack: false };
   const welcomeBack = shouldShowWelcomeBack(
     settings.lastOpenedDate,
     settings.welcomeBackShownFor,
@@ -111,7 +115,8 @@ async function loadToday(date: string): Promise<{ settings: Settings; welcomeBac
   );
   if (welcomeBack) await saveSetting('welcomeBackShownFor', date);
   await saveSetting('lastOpenedDate', date);
-  return { settings, welcomeBack };
+  const tipoff = (await todaysLockIn(date))?.tipoff;
+  return { settings, welcomeBack, tipoff };
 }
 
 export function Today() {
@@ -119,6 +124,7 @@ export function Today() {
   const [state] = useAsync(() => loadToday(date));
   const [extras] = useAsync(() => loadExtras(date));
   const [dismissed, setDismissed] = useState(false);
+  if (state && !state.settings.onboarded) return <Navigate to="/welcome" replace />;
 
   return (
     <>
@@ -130,6 +136,7 @@ export function Today() {
           ) : (
             <TodayBody
               settings={state.settings}
+              tipoff={state.tipoff}
               totals={extras?.totals}
               routines={extras?.routines ?? []}
             />
@@ -142,14 +149,16 @@ export function Today() {
 
 function TodayBody({
   settings,
+  tipoff,
   totals,
   routines,
 }: {
   settings: Settings;
+  tipoff?: string;
   totals?: Totals;
   routines: RoutineRow[];
 }) {
-  const plan = buildToday({ settings, now: new Date() });
+  const plan = buildToday({ settings, now: new Date(), tipoff });
   const chosen = chosenLineFor(settings, plan.date);
   const week = phase1.weeks.find((w) => w.week === Math.ceil(plan.dayNumber / 7));
   return (
@@ -180,6 +189,12 @@ function TodayBody({
       </div>
       <Link to="/rough" className={ui.link}>
         {config.copy.roughDayLink}
+      </Link>
+      <Link to="/lockin/test" className={ui.link}>
+        Big test coming up? Lock in for it.
+      </Link>
+      <Link to="/settings" className={ui.link}>
+        Settings (parents)
       </Link>
     </>
   );

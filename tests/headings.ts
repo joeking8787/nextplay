@@ -13,6 +13,8 @@ const built: Record<string, string> = {
   '/stones': 'My stones',
   '/stones/drill': 'Reset drill',
   '/stones/play/:id': 'GOLIATH play 01',
+  '/lockin/:kind': 'LOCK IN',
+  '/reflect/:kind': 'WHAT I CONTROLLED',
 };
 
 export function headingFor(path: string, stub: string): string {

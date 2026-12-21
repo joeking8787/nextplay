@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { onboard } from './onboard';
+
 import phase1 from '../../content/phase1.json' with { type: 'json' };
 
 const getDay = (n: number) => phase1.days.find((d) => d.day === n);
@@ -42,7 +44,7 @@ test('Let God Speak page shows the exact BSB verse', async ({ page }) => {
 });
 
 test('Reset now opens SOS in under 2 seconds and changes no totals', async ({ page }) => {
-  await page.goto('./#/');
+  await onboard(page);
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
   const t0 = Date.now();
   await page.getByRole('link', { name: /Reset now/ }).click();

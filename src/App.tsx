@@ -1,15 +1,20 @@
 import type { ReactElement } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
 
+import { CarRide } from './pages/CarRide';
 import { Days } from './pages/Days';
 import { DayPage } from './pages/DayPage';
 import { Done } from './pages/Done';
 import { Drill } from './pages/Drill';
 import { Journal } from './pages/Journal';
+import { LockIn } from './pages/LockIn';
+import { AthleteSetup, ParentSetup, Welcome } from './pages/Onboarding';
 import { Placeholder } from './pages/Placeholder';
 import { PlayCard } from './pages/PlayCard';
+import { Reflect } from './pages/Reflect';
 import { ResetRep } from './pages/ResetRep';
 import { Rough } from './pages/Rough';
+import { Settings } from './pages/Settings';
 import { Sos } from './pages/Sos';
 import { Stones } from './pages/Stones';
 import { Today } from './pages/Today';
@@ -28,6 +33,13 @@ const built: Record<string, ReactElement> = {
   '/stones': <Stones />,
   '/stones/drill': <Drill />,
   '/stones/play/:id': <PlayCard />,
+  '/welcome': <Welcome />,
+  '/setup/parent': <ParentSetup />,
+  '/setup/athlete': <AthleteSetup />,
+  '/lockin/:kind': <LockIn />,
+  '/reflect/:kind': <Reflect />,
+  '/settings': <Settings />,
+  '/settings/car-ride': <CarRide />,
 };
 
 export function App() {

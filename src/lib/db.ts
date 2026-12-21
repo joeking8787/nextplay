@@ -19,6 +19,7 @@ export interface SettingsValues {
   onboarded: boolean;
   lastOpenedDate: DateKey;
   welcomeBackShownFor: DateKey;
+  previewAll: boolean;
 }
 export type SettingKey = keyof SettingsValues;
 

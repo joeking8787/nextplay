@@ -15,8 +15,12 @@ export function dateOfDay(s: ScheduleSettings, n: number): DateKey {
   return addDays(s.phase1Start, n - 1);
 }
 
-/** Highest day that can be opened: Day 1 as a preview before the start, all once Phase 1 is over. */
-export function lastOpenableDay(s: ScheduleSettings, today: DateKey): number {
+/** Highest day that can be opened (all of them in parent Preview): Day 1 as a preview before the start, all once Phase 1 is over. */
+export function lastOpenableDay(
+  s: ScheduleSettings & { previewAll?: boolean },
+  today: DateKey,
+): number {
+  if (s.previewAll) return s.phase1Length;
   const { state, dayNumber } = getAppState(s, today);
   if (state === 'before') return 1;
   if (state === 'phase1') return dayNumber;
