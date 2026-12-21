@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test';
 
+import { headingFor } from '../headings';
+
 const paths: [string, string][] = [
   ['#/welcome', 'Welcome'],
   ['#/setup/parent', 'Parent setup'],
   ['#/setup/athlete', 'Athlete setup'],
   ['#/', 'Today'],
-  ['#/day/5', 'Day page'],
-  ['#/day/5/reset', 'Reset rep'],
-  ['#/day/5/done', 'Done'],
+  ['#/day/1', 'Day page'],
+  ['#/day/1/reset', 'Reset rep'],
+  ['#/day/1/done', 'Done'],
   ['#/rest/2027-03-01', 'Rest day'],
   ['#/lockin/game', 'Lock in'],
   ['#/reflect/practice', 'Reflect'],
@@ -24,7 +26,8 @@ const paths: [string, string][] = [
   ['#/reset', 'SOS reset'],
 ];
 
-for (const [hash, name] of paths) {
+for (const [hash, stub] of paths) {
+  const name = headingFor(hash.slice(1).replace(/^\/day\/1/, '/day/:n'), stub);
   test(`${hash} opens and survives a refresh`, async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {
