@@ -1,3 +1,19 @@
-// Placeholder for M1. M2 replaces this with Zod validation of content/*.json
-// (see docs/ARCHITECTURE.md, Content loading).
-console.log('content:check: stub (M1). Content validation arrives in M2.');
+// npm run content:check: validates content/*.json. Exits 1 on any error.
+import { readFileSync } from 'node:fs';
+
+import { checkContent } from '../src/content/check.ts';
+
+const read = (name: string): unknown =>
+  JSON.parse(readFileSync(new URL(`../content/${name}.json`, import.meta.url), 'utf8'));
+
+const { errors, warnings } = checkContent({
+  config: read('config'),
+  phase1: read('phase1'),
+  phase2: read('phase2'),
+  moments: read('moments'),
+});
+
+for (const w of warnings) console.warn(`warn  ${w}`);
+for (const e of errors) console.error(`error ${e}`);
+console.log(`content:check: ${errors.length} error(s), ${warnings.length} warning(s)`);
+process.exit(errors.length ? 1 : 0);
