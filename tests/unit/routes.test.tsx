@@ -1,0 +1,63 @@
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
+
+import { App } from '../../src/App';
+import { routeStubs } from '../../src/routes';
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+const samplePath = (path: string) =>
+  path
+    .replace(':n', '5')
+    .replace(':date', '2027-03-01')
+    .replace(':kind', 'practice')
+    .replace(':id', 'goliath');
+
+describe('routes', () => {
+  it('stubs every route in SPEC §6', () => {
+    expect(routeStubs.map((r) => r.path)).toEqual([
+      '/welcome',
+      '/setup/parent',
+      '/setup/athlete',
+      '/',
+      '/day/:n',
+      '/day/:n/reset',
+      '/day/:n/done',
+      '/rest/:date',
+      '/lockin/:kind',
+      '/reflect/:kind',
+      '/sos',
+      '/rough',
+      '/huddle',
+      '/days',
+      '/stones',
+      '/stones/drill',
+      '/stones/play/:id',
+      '/journal',
+      '/settings',
+      '/settings/car-ride',
+    ]);
+  });
+
+  it.each(routeStubs)('renders $path', ({ path, screen: name }) => {
+    renderAt(samplePath(path));
+    expect(screen.getByRole('heading', { level: 1, name })).toBeInTheDocument();
+  });
+
+  it('redirects /reset to SOS', () => {
+    renderAt('/reset');
+    expect(screen.getByRole('heading', { level: 1, name: 'SOS reset' })).toBeInTheDocument();
+  });
+
+  it('sends unknown routes to Today', () => {
+    renderAt('/nope/not-here');
+    expect(screen.getByRole('heading', { level: 1, name: 'Today' })).toBeInTheDocument();
+  });
+});
