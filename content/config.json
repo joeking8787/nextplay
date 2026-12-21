@@ -1,5 +1,6 @@
 {
   "appName": "NEXT PLAY",
+  "contentVersion": "2026-12-21",
   "anchors": {
     "preseasonStart": "2027-02-01",
     "gradingStart": "2027-02-28"
@@ -12,9 +13,14 @@
       "thu",
       "sat"
     ],
+    "trainingDaysNote": "Placeholder. Parents set the real three days in Settings.",
     "gameDay": "sun",
+    "defaultTipoff": "18:00",
+    "postGameUnlockHours": 2,
     "huddleDay": "sun",
-    "postGameUnlockHours": 2
+    "huddleFrom": "17:00",
+    "huddleFromPhase1Day": 7,
+    "welcomeBackAfterDays": 3
   },
   "resetCue": {
     "name": "Ball it up · Blow it out · Next",
@@ -24,29 +30,46 @@
         "id": "ball",
         "label": "Ball it up",
         "seconds": 2,
-        "instruction": "Grab a fistful of shorts in each hand and squeeze. Breathe in through your nose: one deep breath, then a short top-up."
+        "instruction": "Grab a fistful of shorts in each hand and squeeze. Breathe in through your nose: one deep breath, then a short top-up.",
+        "chip": "Squeeze your shorts, double breath in"
       },
       {
         "id": "blow",
         "label": "Blow it out",
         "seconds": 4,
-        "instruction": "Let go. Open your hands and brush them down your legs. Blow out slowly through your mouth, like through a straw."
+        "instruction": "Let go. Open your hands and brush them down your legs. Blow out slowly through your mouth, like through a straw.",
+        "chip": "Let go, blow out slow"
       },
       {
         "id": "next",
         "label": "Next",
         "seconds": 1,
-        "instruction": "Eyes on the rim. Say \"Next\"."
+        "instruction": "Eyes on the rim. Say \"Next\".",
+        "chip": "Eyes on the rim, say \"next\""
       }
     ],
-    "fistsCue": "Fists? Ball it up."
+    "fistsCue": "Fists? Ball it up.",
+    "id": "ball-blow-next",
+    "seconds": 30,
+    "coachingPoints": [
+      "Blow it out slowly: the out-breath is at least twice as long as the breath in. Never a quick puff.",
+      "Keep it a squeeze: never a punch, a slam or anything a referee could read as aggression."
+    ],
+    "practiceLine": "Picture it: you just missed an open three. Ball it up. Blow it out. Next one's going in."
   },
   "copy": {
     "welcomeBack": "Welcome back. Next play.",
     "dayDone": "Stone gathered. Next play.",
     "offlineClip": "You're offline. The story still counts; watch it later.",
     "clipComingSoon": "Clip coming soon.",
-    "journalPrivacy": "Saved. Only you can see this."
+    "journalPrivacy": "Saved. Only you can see this.",
+    "dayDoneTitle": "STONE GATHERED",
+    "dayDoneLine": "That's today's rep. You're chosen, whatever happens at training.",
+    "journalHeader": "Private. Only you can read this.",
+    "settingsPrivacy": "Settings can't open his journal or moods. By design.",
+    "roughDayLink": "Rough day? There's a routine for that.",
+    "reminderNote": "The app can't send reminders. Set an iPhone Shortcut to open Next Play at this time.",
+    "ownWordsLabel": "My words"
   },
   "playCards": [
     {
@@ -60,8 +83,14 @@
         "Hips low on the box-out",
         "Use my speed: first step, sprint back"
       ],
-      "truth": "God picked the smallest on purpose. David left Saul's armour behind and used his sling. Your speed is your sling. The battle is the LORD's.",
-      "verseRef": "1 Samuel 17:34-47"
+      "truth": "God picked the smallest on purpose. David remembered the lion and the bear, left Saul's armour behind and used his sling. Your speed is your sling. The battle is the LORD's.",
+      "verseRef": "1 Samuel 17:34-47",
+      "subtitle": "Bigger opponent · \"Win the contact\"",
+      "countsAs": "goliath",
+      "usedFor": [
+        "practice",
+        "game"
+      ]
     },
     {
       "id": "next-shot",
@@ -75,7 +104,45 @@
         "Count open shots taken, not makes"
       ],
       "truth": "Your worth was never on the line. Take the next one.",
-      "verseRef": "Lamentations 3:22-23"
+      "verseRef": "Lamentations 3:22-23",
+      "subtitle": "Missed open shot · \"Shooters shoot\"",
+      "countsAs": "giant",
+      "usedFor": [
+        "practice",
+        "game"
+      ]
+    },
+    {
+      "id": "stuck-question",
+      "name": "STUCK QUESTION",
+      "number": "03",
+      "subtitle": "Hard test · \"Skip it, blow it out\"",
+      "if": "I hit a question I can't do and my mind goes blank…",
+      "say": "\"Skip it, blow it out, come back.\"",
+      "do": [
+        "Circle it and move on",
+        "One long breath out",
+        "Come back with fresh eyes"
+      ],
+      "truth": "One question doesn't decide who you are. You're chosen before the test, during it and after it.",
+      "verseRef": "2 Timothy 1:7",
+      "countsAs": "giant",
+      "usedFor": [
+        "test"
+      ]
     }
-  ]
+  ],
+  "scripture": {
+    "translation": "BSB",
+    "translationName": "Berean Standard Bible",
+    "licence": "Public domain (dedicated 30 April 2023)",
+    "attribution": "Scripture quotations are from the Berean Standard Bible (BSB). The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain.",
+    "fallbackWhenTextMissing": "Open your Bible to {ref}."
+  },
+  "video": {
+    "host": "https://www.youtube-nocookie.com/embed/",
+    "onlyReviewed": true,
+    "loadOnTap": true
+  },
+  "playCardNote": "verseRef on a play card is a pointer printed under the card's own words. It is not a quotation, so it carries no verse text."
 }

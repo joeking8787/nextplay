@@ -1,52 +1,348 @@
 {
   "id": "phase2",
   "name": "SEASON MODE",
-  "status": "roadmap",
-  "about": "Starts on gradingStart. Each day is chosen by weekday: training days, game day, rest days, plus a Sunday evening family huddle.",
+  "status": "active",
+  "translation": "BSB",
+  "about": "Starts automatically on gradingStart. Built from the same three moments as Phase 1 (Inspire, Lock in, Reflect). Content is chosen by day type, not a numbered day. Kept cards are used first wherever a verse card is needed (SPEC §3, After the content runs out).",
   "dayTypes": {
     "training": {
-      "title": "LOCK IN · PRACTICE",
-      "minutes": 3,
+      "title": "TRAINING DAY",
+      "moments": [
+        "shortInspire",
+        "lockIn:practice",
+        "reflect:practice"
+      ],
+      "minutes": 6,
       "steps": [
-        "Chosen line",
-        "Pick one controllable for practice (box-outs, talk on defence, sprint back, open shots taken)",
-        "Set a Goliath-rep target (for example: match up on the biggest player twice)",
-        "One Ball · Blow · Next rep",
-        "After practice (that evening): did I hit my focus? Goliath reps count; one thing I learnt"
+        "Short Inspire: Chosen line + one verse card (1 min)",
+        "Lock in before practice: one controllable, Goliath-rep target, play card, one reset rep (2–3 min)",
+        "Reflect after practice: how did it go, did I do my controllable, reps vs target, best rep, breath prayer (2 min)"
       ]
     },
     "game": {
-      "title": "LOCK IN · GAME DAY",
-      "minutes": 9,
+      "title": "GAME DAY",
+      "moments": [
+        "shortInspire",
+        "lockIn:game",
+        "reflect:game",
+        "huddle"
+      ],
+      "minutes": 14,
       "steps": [
-        "Chosen line",
-        "Pick three controllables",
-        "Read the Goliath and Next shot play cards",
-        "2-minute imagery: bigger defender, miss and recover, own highlight",
-        "Three Ball · Blow · Next reps",
-        "The battle is the LORD's",
-        "Post-game reflection unlocks postGameUnlockHours after tip-off: effort 1-5, controllables, Goliath reps, open shots taken, best rep, one gratitude"
+        "Short Inspire (1 min)",
+        "Game Lock in: one controllable, Goliath-rep target, play card, 2-minute imagery, \"The battle is the LORD's\" card, one reset rep (8–10 min)",
+        "Game Reflect unlocks postGameUnlockHours after tip-off (tip-off from Lock in or Settings; else defaultTipoff) (3–4 min)",
+        "Sunday Huddle card in the evening"
       ]
     },
     "rest": {
       "title": "LET GOD SPEAK",
+      "moments": [
+        "restDay"
+      ],
       "minutes": 2,
       "steps": [
-        "Reuse the Phase 1 scripture template with a new verse rotation (content to be written)"
+        "A Let God Speak page using the Phase 1 scripture template: a kept card first, otherwise the next entry in restDays"
       ]
     },
     "huddle": {
-      "title": "FAMILY HUDDLE",
+      "title": "SUNDAY HUDDLE",
+      "moments": [
+        "huddle"
+      ],
       "minutes": 10,
       "steps": [
-        "Shown on huddleDay evening as an overlay on Home",
-        "One question for a face-to-face family conversation; nothing is recorded in the app"
+        "Overlay on Today on huddleDay after huddleFrom",
+        "One question for a face-to-face family conversation; the only button is \"We talked\"; nothing is recorded"
       ]
     }
   },
-  "openQuestions": [
-    "Exact training days (set in Settings)",
-    "Game times, to time the Lock in reminder and the post-game unlock",
-    "Whether rest days reuse Phase 1 verses or get a new set"
-  ]
+  "shortInspire": {
+    "minutes": 1,
+    "source": "keptCardsFirst",
+    "fallbackCards": "gameDayCards",
+    "note": "Short Inspire on training and game days: Chosen line + one verse card (a kept card if he has any, else the next card from gameDayCards), then Lock in."
+  },
+  "restDays": [
+    {
+      "id": "rest-01",
+      "title": "STRONG AND COURAGEOUS",
+      "verse": {
+        "ref": "Joshua 1:9",
+        "translation": "BSB",
+        "text": "Have I not commanded you to be strong and courageous? Do not be afraid; do not be discouraged, for the LORD your God is with you wherever you go.”",
+        "excerpt": "Have I not commanded you to be strong and courageous? Do not be afraid; do not be discouraged, for the LORD your God is with you wherever you go."
+      },
+      "plainWords": "Courage isn't feeling no fear. It's knowing who goes with you.",
+      "prompt": "Where do I need courage this week?",
+      "quickTaps": [
+        "At training",
+        "At school",
+        "With friends"
+      ]
+    },
+    {
+      "id": "rest-02",
+      "title": "RUN AND NOT GROW WEARY",
+      "verse": {
+        "ref": "Isaiah 40:31",
+        "translation": "BSB",
+        "text": "But those who wait upon the LORD will renew their strength; they will mount up with wings like eagles; they will run and not grow weary, they will walk and not faint."
+      },
+      "plainWords": "When you're tired, God renews your strength. Rest days are part of the plan.",
+      "prompt": "What helps me recharge?",
+      "quickTaps": [
+        "Sleep",
+        "Time with family",
+        "Doing nothing for a bit"
+      ]
+    },
+    {
+      "id": "rest-03",
+      "title": "HE TRAINS MY HANDS",
+      "verse": {
+        "ref": "Psalm 18:32-34",
+        "translation": "BSB",
+        "text": "It is God who arms me with strength and makes my way clear. He makes my feet like those of a deer and stations me upon the heights. He trains my hands for battle; my arms can bend a bow of bronze."
+      },
+      "plainWords": "Your strength and your training are gifts from God. Every rep counts.",
+      "prompt": "What's one skill God has been building in me?",
+      "quickTaps": [
+        "My handles",
+        "My defence",
+        "My voice on court"
+      ]
+    },
+    {
+      "id": "rest-04",
+      "title": "NOT YOUR BATTLE",
+      "verse": {
+        "ref": "2 Chronicles 20:15",
+        "translation": "BSB",
+        "text": "And he said, “Listen, all you people of Judah and Jerusalem! Listen, King Jehoshaphat! This is what the LORD says: ‘Do not be afraid or discouraged because of this vast army, for the battle does not belong to you, but to God.",
+        "excerpt": "Do not be afraid or discouraged because of this vast army, for the battle does not belong to you, but to God."
+      },
+      "plainWords": "Even a vast army doesn't change who the battle belongs to.",
+      "prompt": "What feels like a vast army right now?",
+      "quickTaps": [
+        "A big game",
+        "Schoolwork",
+        "Something at home"
+      ]
+    },
+    {
+      "id": "rest-05",
+      "title": "GOD SINGS OVER YOU",
+      "verse": {
+        "ref": "Zephaniah 3:17",
+        "translation": "BSB",
+        "text": "The LORD your God is among you; He is mighty to save. He will rejoice over you with gladness; He will quiet you with His love; He will rejoice over you with singing.”",
+        "excerpt": "The LORD your God is among you; He is mighty to save. He will rejoice over you with gladness; He will quiet you with His love; He will rejoice over you with singing."
+      },
+      "plainWords": "God is glad about you, not just your good games.",
+      "prompt": "How does it feel that God is glad about me?",
+      "quickTaps": [
+        "Hard to believe",
+        "Calming",
+        "Good"
+      ]
+    },
+    {
+      "id": "rest-06",
+      "title": "HARD THINGS BUILD SOMETHING",
+      "verse": {
+        "ref": "Romans 5:3-4",
+        "translation": "BSB",
+        "text": "Not only that, but we also rejoice in our sufferings, because we know that suffering produces perseverance; perseverance, character; and character, hope."
+      },
+      "plainWords": "Hard weeks build perseverance, then character, then hope.",
+      "prompt": "What hard thing is building something in me?",
+      "quickTaps": [
+        "Losing",
+        "Not starting",
+        "A tough coach"
+      ]
+    },
+    {
+      "id": "rest-07",
+      "title": "DON'T GIVE UP",
+      "verse": {
+        "ref": "Galatians 6:9",
+        "translation": "BSB",
+        "text": "Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up."
+      },
+      "plainWords": "Keep doing the right things. The harvest comes later than you'd like.",
+      "prompt": "What good habit do I want to keep going?",
+      "quickTaps": [
+        "My reset",
+        "Extra shooting",
+        "Encouraging teammates"
+      ]
+    },
+    {
+      "id": "rest-08",
+      "title": "THOUGH I HAVE FALLEN",
+      "verse": {
+        "ref": "Micah 7:8",
+        "translation": "BSB",
+        "text": "Do not gloat over me, my enemy! Though I have fallen, I will arise; though I sit in darkness, the LORD will be my light.",
+        "excerpt": "Though I have fallen, I will arise; though I sit in darkness, the LORD will be my light."
+      },
+      "plainWords": "Falling isn't the end of the story. Getting up is the next play.",
+      "prompt": "What's one thing I want to get up from?",
+      "quickTaps": [
+        "A bad game",
+        "A mistake I made",
+        "Feeling left out"
+      ]
+    },
+    {
+      "id": "rest-09",
+      "title": "WHOM SHALL I FEAR?",
+      "verse": {
+        "ref": "Psalm 27:1",
+        "translation": "BSB",
+        "text": "Of David. The LORD is my light and my salvation— whom shall I fear? The LORD is the stronghold of my life— whom shall I dread?",
+        "excerpt": "The LORD is my light and my salvation— whom shall I fear? The LORD is the stronghold of my life— whom shall I dread?"
+      },
+      "plainWords": "David wrote this. The same God who stood with him stands with you.",
+      "prompt": "What would I do if I wasn't afraid?",
+      "quickTaps": [
+        "Shoot more",
+        "Speak up",
+        "Try out for something"
+      ]
+    },
+    {
+      "id": "rest-10",
+      "title": "EYES UP",
+      "verse": {
+        "ref": "Psalm 121:1-2",
+        "translation": "BSB",
+        "text": "A song of ascents. I lift up my eyes to the hills. From where does my help come? My help comes from the LORD, the Maker of heaven and earth.",
+        "excerpt": "I lift up my eyes to the hills. From where does my help come? My help comes from the LORD, the Maker of heaven and earth."
+      },
+      "plainWords": "Eyes up is part of the reset for a reason. Your help comes from God.",
+      "prompt": "Where do I need help this week?",
+      "quickTaps": [
+        "On court",
+        "At school",
+        "With a friend"
+      ]
+    },
+    {
+      "id": "rest-11",
+      "title": "RUN WITH ENDURANCE",
+      "verse": {
+        "ref": "Hebrews 12:1-2",
+        "translation": "BSB",
+        "text": "Therefore, since we are surrounded by such a great cloud of witnesses, let us throw off every encumbrance and the sin that so easily entangles, and let us run with endurance the race set out for us. Let us fix our eyes on Jesus, the author and perfecter of our faith, who for the joy set before Him endured the cross, scorning its shame, and sat down at the right hand of the throne of God."
+      },
+      "plainWords": "Drop what slows you down and keep your eyes on Jesus. It's a long race, not one game.",
+      "prompt": "What's slowing me down right now?",
+      "quickTaps": [
+        "Worrying about stats",
+        "Comparing myself",
+        "Being tired"
+      ]
+    },
+    {
+      "id": "rest-12",
+      "title": "TRUST HIM WITH IT",
+      "verse": {
+        "ref": "Proverbs 3:5-6",
+        "translation": "BSB",
+        "text": "Trust in the LORD with all your heart, and lean not on your own understanding; in all your ways acknowledge Him, and He will make your paths straight."
+      },
+      "plainWords": "You don't have to figure everything out. Trust God with the path.",
+      "prompt": "What am I trying to figure out on my own?",
+      "quickTaps": [
+        "My future in basketball",
+        "School",
+        "Friendships"
+      ]
+    }
+  ],
+  "gameDayCards": [
+    {
+      "id": "game-01",
+      "text": "The battle is the LORD's. Your job is effort. The score was never your worth.",
+      "verseRef": "1 Samuel 17:47",
+      "translation": "BSB",
+      "verseText": "And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”",
+      "verseExcerpt": "for the battle is the LORD’s"
+    },
+    {
+      "id": "game-02",
+      "text": "Play every rep for God, not the scoreboard or the crowd.",
+      "verseRef": "Colossians 3:23",
+      "translation": "BSB",
+      "verseText": "Whatever you do, work at it with your whole being, for the Lord and not for men,",
+      "verseExcerpt": "Whatever you do, work at it with your whole being, for the Lord and not for men"
+    },
+    {
+      "id": "game-03",
+      "text": "Nerves are normal. Fear gets a voice, not a vote.",
+      "verseRef": "2 Timothy 1:7",
+      "translation": "BSB",
+      "verseText": "For God has not given us a spirit of fear, but of power, love, and self-control."
+    },
+    {
+      "id": "game-04",
+      "text": "Wherever you go today, God goes with you. Win or lose.",
+      "verseRef": "Joshua 1:9",
+      "translation": "BSB",
+      "verseText": "Have I not commanded you to be strong and courageous? Do not be afraid; do not be discouraged, for the LORD your God is with you wherever you go.”",
+      "verseExcerpt": "Do not be afraid; do not be discouraged, for the LORD your God is with you wherever you go."
+    },
+    {
+      "id": "game-05",
+      "text": "Strength for every outcome, not a promise of a win.",
+      "verseRef": "Philippians 4:11-13",
+      "translation": "BSB",
+      "verseText": "I am not saying this out of need, for I have learned to be content regardless of my circumstances. I know how to live humbly, and I know how to abound. I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need. I can do all things through Christ who gives me strength.",
+      "verseExcerpt": "I have learned to be content regardless of my circumstances."
+    },
+    {
+      "id": "game-06",
+      "text": "Afraid is OK. Trust God, then step in.",
+      "verseRef": "Psalm 56:3",
+      "translation": "BSB",
+      "verseText": "When I am afraid, I put my trust in You."
+    },
+    {
+      "id": "game-07",
+      "text": "God is on your side, whatever the score says.",
+      "verseRef": "Psalm 118:6",
+      "translation": "BSB",
+      "verseText": "The LORD is on my side; I will not be afraid. What can man do to me?",
+      "verseExcerpt": "The LORD is on my side; I will not be afraid."
+    },
+    {
+      "id": "game-08",
+      "text": "Hand Him the nerves. He cares about you, not your stats.",
+      "verseRef": "1 Peter 5:7",
+      "translation": "BSB",
+      "verseText": "Cast all your anxiety on Him, because He cares for you."
+    }
+  ],
+  "huddleQuestions": [
+    "Where did you see someone be brave this week?",
+    "What's one thing that made you laugh this week?",
+    "Who helped you this week, and how?",
+    "What's something hard you kept going at?",
+    "What's one thing you're thankful for today?",
+    "Where did you see God at work this week?",
+    "Who could we encourage this week?",
+    "What's one mistake that taught you something?",
+    "When did you feel most like yourself this week?",
+    "What's one giant you faced this week, big or small?",
+    "What's something you're looking forward to?",
+    "What's one kind thing someone did that nobody else noticed?"
+  ],
+  "rotation": {
+    "restDays": "In order, wrapping around; the index is stored in progress so it never repeats until all have been seen.",
+    "gameDayCards": "In order, one per short Inspire; kept cards first.",
+    "huddleQuestions": "One per week, in order from gradingStart (Phase 1 Huddles from Day 7 use the same list from the start)."
+  }
 }

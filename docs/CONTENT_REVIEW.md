@@ -1,6 +1,6 @@
 # Content review (parents, before the start date)
 
-Claude Code builds the app; the parents own the content. Complete this checklist before Day 1. Edit `content/phase1.json` directly or ask Claude Code to make the changes in a PR.
+Claude Code builds the app; the parents own the content. Complete this checklist before Day 1 (default Sunday 31 January 2027). Edit `content/*.json` directly or ask Claude Code to make the changes in a PR, then run `npm run content:check`.
 
 ## 1. Preview every clip (14)
 
@@ -30,20 +30,27 @@ Each clip was found by its YouTube title only and has `"reviewed": false`, so th
 
 Some videos may be removed or have embedding turned off by their owners. If a clip won't play in the app, swap it.
 
-## 2. Add verse text (28 references)
+## 2. Bible verses: done, BSB, check the wording
 
-All `verse.text` (scripture days) and `truth.verseText` (inspiration days) are empty. Until filled, the app shows "Open your Bible to <reference>".
+Every verse is filled in from the **Berean Standard Bible (BSB)**, which is public domain, so it is safe in the public repo. The full list, with where each verse is used and what changed, is in `docs/VERSE_CHECK.md`.
 
-- [ ] Choose a translation. The **World English Bible (WEB)** is public domain and safe to publish in a public repo. If you prefer NIV, ESV or NLT, they allow limited quotation with a copyright notice; add the publisher's required notice to the app's About screen.
-- [ ] Paste the text for each reference and set `translation`.
+- [ ] Read each Let God Speak verse aloud with its "In plain words" line. If a plain-words line doesn't fit, change **our line**, never the verse text.
+- [ ] Read each truth card's excerpt with the line above it. To show more or less of the verse, change `verseExcerpt` to another exact piece of the BSB text (`content:check` will catch a typo).
+- [ ] **Day 22 (1 Samuel 17:45–47)** includes verse 46 ("cut off your head… the carcasses of the Philistines…"). Keep it, or narrow the day to 1 Samuel 17:47 and ask Claude Code to refill the text from the BSB.
+- [ ] **Rough day card** now uses John 21:15–17 (Jesus restoring Peter) instead of 15–19, because verses 18–19 are about Peter's death.
+- [ ] Check the 12 Season rest-day verses and 8 game-day cards in `content/phase2.json` and the 6 rough-day cards in `content/moments.json`. They are new in this pack.
+- [ ] Don't swap in NIV, ESV, NLT or The Message text: they are copyrighted and need publisher permission in a public repo.
 
 ## 3. Read the copy
 
-- [ ] Read every title, story, question, truth line and quick tap aloud. Change anything that doesn't sound like your family.
-- [ ] Confirm no day suggests faith guarantees winning.
+- [ ] Read every title, story, question, truth line, quick tap, Huddle question and play card aloud. Change anything that doesn't sound like your family.
+- [ ] Confirm no line suggests faith guarantees winning, and no screen says "missed" or "streak".
+- [ ] Check the car-ride card (`content/moments.json` → `carRide`) is how you want to talk after games.
 
 ## 4. Settings to confirm
 
 - [ ] Phase 1 start date (default Sunday 31 January 2027)
-- [ ] The three training days and the game day
-- [ ] Grading start (default Sunday 28 February 2027)
+- [ ] Pre-season start (default Monday 1 February 2027): Lock in and Reflect start showing on training days
+- [ ] The three training days (placeholder Tue, Thu, Sat) and the game day (Sunday)
+- [ ] Usual tip-off (default 6:00 pm; game Reflect opens 2 hours later)
+- [ ] Grading start (default Sunday 28 February 2027): Season mode starts

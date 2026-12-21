@@ -2,7 +2,8 @@
   "id": "phase1",
   "name": "BUILDING YOUR SLINGSHOT",
   "lengthDays": 28,
-  "about": "28 days alongside pre-season. Odd days: Inspired by Others. Even days: Let God Speak. Every day ends with one Ball · Blow · Next rep.",
+  "translation": "BSB",
+  "about": "28 days alongside pre-season. Odd days: Inspired by Others. Even days: Let God Speak. Every day ends with one Ball · Blow · Next rep. Lock in and Reflect run separately on training days (see content/moments.json).",
   "weeks": [
     {
       "week": 1,
@@ -65,7 +66,9 @@
       "truth": {
         "text": "Your worth doesn't come from who's watching. You're chosen.",
         "verseRef": "1 Samuel 16:7",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "But the LORD said to Samuel, “Do not consider his appearance or height, for I have rejected him; the LORD does not see as man does. For man sees the outward appearance, but the LORD sees the heart.”",
+        "verseExcerpt": "For man sees the outward appearance, but the LORD sees the heart."
       },
       "journalPrompt": "Who am I trying to impress right now?"
     },
@@ -80,8 +83,8 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "1 Samuel 16:7",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "But the LORD said to Samuel, “Do not consider his appearance or height, for I have rejected him; the LORD does not see as man does. For man sees the outward appearance, but the LORD sees the heart.”"
       },
       "plainWords": "People look at height and highlights. God looks at the heart.",
       "prompt": "What do people notice first about me? What does God see?",
@@ -124,9 +127,10 @@
         ]
       },
       "truth": {
-        "text": "You were chosen before you ever stepped on court.",
+        "text": "God made you on purpose, with a purpose, before you ever stepped on court.",
         "verseRef": "Ephesians 2:10",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "For we are God’s workmanship, created in Christ Jesus to do good works, which God prepared in advance as our way of life."
       },
       "journalPrompt": "What's one thing God has already given me?"
     },
@@ -141,10 +145,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "1 Samuel 16:11-13",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "And Samuel asked him, “Are these all the sons you have?” “There is still the youngest,” Jesse replied, “but he is tending the sheep.” “Send for him,” Samuel replied. “For we will not sit down to eat until he arrives.” So Jesse sent for his youngest son and brought him in. He was ruddy, with beautiful eyes and a handsome appearance. And the LORD said, “Rise and anoint him, for he is the one.” So Samuel took the horn of oil and anointed him in the presence of his brothers, and the Spirit of the LORD rushed upon David from that day forward. Then Samuel set out and went to Ramah."
       },
-      "plainWords": "David was the youngest, out looking after sheep. He was the one God chose.",
+      "plainWords": "David was the youngest, out tending the sheep. He was the one God chose.",
       "prompt": "How does it feel to be picked first by God?",
       "quickTaps": [
         "Hard to believe",
@@ -185,9 +189,11 @@
         ]
       },
       "truth": {
-        "text": "God isn't waiting for a finished you. He chose you now.",
+        "text": "You're not too young to be sent. God isn't waiting for a finished you.",
         "verseRef": "Jeremiah 1:7",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "But the LORD told me: “Do not say, ‘I am only a child.’ For to everyone I send you, you must go, and all that I command you, you must speak.",
+        "verseExcerpt": "Do not say, ‘I am only a child.’ For to everyone I send you, you must go"
       },
       "journalPrompt": "What's my dream, and what's my next rep?"
     },
@@ -202,10 +208,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "Psalm 139:13-14",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "For You formed my inmost being; You knit me together in my mother’s womb. I praise You, for I am fearfully and wonderfully made. Marvelous are Your works, and I know this very well."
       },
-      "plainWords": "God made you carefully. Nothing about you is a mistake, including your size.",
+      "plainWords": "God knit you together. Nothing about you is a mistake, including your size.",
       "prompt": "What's one thing about how God made me that I can thank Him for?",
       "quickTaps": [
         "My speed",
@@ -246,9 +252,11 @@
         ]
       },
       "truth": {
-        "text": "Wins and losses change. Being chosen doesn't.",
+        "text": "Wins and losses change. Being chosen doesn't. Build on the rock.",
         "verseRef": "Matthew 7:24-25",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "Therefore everyone who hears these words of Mine and acts on them is like a wise man who built his house on the rock. The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall, because its foundation was on the rock.",
+        "verseExcerpt": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall, because its foundation was on the rock."
       },
       "journalPrompt": "What holds me steady when a game goes badly?"
     },
@@ -263,10 +271,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "1 Samuel 17:8-11",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "And Goliath stood and shouted to the ranks of Israel, “Why do you come out and array yourselves for battle? Am I not a Philistine, and are you not servants of Saul? Choose one of your men and have him come down against me. If he is able to fight me and kill me, then we will be your servants. But if I prevail against him and kill him, then you shall be our servants and labor for us.” Then the Philistine said, “I defy the ranks of Israel this day! Give me a man to fight!” On hearing the words of the Philistine, Saul and all the Israelites were dismayed and greatly afraid."
       },
-      "plainWords": "Goliath shouted and Israel's whole army froze. Fear is normal, even for soldiers.",
+      "plainWords": "Goliath shouted and Israel's whole army was greatly afraid. Fear is normal, even for soldiers.",
       "prompt": "What's my giant right now?",
       "quickTaps": [
         "Bigger players",
@@ -307,9 +315,11 @@
         ]
       },
       "truth": {
-        "text": "Your size isn't the point. God picked the smallest on purpose.",
+        "text": "Your size isn't the point. God picks the ones others overlook, on purpose.",
         "verseRef": "1 Corinthians 1:27",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "But God chose the foolish things of the world to shame the wise; God chose the weak things of the world to shame the strong.",
+        "verseExcerpt": "God chose the weak things of the world to shame the strong."
       },
       "journalPrompt": "What's my sling: the strength I do have?"
     },
@@ -324,10 +334,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "1 Samuel 17:16",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "For forty days the Philistine came forward every morning and evening to take his stand."
       },
-      "plainWords": "Goliath taunted Israel morning and evening for 40 days. Giants keep talking until someone steps out.",
+      "plainWords": "For 40 days Goliath came out every morning and evening. Giants keep showing up until someone steps out.",
       "prompt": "What does my giant keep saying to me?",
       "quickTaps": [
         "\"You're not good enough\"",
@@ -368,9 +378,11 @@
         ]
       },
       "truth": {
-        "text": "People might pick you last. God never does. You're chosen.",
+        "text": "People might pick you last. God never does. You're chosen, and He's with you.",
         "verseRef": "Isaiah 41:10",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "Do not fear, for I am with you; do not be afraid, for I am your God. I will strengthen you; I will surely help you; I will uphold you with My right hand of righteousness.",
+        "verseExcerpt": "Do not fear, for I am with you; do not be afraid, for I am your God."
       },
       "journalPrompt": "What label do I need to stop believing?"
     },
@@ -385,8 +397,8 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "1 Samuel 17:34-37",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "David replied, “Your servant has been tending his father’s sheep, and whenever a lion or a bear came and carried off a lamb from the flock, I went after it, struck it down, and delivered the lamb from its mouth. If it reared up against me, I would grab it by its fur, strike it down, and kill it. Your servant has killed lions and bears; this uncircumcised Philistine will be like one of them, for he has defied the armies of the living God.” David added, “The LORD, who delivered me from the claws of the lion and the bear, will deliver me from the hand of this Philistine.” “Go,” said Saul, “and may the LORD be with you.”"
       },
       "plainWords": "David remembered how God helped him before. Past wins are proof for the next fight.",
       "prompt": "When did I face something hard and get through it?",
@@ -431,7 +443,9 @@
       "truth": {
         "text": "Goliath reps are where you grow. The giant is meant to be bigger than you.",
         "verseRef": "1 Samuel 17:32",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "And David said to Saul, “Let no man’s heart fail on account of this Philistine. Your servant will go and fight him!”",
+        "verseExcerpt": "Let no man’s heart fail on account of this Philistine. Your servant will go and fight him!"
       },
       "journalPrompt": "Who's my Goliath this week, and what's my play?"
     },
@@ -446,8 +460,8 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "1 Samuel 17:38-40",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "Then Saul clothed David in his own tunic, put a bronze helmet on his head, and dressed him in armor. David strapped his sword over the tunic and tried to walk, but he was not accustomed to them. “I cannot walk in these,” David said to Saul. “I am not accustomed to them.” So David took them off. And David took his staff in his hand, selected five smooth stones from the brook, and put them in the pouch of his shepherd’s bag. And with his sling in hand, he approached the Philistine."
       },
       "plainWords": "David tried on Saul's armour and took it off. He used his own sling and five smooth stones.",
       "prompt": "What are my stones, the strengths I already have?",
@@ -492,7 +506,8 @@
       "truth": {
         "text": "Fear gets a voice, not a vote. Ball it up, blow it out, next.",
         "verseRef": "2 Timothy 1:7",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "For God has not given us a spirit of fear, but of power, love, and self-control."
       },
       "journalPrompt": "What fear do I need to hand to God?"
     },
@@ -507,10 +522,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "Proverbs 24:16",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "For though a righteous man may fall seven times, he still gets up; but the wicked stumble in bad times."
       },
-      "plainWords": "Good people still fall, often. They just keep getting back up.",
+      "plainWords": "Even good people fall, seven times over. They still get back up.",
       "prompt": "What does getting back up look like for me in a game?",
       "quickTaps": [
         "Next open shot, I shoot",
@@ -551,9 +566,11 @@
         ]
       },
       "truth": {
-        "text": "David's lion and bear happened when nobody was watching.",
+        "text": "David's lion and bear happened when nobody was watching. Do the work for God, not the crowd.",
         "verseRef": "Colossians 3:23",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "Whatever you do, work at it with your whole being, for the Lord and not for men,",
+        "verseExcerpt": "Whatever you do, work at it with your whole being, for the Lord and not for men"
       },
       "journalPrompt": "What rep can I do today that nobody will see?"
     },
@@ -568,10 +585,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "Lamentations 3:22-23",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!"
       },
-      "plainWords": "God's mercy doesn't run out. Every morning, and every possession, is a fresh start.",
+      "plainWords": "God's mercies never fail. Every morning, and every possession, is a fresh start.",
       "prompt": "What do I need a fresh start on?",
       "quickTaps": [
         "A bad game",
@@ -614,7 +631,9 @@
       "truth": {
         "text": "You can smile at a miss because your worth was never on the line. You're chosen.",
         "verseRef": "Nehemiah 8:10",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "Then Nehemiah told them, “Go and eat what is rich, drink what is sweet, and send out portions to those who have nothing prepared, since today is holy to our Lord. Do not grieve, for the joy of the LORD is your strength.”",
+        "verseExcerpt": "the joy of the LORD is your strength."
       },
       "journalPrompt": "What would smiling at my next miss look like?"
     },
@@ -629,10 +648,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "2 Timothy 1:7",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "For God has not given us a spirit of fear, but of power, love, and self-control."
       },
-      "plainWords": "God didn't give you a spirit of fear. He gave you power, love and self-control. The reset is self-control in action.",
+      "plainWords": "God hasn't given you a spirit of fear. He's given you power, love and self-control. The reset is self-control in action.",
       "prompt": "When do I most need self-control?",
       "quickTaps": [
         "After a miss",
@@ -676,7 +695,9 @@
       "truth": {
         "text": "Use your own stones. You don't need Saul's armour.",
         "verseRef": "1 Samuel 17:39-40",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "David strapped his sword over the tunic and tried to walk, but he was not accustomed to them. “I cannot walk in these,” David said to Saul. “I am not accustomed to them.” So David took them off. And David took his staff in his hand, selected five smooth stones from the brook, and put them in the pouch of his shepherd’s bag. And with his sling in hand, he approached the Philistine.",
+        "verseExcerpt": "So David took them off. And David took his staff in his hand, selected five smooth stones from the brook"
       },
       "journalPrompt": "What's in my bag of stones?"
     },
@@ -691,10 +712,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "1 Samuel 17:45-47",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "But David said to the Philistine, “You come against me with sword and spear and javelin, but I come against you in the name of the LORD of Hosts, the God of the armies of Israel, whom you have defied. This day the LORD will deliver you into my hand. This day I will strike you down, cut off your head, and give the carcasses of the Philistines to the birds of the air and the creatures of the earth. Then the whole world will know that there is a God in Israel. And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”"
       },
-      "plainWords": "David came in God's name, not in his own strength. The battle belonged to God.",
+      "plainWords": "David came in the name of the LORD, not in his own strength. The battle is the LORD's.",
       "prompt": "What changes if this week's battle belongs to God, not me?",
       "quickTaps": [
         "Less pressure",
@@ -735,9 +756,11 @@
         ]
       },
       "truth": {
-        "text": "Philippians 4:13 isn't a promise of wins. It's strength for every outcome.",
+        "text": "Philippians 4:13 isn't a promise of wins. Read the verse before it: it's strength for every outcome.",
         "verseRef": "Philippians 4:11-13",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "I am not saying this out of need, for I have learned to be content regardless of my circumstances. I know how to live humbly, and I know how to abound. I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need. I can do all things through Christ who gives me strength.",
+        "verseExcerpt": "I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need. I can do all things through Christ who gives me strength."
       },
       "journalPrompt": "Where do I need strength this week, win or lose?"
     },
@@ -752,8 +775,8 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "2 Corinthians 12:9-10",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.” Therefore I will boast all the more gladly in my weaknesses, so that the power of Christ may rest on me. That is why, for the sake of Christ, I delight in weaknesses, in insults, in hardships, in persecutions, in difficulties. For when I am weak, then I am strong."
       },
       "plainWords": "God's power shows up best in our weakness. Weak is where He works.",
       "prompt": "Where do I feel weak right now?",
@@ -799,7 +822,9 @@
       "truth": {
         "text": "The battle is the LORD's. Your job is to step out.",
         "verseRef": "1 Samuel 17:47",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”",
+        "verseExcerpt": "it is not by sword or spear that the LORD saves; for the battle is the LORD’s"
       },
       "journalPrompt": "What hard thing am I trusting God with?"
     },
@@ -814,10 +839,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "1 Corinthians 1:27-29",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "But God chose the foolish things of the world to shame the wise; God chose the weak things of the world to shame the strong. He chose the lowly and despised things of the world, and the things that are not, to nullify the things that are, so that no one may boast in His presence."
       },
-      "plainWords": "God chooses the ones the world overlooks, so the credit goes to Him.",
+      "plainWords": "God chooses the ones the world overlooks, so no one can boast and the credit goes to Him.",
       "prompt": "How can I play this season so God gets the credit?",
       "quickTaps": [
         "Play hard every rep",
@@ -858,9 +883,11 @@
         ]
       },
       "truth": {
-        "text": "Win or lose on Sunday, you walk off the court chosen.",
+        "text": "Win or lose on Sunday, you walk off the court chosen. Nothing can separate you from God's love.",
         "verseRef": "Romans 8:37-39",
-        "verseText": ""
+        "translation": "BSB",
+        "verseText": "No, in all these things we are more than conquerors through Him who loved us. For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.",
+        "verseExcerpt": "neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord."
       },
       "journalPrompt": "What do I want to remember before my first game?"
     },
@@ -875,10 +902,10 @@
       "reset": "ball-blow-next",
       "verse": {
         "ref": "Philippians 4:11-13",
-        "translation": "WEB",
-        "text": ""
+        "translation": "BSB",
+        "text": "I am not saying this out of need, for I have learned to be content regardless of my circumstances. I know how to live humbly, and I know how to abound. I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need. I can do all things through Christ who gives me strength."
       },
-      "plainWords": "Paul learned to be content in good times and hard times. Christ's strength is for every outcome.",
+      "plainWords": "Paul learned to be content whatever happened, good times and hard times. Christ's strength is for every outcome.",
       "prompt": "What do I want to remember tomorrow, win or lose?",
       "quickTaps": [
         "I'm chosen",

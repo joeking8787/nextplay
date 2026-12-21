@@ -1,0 +1,233 @@
+{
+  "translation": "BSB",
+  "chosenLines": [
+    {
+      "id": "chosen-01",
+      "text": "God picked the youngest and smallest to face the giant. He picked you too. That's settled before today.",
+      "refs": "1 Samuel 16:7 · 17:47"
+    },
+    {
+      "id": "chosen-02",
+      "text": "Your worth was settled before you laced up. Today is just the next play.",
+      "refs": "Ephesians 2:10"
+    },
+    {
+      "id": "chosen-03",
+      "text": "Chosen, not because of your stats. Chosen because God picked you.",
+      "refs": "1 Samuel 16:7"
+    },
+    {
+      "id": "chosen-04",
+      "text": "The battle is the LORD's. Your job is effort. The score was never your worth.",
+      "refs": "1 Samuel 17:47"
+    }
+  ],
+  "controllables": [
+    "Goliath reps",
+    "Open shots taken",
+    "Talk on defence",
+    "Box-outs",
+    "Sprint back",
+    "Effort on D"
+  ],
+  "lockIn": {
+    "practice": {
+      "kicker": "Before training",
+      "minutes": 3,
+      "playCard": "goliath",
+      "steps": [
+        "controllable",
+        "target",
+        "playCard",
+        "reset"
+      ]
+    },
+    "game": {
+      "kicker": "Before the game",
+      "minutes": 9,
+      "playCard": "goliath",
+      "steps": [
+        "controllable",
+        "target",
+        "playCard",
+        "imagery",
+        "battleCard",
+        "reset"
+      ]
+    },
+    "test": {
+      "kicker": "Before the test",
+      "minutes": 2,
+      "playCard": "stuck-question",
+      "steps": [
+        "controllable",
+        "playCard",
+        "reset"
+      ],
+      "controllables": [
+        "One question at a time",
+        "Skip it, blow it out, come back",
+        "Check my work",
+        "Ask for help"
+      ]
+    },
+    "target": {
+      "min": 1,
+      "max": 5,
+      "default": 3
+    },
+    "bodyLine": "Heart pumping? That's your body getting ready. Use it.",
+    "imagery": {
+      "minutes": 2,
+      "scenes": [
+        {
+          "id": "goliath",
+          "title": "Goliath",
+          "script": "Picture the biggest player on their team. See yourself get there first, hips low, win the contact."
+        },
+        {
+          "id": "miss",
+          "title": "Miss and recover",
+          "script": "Picture a miss. Ball it up, blow it out, next. See yourself sprint back and take the next open shot."
+        },
+        {
+          "id": "highlight",
+          "title": "My highlight",
+          "script": "Picture one play you've made before. That's your lion and bear. You've done it already."
+        }
+      ]
+    },
+    "battleCard": {
+      "text": "The battle is the LORD's.",
+      "verseRef": "1 Samuel 17:47",
+      "translation": "BSB",
+      "verseText": "And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”",
+      "verseExcerpt": "for the battle is the LORD’s"
+    }
+  },
+  "reflect": {
+    "practice": {
+      "kicker": "After training",
+      "minutes": 2
+    },
+    "game": {
+      "kicker": "After the game",
+      "minutes": 4,
+      "unlockHoursAfterTipoff": 2
+    },
+    "howDidItGo": [
+      "Good",
+      "OK",
+      "Rough one"
+    ],
+    "didIDoIt": [
+      "Yes",
+      "Some",
+      "Not today"
+    ],
+    "targetLine": {
+      "met": "Target {target} · you logged {logged}",
+      "under": "Target {target} · you logged {logged}. That's still a rep.",
+      "zero": "Target {target} · no reps logged today. Next play."
+    },
+    "breathPrayer": {
+      "in": "I am chosen.",
+      "out": "The battle is yours."
+    }
+  },
+  "sos": {
+    "steps": [
+      "Ball it up",
+      "Blow it out",
+      "Next"
+    ],
+    "ringWord": "BLOW IT OUT SLOW",
+    "line": "Let go of your shorts. Blow it out slow. Hands open. You're OK.",
+    "footer": "Nothing here is saved.",
+    "exits": {
+      "good": "I'm good. Next play.",
+      "rough": "Still rough"
+    }
+  },
+  "roughDay": {
+    "intro": "Tough one. No stats today. Just three small things.",
+    "feelings": [
+      "Embarrassed",
+      "Not good enough",
+      "Angry",
+      "Sad",
+      "Left out"
+    ],
+    "truthCards": [
+      {
+        "id": "rough-01",
+        "text": "Still chosen. One bad night is not the end: after Peter's worst night, Jesus gave him a job.",
+        "verseRef": "John 21:15-17",
+        "translation": "BSB",
+        "verseText": "When they had finished eating, Jesus asked Simon Peter, “Simon son of John, do you love Me more than these?” “Yes, Lord,” he answered, “You know I love You.” Jesus replied, “Feed My lambs.” Jesus asked a second time, “Simon son of John, do you love Me?” “Yes, Lord,” he answered, “You know I love You.” Jesus told him, “Shepherd My sheep.” Jesus asked a third time, “Simon son of John, do you love Me?” Peter was deeply hurt that Jesus had asked him a third time, “Do you love Me?” “Lord, You know all things,” he replied. “You know I love You.” Jesus said to him, “Feed My sheep.",
+        "verseExcerpt": "Jesus replied, “Feed My lambs.”"
+      },
+      {
+        "id": "rough-02",
+        "text": "Falling down isn't the last word. Getting up is.",
+        "verseRef": "Micah 7:8",
+        "translation": "BSB",
+        "verseText": "Do not gloat over me, my enemy! Though I have fallen, I will arise; though I sit in darkness, the LORD will be my light.",
+        "verseExcerpt": "Though I have fallen, I will arise; though I sit in darkness, the LORD will be my light."
+      },
+      {
+        "id": "rough-03",
+        "text": "God is close when it hurts. You don't have to fake being fine.",
+        "verseRef": "Psalm 34:18",
+        "translation": "BSB",
+        "verseText": "The LORD is near to the brokenhearted; He saves the contrite in spirit.",
+        "verseExcerpt": "The LORD is near to the brokenhearted"
+      },
+      {
+        "id": "rough-04",
+        "text": "Tomorrow is a fresh start. So is the next possession.",
+        "verseRef": "Lamentations 3:22-23",
+        "translation": "BSB",
+        "verseText": "Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!",
+        "verseExcerpt": "They are new every morning; great is Your faithfulness!"
+      },
+      {
+        "id": "rough-05",
+        "text": "Nothing that happened tonight can separate you from God's love.",
+        "verseRef": "Romans 8:37-39",
+        "translation": "BSB",
+        "verseText": "No, in all these things we are more than conquerors through Him who loved us. For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.",
+        "verseExcerpt": "nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord."
+      },
+      {
+        "id": "rough-06",
+        "text": "Weak is where God works. You don't have to be strong right now.",
+        "verseRef": "2 Corinthians 12:9-10",
+        "translation": "BSB",
+        "verseText": "But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.” Therefore I will boast all the more gladly in my weaknesses, so that the power of Christ may rest on me. That is why, for the sake of Christ, I delight in weaknesses, in insults, in hardships, in persecutions, in difficulties. For when I am weak, then I am strong.",
+        "verseExcerpt": "My grace is sufficient for you, for My power is perfected in weakness."
+      }
+    ],
+    "talkButton": "I'll go find Mum or Dad",
+    "talkNote": "This doesn't send anything. It's a reminder to talk.",
+    "okButton": "I'm OK for now"
+  },
+  "carRide": {
+    "firstWords": "I love watching you play.",
+    "steps": [
+      "No game talk unless he starts it. Food, music, anything else.",
+      "If he vents, reflect, don't argue: \"Yeah, that was frustrating.\"",
+      "Later, once he's calm and fed, ask one question:"
+    ],
+    "questions": [
+      "What's one rep you're proud of?",
+      "Did you get a Goliath rep?"
+    ],
+    "privacyFooter": "By design you can't see his journal, moods or whether he did a routine. He shares what he chooses."
+  },
+  "welcomeBack": {
+    "title": "WELCOME BACK. NEXT PLAY.",
+    "body": "Nothing to catch up on. Today is Day {day}, and it starts right here.",
+    "footer": "The days you were away are still in Days whenever you want them."
+  }
+}

@@ -14,7 +14,7 @@
 | Tests | **Vitest** (+ Testing Library) and **Playwright** (WebKit project for iPhone Safari) | Date logic and offline behaviour must be tested |
 | Deploy | **GitHub Actions → GitHub Pages** | `.github/workflows/deploy.yml` is included |
 
-Why not plain HTML/JS: the app has state (settings, journal, progress), content-driven templates and offline caching. React + Dexie keeps that simple and testable. Why not Next.js: it adds server concepts Pages can't run.
+Why not plain HTML/JS: the app has state (settings, totals, journal, kept cards, his own plays), content-driven templates and offline caching. React + Dexie keeps that simple and testable. Why not Next.js: it adds server concepts Pages can't run.
 
 ## GitHub Pages compatibility
 
@@ -24,6 +24,16 @@ Why not plain HTML/JS: the app has state (settings, journal, progress), content-
 - Add `public/.nojekyll`.
 - Repo setting: **Settings → Pages → Source: GitHub Actions**.
 
+## The routine engine
+
+The app has **one routine engine with three moments**: Inspire, Lock in and Reflect (SPEC §2). Build it once and reuse it in Phase 1 and Season mode.
+
+- `src/lib/schedule.ts` decides the **state** (`before | phase1 | gap | phase2`) and the **day type** (`training | game | rest`, plus the `huddle` overlay) for a calendar date.
+- `src/engine/today.ts` turns state + day type + settings + progress into the ordered list of **moment cards** for Today, for example `[chosen, inspire(day 19), lockIn(practice), reflect(practice)]`, or in Season mode `[chosen, shortInspire, lockIn(game), reflect(game, unlocksAt), huddle]`. It is a pure function and fully unit-tested.
+- `src/engine/steps/` holds the building blocks: `ChosenStep`, `DayPageStep`, `PickControllableStep`, `TargetStep`, `PlayCardStep`, `ImageryStep`, `BattleCardStep`, `HowDidItGoStep`, `DidIDoItStep`, `LogRepsStep`, `OneLineStep`, `BreathPrayerStep`, `ResetRepStep`.
+- `src/engine/routines.ts` lists which steps each moment uses for each kind, read from `content/moments.json` (`lockIn.practice.steps`, `lockIn.game.steps`, `lockIn.test.steps`). Season mode does not get its own engine.
+- Every moment can be skipped. A moment not done by the end of the day disappears; nothing records it as missed.
+
 ## File tree
 
 ```
@@ -32,15 +42,17 @@ next-play/
 ├─ CLAUDE.md
 ├─ SPEC.md
 ├─ README.md
-├─ docs/  (ARCHITECTURE, DATA_SCHEMA, DESIGN, MILESTONES, CONTENT_REVIEW)
-├─ design/                      # PNG exports of the mockups (reference only)
+├─ PROMPT_FOR_CLAUDE_CODE.md
+├─ docs/  (ARCHITECTURE, DATA_SCHEMA, DESIGN, MILESTONES, CONTENT_REVIEW, VERSE_CHECK)
+├─ design/                      # exports of the 21 mockup screens (reference only)
 ├─ content/
-│  ├─ config.json
-│  ├─ phase1.json
-│  └─ phase2.json
+│  ├─ config.json               # dates, defaults, reset cue, play cards, copy, Bible attribution
+│  ├─ phase1.json               # 28 Inspire days
+│  ├─ phase2.json               # Season mode: rest days, game-day cards, Huddle questions
+│  └─ moments.json              # Chosen lines, Lock in, Reflect, SOS, rough day, car-ride card
 ├─ public/
 │  ├─ .nojekyll
-│  ├─ icons/ (icon-192.png, icon-512.png, apple-touch-icon.png, maskable-512.png)
+│  └─ icons/ (icon-192.png, icon-512.png, apple-touch-icon.png, maskable-512.png)
 ├─ scripts/
 │  └─ content-check.ts          # validates content with the Zod schemas
 ├─ src/
@@ -49,41 +61,68 @@ next-play/
 │  ├─ styles/ (tokens.css, base.css)
 │  ├─ content/
 │  │  ├─ schema.ts              # Zod schemas + inferred types
-│  │  └─ load.ts                # imports content/*.json, validates, exports typed content
+│  │  ├─ load.ts                # imports content/*.json, validates, exports typed content
+│  │  └─ scripture.ts           # excerpt + ellipsis rules, "· BSB" label, missing-text fallback
 │  ├─ lib/
 │  │  ├─ dates.ts               # calendar-date helpers (todayKey, daysBetween, addDays, weekday)
-│  │  ├─ schedule.ts            # getAppState(settings, today) → before | phase1 | gap | phase2
-│  │  ├─ db.ts                  # Dexie database (settings, journal, progress)
-│  │  ├─ settings.ts            # read/merge config defaults with saved settings
+│  │  ├─ schedule.ts            # getAppState, getDayType, huddle and Reflect unlock times
+│  │  ├─ db.ts                  # Dexie database
+│  │  ├─ totals.ts              # the four totals; the only code that writes them
+│  │  ├─ settings.ts            # merge config defaults with saved settings
 │  │  ├─ backup.ts              # export/import JSON
-│  │  └─ pin.ts                 # parent PIN (hashed with SHA-256 + salt; a convenience lock, not security)
+│  │  └─ pin.ts                 # parent PIN (SHA-256 + salt; a convenience lock, not security)
+│  ├─ engine/
+│  │  ├─ today.ts               # day → ordered moment cards
+│  │  ├─ routines.ts            # moment → steps (from content/moments.json)
+│  │  └─ steps/                 # one component per building block
 │  ├─ components/
-│  │  ├─ TopBar.tsx, TabBar.tsx, Button.tsx, Card.tsx, Pill.tsx
-│  │  ├─ ChosenCard.tsx, TruthCard.tsx, QuestionCard.tsx, QuickTaps.tsx
+│  │  ├─ TopBar, TabBar, Button, Card, Pill, Chip, Stepper (− n +)
+│  │  ├─ ChosenCard, MomentCard, TruthCard, VerseCard, QuestionCard, QuickTaps, KeepCardButton
 │  │  ├─ VideoTile.tsx          # click-to-load YouTube facade
 │  │  ├─ JournalSheet.tsx       # one-line journal bottom sheet
 │  │  ├─ StoneProgress.tsx      # 28 stones, filled when opened
+│  │  ├─ ResetNowButton.tsx     # bottom of Today and in Stones; navigates to #/sos with no await
 │  │  └─ BreathRing.tsx         # Ball · Blow · Next animation (reduced-motion aware)
 │  └─ pages/
-│     ├─ Home.tsx, Days.tsx, DayPage.tsx (→ InspirationDay | ScriptureDay)
-│     ├─ InspirationDay.tsx, ScriptureDay.tsx
-│     ├─ Reset.tsx, Stones.tsx, Journal.tsx
-│     ├─ Settings.tsx, Welcome.tsx, Season.tsx (Phase 2 placeholder)
-├─ tests/ (unit: dates, schedule, schema; e2e: flow.spec.ts, offline.spec.ts)
+│     ├─ Welcome, SetupParent, SetupAthlete
+│     ├─ Today (Phase 1 and Season mode; Welcome back shows once)
+│     ├─ DayPage (→ InspirationDay | ScriptureDay), ResetRep, Done, RestDay
+│     ├─ LockIn, Reflect, Sos, RoughDay, Huddle
+│     ├─ Days, Stones, PlayCard, ResetDrill, Journal
+│     └─ Settings, CarRide, About
+├─ tests/ (unit: dates, schedule, today engine, totals, scripture, schema; e2e: flow, lockin-reflect, sos, offline)
 ├─ index.html                    # includes the Content-Security-Policy meta tag
-├─ vite.config.ts, tsconfig.json, package.json, .eslintrc.cjs
+├─ vite.config.ts, tsconfig.json, package.json, eslint.config.js
 ```
+
+## Routes
+
+Exactly as in SPEC §6, Routes. `#/reset` redirects to `#/sos`. Unknown routes go to `#/`.
 
 ## Content loading
 
-`src/content/load.ts` imports the JSON files at build time (`import phase1 from '../../content/phase1.json'`), validates them with Zod, and exports typed objects. Content is therefore bundled and precached; no runtime fetch. `scripts/content-check.ts` runs the same schemas in CI and prints warnings for:
-- clips with `"reviewed": false` (they render as "Clip coming soon"),
-- scripture entries with empty `text` (they render as "Open your Bible to <ref>"),
-- schedule gaps (missing day numbers, wrong day types).
+`src/content/load.ts` imports the JSON files at build time (`import phase1 from '../../content/phase1.json'`), validates them with Zod, and exports typed objects. Content is bundled and precached; there is no runtime fetch. `scripts/content-check.ts` runs the same schemas in CI.
+
+It **fails** on:
+- a schema error, or a missing or duplicate day number, or odd/even day types out of pattern;
+- empty verse text, or a `translation` other than `BSB`;
+- an `excerpt` / `verseExcerpt` that is not an exact substring of its passage's text;
+- the same reference with different text in two places.
+
+It **warns** on:
+- clips with `"reviewed": false` (they render as "Clip coming soon").
 
 ## Schedule logic
 
-Implement exactly as in `SPEC.md §3`. `getAppState(settings, todayKey)` returns `{ state, dayNumber, phase1Length, daysUntilStart, phase2DayType }`. Unit tests must cover: the day before start, Day 1, Day 28, the gap, grading day, a start date changed to the past/future, and DST boundaries.
+Implement exactly as in SPEC §4. `getAppState(settings, todayKey)` returns `{ state, dayNumber, phase1Length, daysUntilStart }` and `getDayType(settings, todayKey)` returns `training | game | rest`. `isHuddleTime(settings, now)` and `reflectUnlocksAt(settings, tipoff, todayKey)` handle the time-of-day rules. Unit tests must cover: the day before start, Day 1, Day 28, the gap, grading day, a training day before and after `preseasonStart`, a Sunday before and after Phase 1 Day 7 (Huddle), game Reflect locked and unlocked around tip-off + 2 h, a start date changed to the past/future, month boundaries and DST.
+
+## Totals
+
+All four totals (SPEC §1, Totals) are written only through `src/lib/totals.ts`, which exposes `addGiants(n, {goliath})`, `addReset()` and `gatherStone(dayKey)`. There is no function to subtract or reset a total. The SOS screen does not import `totals.ts` (enforce with an ESLint `no-restricted-imports` rule on `src/pages/Sos.tsx`).
+
+## SOS performance
+
+`ResetNowButton` navigates synchronously to `#/sos`. The SOS page is in the main bundle (not lazy-loaded), reads nothing from IndexedDB before first paint, and starts the ring on mount. A Playwright test asserts that SOS is visible less than 2 seconds after the tap on a throttled WebKit profile.
 
 ## YouTube: privacy-enhanced, click-to-load
 
@@ -106,8 +145,8 @@ frame-src https://www.youtube-nocookie.com; media-src 'self' blob:;
 
 ## Storage (Dexie)
 
-Database name `nextplay`, version 1. Tables and fields are in `docs/DATA_SCHEMA.md`. Request persistent storage on first launch (`navigator.storage.persist()`). Backups: Settings → "Export backup" downloads `nextplay-backup-YYYY-MM-DD.json`; "Import" restores it after a confirm step.
+Database name `nextplay`, version 1. Tables and fields are in `docs/DATA_SCHEMA.md`. Request persistent storage on first launch (`navigator.storage.persist()`). Backups: Settings → "Export" downloads `nextplay-backup-YYYY-MM-DD.json`; "Import" restores it after a confirm step.
 
 ## Reminders
 
-No push in v1. The Welcome flow shows how to add an iPhone Shortcuts personal automation ("Time of day → Open URL" with the app URL). Do not implement Web Push.
+No push in v1. Athlete setup shows how to add an iPhone Shortcuts personal automation ("Time of day → Open URL" with the app URL). Do not implement Web Push or any notification to parents.
