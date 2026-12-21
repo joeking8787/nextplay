@@ -46,7 +46,7 @@
         "speaker": "Jeremy Lin",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Jeremy Lin: identity",
       "story": "For years he tried to win over scouts and coaches. Then he decided he wasn't playing to impress anyone, but to glorify God.",
@@ -109,7 +109,7 @@
         "speaker": "Stephen Curry",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "When Steph first accepted Jesus",
       "story": "Four-time NBA champion Steph Curry talks about when he first accepted Jesus.",
@@ -171,7 +171,7 @@
         "speaker": "Patty Mills",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Patty Mills at 18",
       "story": "At 18, Patty Mills was learning his trade in Australia with a dream of the NBA. He became an NBA champion and a five-time Olympian.",
@@ -234,7 +234,7 @@
         "speaker": "Stephen Curry",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Steph Curry on active faith",
       "story": "Steph talks about his relationship with Jesus and how his faith has helped him through his career.",
@@ -297,7 +297,7 @@
         "speaker": "Muggsy Bogues",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Muggsy Bogues at 5'3\"",
       "story": "At 5'3\", Muggsy Bogues is the shortest player in NBA history. He made it work with heart, preparation and basketball IQ.",
@@ -360,7 +360,7 @@
         "speaker": "Isaiah Thomas",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Isaiah Thomas: the last pick",
       "story": "Isaiah Thomas was the very last pick of the 2011 NBA Draft. He became a two-time All-Star.",
@@ -423,7 +423,7 @@
         "speaker": "Muggsy Bogues",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Muggsy Bogues, 1993",
       "story": "A 1993 TV feature on Muggsy Bogues, the shortest player in NBA history, facing much bigger players every night.",
@@ -486,7 +486,7 @@
         "speaker": "Jeremy Lin",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Jeremy Lin: faith over fear",
       "story": "Jeremy Lin talks about working his way back toward the NBA and choosing faith over fear.",
@@ -548,7 +548,7 @@
         "speaker": "Patty Mills",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Patty Mills in 2007",
       "story": "In 2007, an 18-year-old Patty Mills talked about his dream of playing in the NBA. Watch the work that came before the dream.",
@@ -611,7 +611,7 @@
         "speaker": "Stephen Curry",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Why Curry smiled after missing two free throws",
       "story": "Game 7. Two misses in a row. He smiled on purpose, then kept shooting and finished with 50.",
@@ -674,7 +674,7 @@
         "speaker": "Muggsy Bogues",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false,
+        "reviewed": true,
         "reviewNote": "Long interview: choose a 2-3 minute segment"
       },
       "clipTitle": "Muggsy Bogues: heart and hustle",
@@ -738,7 +738,7 @@
         "speaker": "Stephen Curry",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "The verse on Steph's shoes",
       "story": "Steph wears a Bible verse on his shoes. Here's the story behind Philippians 4:13.",
@@ -801,7 +801,7 @@
         "speaker": "Jeremy Lin",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false,
+        "reviewed": true,
         "reviewNote": "Long talk: choose a 2-3 minute segment"
       },
       "clipTitle": "Jeremy Lin's testimony",
@@ -865,7 +865,7 @@
         "speaker": "Stephen Curry and Sydney McLaughlin",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false
+        "reviewed": true
       },
       "clipTitle": "Steph Curry and Sydney McLaughlin on faith",
       "story": "Two of the world's best athletes on why what they have in Christ is greater than anything they win.",
