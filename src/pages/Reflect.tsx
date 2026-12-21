@@ -8,6 +8,8 @@ import ui from '../components/ui.module.css';
 import { moments } from '../content/load';
 import { todayKey } from '../lib/dates';
 import { saveReflect, targetLine, todaysLockIn } from '../lib/routines';
+import { isReflectUnlocked } from '../lib/schedule';
+import { useSettings } from '../lib/useSettings';
 import { useAsync } from '../lib/useAsync';
 
 const rf = moments.reflect;
@@ -18,12 +20,20 @@ export function Reflect() {
   const kind = useParams().kind as 'practice' | 'game';
   const navigate = useNavigate();
   const date = todayKey();
-  const [lockIn] = useAsync(() => todaysLockIn(date));
+  const [loaded] = useAsync(async () => ({ row: await todaysLockIn(date) }));
+  const lockIn = loaded?.row;
+  const settings = useSettings();
   const [did, setDid] = useState<keyof typeof DID>();
   const [how, setHow] = useState<keyof typeof HOW>();
   const [reps, setReps] = useState(0);
   const [best, setBest] = useState('');
   if (kind !== 'practice' && kind !== 'game') return <Navigate to="/" replace />;
+  if (kind === 'game') {
+    // Game Reflect stays locked until tip-off + 2 h (SPEC §3).
+    if (!settings || !loaded) return null;
+    if (!isReflectUnlocked(settings, lockIn?.tipoff, date, new Date()))
+      return <Navigate to="/" replace />;
+  }
   const spec = rf[kind];
   const target = lockIn?.target ?? moments.lockIn.target.default;
 
