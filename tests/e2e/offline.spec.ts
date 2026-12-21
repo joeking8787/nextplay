@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('loads in Airplane mode after one visit', async ({ page, context }) => {
+test('loads in Airplane mode after one visit', async ({ page, context, browserName }) => {
+  // Playwright's WebKit can't emulate offline while a service worker serves the
+  // page (navigation fails with "WebKit encountered an internal error").
+  // iPhone Safari is checked by hand: Add to Home Screen, then Airplane mode.
+  test.skip(browserName === 'webkit', 'Offline emulation with a service worker is Chromium-only');
+
   await page.goto('./#/');
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
 
