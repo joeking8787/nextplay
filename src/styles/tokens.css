@@ -31,9 +31,9 @@
   /* Image overlays: put text only on the solid part of the scrim */
   --np-scrim: linear-gradient(
     180deg,
-    rgba(7, 11, 18, 0) 20%,
-    rgba(7, 11, 18, 0.82) 52%,
-    rgba(7, 11, 18, 0.96) 70%
+    rgba(7, 11, 18, 0) 28%,
+    rgba(7, 11, 18, 0.72) 56%,
+    rgba(7, 11, 18, 0.94) 76%
   );
   --np-scrim-strong: linear-gradient(
     180deg,

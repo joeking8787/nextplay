@@ -33,20 +33,24 @@ No red anywhere, including errors. The breath ring runs a 10 s cycle and stops u
 
 ## Scenes (`public/scenes/*.webp`)
 
-Ten local images, precached so they work offline. Which scene goes where, its `alt` text and its `object-position` live in `config.json` `scenes`, never in a component.
+Twelve local images, precached so they work offline. Which scene goes where, its `alt` text and its `object-position` live in `config.json` `scenes`, never in a component.
 
-| Scene | Used on | `object-position` |
+**The look (sunrise set, 22 Dec 2026):** always morning, always hopeful. A bright sky with a risen sun, ink silhouettes with a thin gold edge and an amber glow, and fine court arcs round the sun (the DunkApp drawing style). No night skies, no storms. The app stays dark; the light comes from the images. Keep the sun and the subject in the top half of the frame, because text and its gradient cover the bottom half. Draw or change a scene in `design/sunrise-scenes/scenes.html`, then run `node design/sunrise-scenes/render.js`.
+
+| Scene | Shows | Used on |
 | --- | --- | --- |
-| `chosen` | Chosen card on Today, Days hero, Week 1 banner, Truth card on day pages | `50% 70%` |
-| `giants` | Week 2 banner, Lock in battle card | `50% 40%` |
-| `getup` | Week 3 banner, default Inspire video thumbnail | `50% 50%` |
-| `stones` | Stones hero, Week 4 banner | `50% 70%` |
-| `court` | Lock in hero and Today row | `50% 35%` |
-| `lake` | Reflect hero and row, SOS background, Drill card on Stones | `40% 45%` |
-| `home` | Huddle hero and Today row | `33% 60%` |
-| `sea` | Rough day hero and Today row | `50% 50%` |
-| `road` | Car-ride card hero | `50% 60%` |
-| `forest` | Journal hero, "Big test" row | `55% 40%` |
+| `chosen` | Shepherd and sheep in front of the sun | Chosen card on Today, Days hero, Week 1 banner, Truth card |
+| `giants` | Boy facing a mountain, sun breaking over it | Week 2 banner, Lock in battle card |
+| `getup` | Boy running up a hill | Week 3 banner, default video thumbnail |
+| `stones` | Five smooth stones on a creek bank | Stones hero, Week 4 banner |
+| `court` | Hoop in front of a basketball sun | Lock in hero and Today row |
+| `lake` | Boy on a jetty at sunrise | Reflect hero and row, Drill card |
+| `home` | Family outside a lit house | Huddle hero and Today row |
+| `sea` | Small boat on a bright, calm sea | Rough day hero and row, SOS background |
+| `road` | Open road into the sunrise | Car-ride card hero, video thumbnails |
+| `forest` | Sunbeams on a pine path | Journal hero, "Big test" row |
+| `leap` | Boy leaping with a ball, no make shown | Video thumbnails |
+| `summit` | Boy with open arms above the clouds | Video thumbnails |
 
 A clip's thumbnail uses its week's scene (`scenes.weeks`), and `scenes.videoPositions` shifts the crop so neighbours differ. **Text on an image always sits on a gradient**, anchored to the bottom. A scene is decoration (`alt=""`) when it sits inside a labelled control.
 
@@ -76,7 +80,7 @@ This section wins over the older layout notes below where they differ. Copy and 
 
 1. **Today (`#/`):** date, "Hey [Name]" title and a 44 px gear (top right) that opens Settings behind the PIN, replacing the "Settings (parents)" link. Chosen image card (`chosen`). "Today" heading with "Day 1 of 28" and the 28 small progress dots (no streak). On an Inspired by Others day the Inspire moment is a **video card** linking to the day page; on a Hear God Speak day it's an image card with the day title. Below: the day's moment rows (Lock in, Reflect, Huddle) as thumb rows in one group card, totals (Days done, Giants faced) as two stat tiles, then Rough day and Big test thumb rows. Floating Reset button. Season mode Today uses the same parts.
 2. **Day page (`#/day/:n`):** a stepper with a 6-segment progress bar and "n of 6": Watch (video card, story) → Question (two answers; after a pick, one line of feedback: `copy.questionYes` or `copy.questionOther`, no red, no score) → Truth (image card, Keep card) → Today's play (Say it, Thank input, Do it with a basketball glyph, not a radio-like target) → Reset rep → Done. Back and Next are fixed at the bottom. Keep the Stone moment step between the day page and the reset rep on stone days, and keep every existing route: the stepper may live inside the day page, but `#/day/:n/stones`, `/reset` and `/done` must still open their step directly. Hear God Speak days use the same stepper with their own steps (Read it slowly, Pray card).
-3. **Reset rep and SOS (`#/day/:n/reset`, `#/sos`):** `--np-night` (SOS shows the `lake` scene under a heavy gradient). Step names Ball it up · Blow it out · Next are **plain text with the active one underlined**, not boxes. The ring word and the line under it always match the current step. "Next" moves through the three steps; only after Next does "I'm good. Next play." show (the old single tap skipped the breathing). "Still rough" stays. Close button uses the glass style, never a white circle.
+3. **Reset rep and SOS (`#/day/:n/reset`, `#/sos`):** `--np-night` (SOS shows the `sea` scene under a heavy gradient). Step names Ball it up · Blow it out · Next are **plain text with the active one underlined**, not boxes. The ring word and the line under it always match the current step. "Next" moves through the three steps; only after Next does "I'm good. Next play." show (the old single tap skipped the breathing). "Still rough" stays. Close button uses the glass style, never a white circle.
 4. **Lock in (`#/lockin/:kind`):** `court` hero with kicker ("Before the game · 9 min"), title and the body line, with tip-off time in the subtitle (not a pill in the top bar). Step cards: controllable chips plus a "Write my own" text button, target stepper, play card row (ink title), Picture it chips and script, Battle card as an image card (`giants`), reset rep steps as readable numbered rows on the card (today they're dark text on navy and can't be read). Primary "Lock in. Go play." fixed at the bottom.
 5. **Reflect (`#/reflect/:kind`):** `lake` hero. When it's still locked, show it (don't redirect to Today) with a note at the top: "Opens at 8:00 pm, two hours after tip-off." Chips for How did it go and Did you do it; "Rough one" shows a thumb row into Rough day. Reps stepper with **one** target line ("Target 3 · you logged 2. That's still a rep."). Lion & bear input with a one-line explanation. Breath prayer on an `--np-accent-soft` card, not a button.
 6. **Huddle (`#/huddle`):** `home` hero, the question on a `--np-surface-1` card in Scripture type with a warm label, not a button. "We talked".

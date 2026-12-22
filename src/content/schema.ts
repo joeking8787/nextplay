@@ -350,6 +350,8 @@ export const SceneKey = z.enum([
   'sea',
   'road',
   'forest',
+  'leap',
+  'summit',
 ]);
 const SceneScreen = z.enum([
   'today',

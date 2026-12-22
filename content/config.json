@@ -155,53 +155,63 @@
     "images": {
       "chosen": {
         "file": "chosen.webp",
-        "alt": "A shepherd and his sheep on a hill at dawn",
-        "position": "50% 70%"
+        "alt": "A shepherd and his sheep on a hilltop, in front of the rising sun",
+        "position": "63% 50%"
       },
       "giants": {
         "file": "giants.webp",
-        "alt": "A tiny figure below a towering peak",
-        "position": "50% 40%"
+        "alt": "A boy facing a huge mountain as the sun breaks over its shoulder",
+        "position": "48% 40%"
       },
       "getup": {
         "file": "getup.webp",
-        "alt": "Sunrise breaking over misty ridges",
-        "position": "50% 50%"
+        "alt": "A boy running up a hill at sunrise",
+        "position": "68% 45%"
       },
       "stones": {
         "file": "stones.webp",
-        "alt": "Smooth stones in a creek under the moon",
-        "position": "50% 70%"
+        "alt": "Five smooth stones on a creek bank in morning light",
+        "position": "52% 60%"
       },
       "court": {
         "file": "court.webp",
-        "alt": "An empty basketball court under arena lights",
-        "position": "50% 35%"
+        "alt": "An outdoor basketball court with the sun rising behind the hoop",
+        "position": "50% 30%"
       },
       "lake": {
         "file": "lake.webp",
-        "alt": "Stars over a still mountain lake",
-        "position": "40% 45%"
+        "alt": "A boy on a jetty, watching the sun rise over a still lake",
+        "position": "42% 45%"
       },
       "home": {
         "file": "home.webp",
-        "alt": "A warm-lit house on a hill at dusk",
-        "position": "33% 60%"
+        "alt": "A family outside a warm-lit house on a hill, sun low behind them",
+        "position": "32% 60%"
       },
       "sea": {
         "file": "sea.webp",
-        "alt": "A calm sea at dusk",
-        "position": "50% 50%"
+        "alt": "A small boat on a bright, calm sea at sunrise",
+        "position": "50% 45%"
       },
       "road": {
         "file": "road.webp",
-        "alt": "A road into the hills at dusk",
-        "position": "50% 60%"
+        "alt": "An open road running toward the sunrise",
+        "position": "50% 50%"
       },
       "forest": {
         "file": "forest.webp",
-        "alt": "A misty pine forest",
-        "position": "55% 40%"
+        "alt": "Sunbeams on a path through a pine forest",
+        "position": "56% 45%"
+      },
+      "leap": {
+        "file": "leap.webp",
+        "alt": "A boy leaping with a basketball in front of the rising sun",
+        "position": "44% 35%"
+      },
+      "summit": {
+        "file": "summit.webp",
+        "alt": "A boy with open arms on a mountain top above the clouds at sunrise",
+        "position": "50% 35%"
       }
     },
     "screens": {
@@ -215,7 +225,7 @@
       "battle": "giants",
       "test": "forest",
       "reflect": "lake",
-      "sos": "lake",
+      "sos": "sea",
       "huddle": "home",
       "rough": "sea",
       "carRide": "road",
@@ -225,26 +235,35 @@
       "chosen": {
         "banner": "chosen",
         "videos": [
+          "summit",
           "getup",
+          "leap",
           "chosen"
         ]
       },
       "giants": {
         "banner": "giants",
         "videos": [
-          "giants"
+          "giants",
+          "leap",
+          "summit"
         ]
       },
       "getup": {
         "banner": "getup",
         "videos": [
-          "getup"
+          "getup",
+          "leap",
+          "road"
         ]
       },
       "battle": {
         "banner": "stones",
         "videos": [
-          "stones"
+          "stones",
+          "leap",
+          "summit",
+          "giants"
         ]
       }
     },
