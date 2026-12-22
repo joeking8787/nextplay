@@ -3,14 +3,29 @@ import { useState } from 'react';
 import { config } from '../content/load';
 import type { Clip } from '../content/schema';
 import { useOnline } from '../lib/useAsync';
-import { embedUrl } from '../lib/video';
+import { embedUrl, isPlayable } from '../lib/video';
 import ui from './ui.module.css';
+
+/** The YouTube player. Render it only after a tap, for a playable clip. */
+export function VideoPlayer({ clip, title }: { clip: Clip; title: string }) {
+  return (
+    <div className={ui.video}>
+      <iframe
+        src={embedUrl(clip)}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    </div>
+  );
+}
 
 /** Click-to-load facade: no third-party request until he taps play. */
 export function VideoTile({ clip, title }: { clip: Clip | null; title: string }) {
   const online = useOnline();
   const [playing, setPlaying] = useState(false);
-  const playable = clip !== null && (clip.reviewed || !config.video.onlyReviewed);
+  const playable = clip !== null && isPlayable(clip);
 
   if (!playable || !online) {
     return (
@@ -21,19 +36,7 @@ export function VideoTile({ clip, title }: { clip: Clip | null; title: string })
       </div>
     );
   }
-  if (playing) {
-    return (
-      <div className={ui.video}>
-        <iframe
-          src={embedUrl(clip)}
-          title={title}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      </div>
-    );
-  }
+  if (playing) return <VideoPlayer clip={clip} title={title} />;
   return (
     <button
       type="button"

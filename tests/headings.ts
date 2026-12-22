@@ -10,6 +10,7 @@ const built: Record<string, string> = {
   '/day/:n/reset': 'Ball · Blow · Next',
   '/day/:n/done': "TODAY'S REP DONE",
   '/days': 'Days',
+  '/videos': 'Videos',
   '/journal': 'Journal',
   '/sos': 'Reset',
   '/reset': 'Reset',

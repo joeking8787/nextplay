@@ -20,6 +20,7 @@ export const routeStubs: readonly RouteStub[] = [
   { path: '/rough', screen: 'Rough day' },
   { path: '/huddle', screen: 'Huddle' },
   { path: '/days', screen: 'Days' },
+  { path: '/videos', screen: 'Videos' },
   { path: '/stones', screen: 'Stones' },
   { path: '/stones/drill', screen: 'Reset drill' },
   { path: '/stones/play/:id', screen: 'Play card' },

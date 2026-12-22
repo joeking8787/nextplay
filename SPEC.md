@@ -212,7 +212,7 @@ huddle overlay: weekday == "sun" and local time >= huddleFrom and (state == "pha
 
 - Today's session is always the calendar day. There is no catch-up pressure.
 - Every unlocked earlier day is in the **Days** list and can be opened at any time.
-- Future days are locked, except in parent Preview mode.
+- Future days are locked, except in parent Preview mode. Their clips are not: every clip can be watched any time in **Videos**. The day's question, truth card and reset still wait for the day.
 - No streaks, no "missed" counts. Totals only go up ("Days done" = days opened at least once).
 - After 3+ days away, Home shows "Welcome back. Next play." once.
 - A Lock in or Reflect that wasn't done simply disappears at the end of the day. It is never listed as missed.
@@ -267,7 +267,7 @@ Today (Phase 1)
   ├─ "Rough day?" link → Rough day
   ├─ Settings gear (asks for the parent PIN) → Settings
   ├─ Reset now (bottom, thumb reach; 1 tap, no questions) → SOS
-  └─ Tabs: Today · Days · Stones · Journal
+  └─ Tabs: Today · Days · Videos · Stones · Journal
 
 Today (Season mode)
   ├─ Chosen card
@@ -280,6 +280,7 @@ Today (Season mode)
   └─ Reset now (bottom) → SOS
 
 Welcome back (3+ days away, once) → Today
+Videos → every clip by week, with its caption and virtue; tap to play in place
 Days → 28 days by week; opened, today, locked; open any unlocked day; Season mode date
 Stones → My 5 Stones (tap → stone detail; Change → My Stones editor) · Reset now · reset drill · play cards (Goliath, Next shot, Stuck question, his own) → play card · kept verse cards · lifetime totals
 Journal → My Stones (his five, Edit → My Stones editor) · all entries, newest first (Write a line, Hear God Speak answers, Reflect best reps, thanks, yesterday's play, stone changes); filters All · Lion & bear · Kept cards · Stones; private
@@ -310,6 +311,7 @@ Hash-based (see ARCHITECTURE).
 | `#/rough` | Rough day routine |
 | `#/huddle` | Sunday Huddle |
 | `#/days` | Days list |
+| `#/videos` | Video library |
 | `#/stones` | Stones |
 | `#/stones/drill` | Reset drill (counted reps) |
 | `#/stones/play/:id` | Play card (built-in or his own) |

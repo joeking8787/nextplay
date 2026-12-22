@@ -42,6 +42,7 @@ describe('routes', () => {
       '/rough',
       '/huddle',
       '/days',
+      '/videos',
       '/stones',
       '/stones/drill',
       '/stones/play/:id',

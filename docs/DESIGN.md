@@ -35,7 +35,7 @@ Type: **Inter** 400/500/600/700 for UI; **Barlow Condensed** 700 for titles, cou
 - **Verse card:** white, radius 22. Full BSB text 20–21 px/1.4 600 `--ink` in curly quotes; then `{ref} · BSB` 13 px `--muted` and a **Keep card** button (star icon, "Keep" / "Kept").
 - **Truth card:** `--primary` background, our own line in white 15 px 500; then the BSB excerpt in italics 13 px `--surface` with `…` where words are cut; then `{ref} · BSB` 12 px `--line`; star **Keep card** button (44 px) at the right.
 - **Reset now button:** fixed at the bottom of Today above the tab bar, full width, `--night-bg` with `--night-accent` text "Reset now" and "Ball · Blow · Next". One tap → `#/sos`.
-- **Tab bar:** Today · Days · Stones · Journal (white, 1 px `--surface` top border, 11 px labels).
+- **Tab bar:** Today · Days · Videos · Stones · Journal (white, 1 px `--surface` top border, 11 px labels).
 - **Chips:** 44 px, `--line` border, white; selected = 2 px `--primary` border on `--surface`, 600 `--primary` text.
 - **Stepper:** − number + with 44 px buttons, number in Barlow Condensed 40 px.
 - **Stone tile:** white card, radius 18, min 44 px tall: a small smooth-stone graphic in `--sky-300` (sage when it's one of his), stone name in Barlow Condensed 22 px, the `line` in 13 px `--muted-2`. Optional star (44 px) top right before Day 7; "Draft" pill on his stones until Day 28.
@@ -149,6 +149,9 @@ Kicker `MY STONES` (Day 7: `DAY 7 · PICK YOUR DRAFT STONES`). Lines from `stone
 
 ### 25. Stone check (`#/day/:n/stones` on Days 14 and 21; Season monthly card)
 Kicker `DAY 14 · STONE CHECK`, title "STONE CHECK". His five as tiles. The prompt from `stones.moments.check14` / `check21` with his five as single-select chips (optional; not saved, it's a moment to think). Two buttons: "Keep my stones" (primary → Reset rep) · "Change a stone" (→ screen 24, then back to Reset rep). Day 28 (`carry`) uses the same layout with title "CARRY YOUR STONES", the carry lines and one button "Carry them"; the Draft pills disappear after it.
+
+### 26. Videos (`#/videos`)
+Title "VIDEOS", Chosen card, one muted line, then every clip in `phase1.json` under its week title. Each white card: a 128 px court thumbnail with a play circle beside the virtue pill and clip title (one tap target); the day's `story` as the caption; then "HUMBLE: I don't need to show off…", the virtue and its line. The virtue is the day's stone; a clip day with no stone (Day 1) has its own `virtue`. Tapping swaps the row for the 16:9 player with a **Close** button; only one plays at a time. All clips play any day, even when the day is locked. No watched marks, counts or YouTube thumbnails. Offline: captions stay, play circles go, and the muted line shows the offline copy. Unreviewed: "Clip coming soon."
 
 ## Copy tone (keep)
 

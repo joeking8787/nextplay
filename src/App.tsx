@@ -23,6 +23,7 @@ import { StoneDetail } from './pages/StoneDetail';
 import { StoneMoment } from './pages/StoneMoment';
 import { Stones } from './pages/Stones';
 import { Today } from './pages/Today';
+import { Videos } from './pages/Videos';
 import { routeStubs } from './routes';
 
 // Screens built so far; every other route is still a placeholder.
@@ -33,6 +34,7 @@ const built: Record<string, ReactElement> = {
   '/day/:n/reset': <ResetRep />,
   '/day/:n/done': <Done />,
   '/days': <Days />,
+  '/videos': <Videos />,
   '/journal': <Journal />,
   '/journal/stones': <MyStones />,
   '/stones/stone/:id': <StoneDetail />,
