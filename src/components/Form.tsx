@@ -1,6 +1,7 @@
 // Small shared form pieces: chip picker, − n + stepper, schedule fields.
 import type { ReactNode } from 'react';
 
+import { Icon } from './Icon';
 import ui from './ui.module.css';
 
 export function Chips<T extends string>({
@@ -9,22 +10,24 @@ export function Chips<T extends string>({
   onChange,
   label,
   multi,
+  className = '',
 }: {
-  options: readonly T[] | readonly { value: T; label: string }[];
+  options: readonly (T | { value: T; label: string })[];
   value: T | readonly T[] | undefined;
   onChange: (v: T) => void;
   label: string;
   multi?: boolean;
+  className?: string;
 }) {
   const opts = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o));
   const on = (v: T) => (Array.isArray(value) ? value.includes(v) : value === v);
   return (
-    <div role="group" aria-label={label} style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+    <div role="group" aria-label={label} className={`${ui.chips} ${className}`}>
       {opts.map((o) => (
         <button
           key={o.value}
           type="button"
-          className={ui.option}
+          className={ui.chip}
           aria-pressed={on(o.value)}
           data-multi={multi ? '' : undefined}
           onClick={() => onChange(o.value)}
@@ -42,49 +45,41 @@ export function Stepper({
   max,
   onChange,
   label,
-  aside,
 }: {
   value: number;
   min: number;
   max: number;
   onChange: (n: number) => void;
   label: string;
-  aside?: ReactNode;
 }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+    <div className={ui.stepper}>
       <button
         type="button"
-        className={ui.round}
+        className={ui.step}
         aria-label={`Less ${label}`}
         disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
       >
-        −
+        <Icon name="minus" />
       </button>
-      <output
-        aria-label={label}
-        style={{ font: '700 32px var(--font-display)', minWidth: 32, textAlign: 'center' }}
-      >
-        {value}
-      </output>
+      <output aria-label={label}>{value}</output>
       <button
         type="button"
-        className={ui.round}
+        className={ui.step}
         aria-label={`More ${label}`}
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
       >
-        +
+        <Icon name="plus" />
       </button>
-      {aside}
     </div>
   );
 }
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+    <label className={ui.field}>
       <span className={ui.cardLabel}>{label}</span>
       {children}
     </label>

@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
 import { BottomBar } from '../components/Chrome';
-import { MyStoneTiles } from '../components/Stones';
+import { Icon } from '../components/Icon';
+import { Hero, ImageCard, Row } from '../components/Scene';
+import { MyStoneTiles, StarButton, StoneTile } from '../components/Stones';
+import s from '../components/stones.module.css';
 import ui from '../components/ui.module.css';
 import { config, stones } from '../content/load';
 import { verseLabel } from '../content/scripture';
 import { listKept } from '../lib/journal';
 import { addPlay, listPlays } from '../lib/plays';
+import { sceneFor } from '../lib/scenes';
 import { getStonesState } from '../lib/stones';
 import { getTotals } from '../lib/totals';
 import { useAsync } from '../lib/useAsync';
@@ -25,25 +29,34 @@ export function Stones() {
   return (
     <>
       <main className={`${ui.page} ${ui.pageTabs}`}>
-        <h1 className={ui.title}>My stones</h1>
-        <p className={ui.muted}>David picked five smooth stones. These are yours.</p>
+        <Hero
+          scene={sceneFor('stones')}
+          title="My stones"
+          subtitle="David picked five smooth stones. These are yours."
+        />
 
-        <div className={ui.topBar}>
-          <h2 className={ui.cardLabel}>My 5 Stones</h2>
-          {!!data?.stones.mine.length && (
-            <Link to="/journal/stones" className={ui.link}>
-              Change
-            </Link>
-          )}
-        </div>
         {data && data.stones.mine.length > 0 && (
           <>
+            <div className={ui.topBar}>
+              <h2 className={ui.cardLabel}>My 5 Stones</h2>
+              <Link to="/journal/stones" className={ui.link}>
+                Change
+              </Link>
+            </div>
             <MyStoneTiles state={data.stones} />
             <p className={ui.muted}>{config.copy.stonesEditHint}</p>
           </>
         )}
         {data?.stones.mine.length === 0 && (
           <section className={ui.card} aria-label="My 5 Stones">
+            <h2 className={ui.cardLabel}>My 5 Stones</h2>
+            <ol className={`${s.slots} ${s.round}`} aria-hidden="true">
+              {Array.from({ length: stones.maxStones }, (_, i) => (
+                <li key={i}>
+                  <span className={`${s.slot} ${s.empty}`}>{i + 1}</span>
+                </li>
+              ))}
+            </ol>
             <p className={ui.cardText}>You'll pick your stones on Day {stones.moments.pick.day}</p>
             <Link to="/day/1/stones?look" className={ui.link}>
               Look at the stones
@@ -51,26 +64,39 @@ export function Stones() {
           </section>
         )}
 
-        <section
-          className={ui.card}
-          style={{ background: 'var(--night-bg)', color: 'var(--night-text)' }}
-        >
-          <p className={ui.cardLabel} style={{ color: 'var(--night-accent)' }}>
-            Every play starts with {config.resetCue.short}
-          </p>
-          <div className={ui.btnRow}>
-            <Link to="/stones/drill" className={ui.btn}>
+        {data && (
+          <section className={ui.stack} aria-label="The 12 stones">
+            <div className={ui.headingRow}>
+              <h2 className={ui.heading}>The {stones.stones.length} stones</h2>
+              <p className={ui.small}>Swipe for more</p>
+            </div>
+            <div className={s.strip}>
+              {stones.stones.map((stone) => (
+                <StoneTile
+                  key={stone.id}
+                  view={stone}
+                  his={data.stones.mine.some((m) => m.stoneId === stone.id)}
+                  to={`/stones/stone/${stone.id}`}
+                  action={
+                    data.stones.mine.length === 0 && (
+                      <StarButton stone={stone} starred={data.stones.starred.includes(stone.id)} />
+                    )
+                  }
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <ImageCard scene={sceneFor('drill')} size="short" label="Drill">
+          <div className={ui.drill}>
+            <p className={ui.kicker}>Every play starts with</p>
+            <p className={ui.title}>{config.resetCue.short}</p>
+            <Link to="/stones/drill" className={ui.btnPrimary}>
               Drill
             </Link>
-            <Link
-              to="/sos"
-              className={ui.btnPrimary}
-              style={{ background: 'var(--night-accent)', color: 'var(--night-bg)' }}
-            >
-              Reset now
-            </Link>
           </div>
-        </section>
+        </ImageCard>
 
         <div className={ui.totals} aria-label="Totals">
           {(
@@ -87,25 +113,30 @@ export function Stones() {
           ))}
         </div>
 
-        <h2 className={ui.cardLabel}>My plays</h2>
-        {data?.plays.map((p) => (
-          <Link key={p.id} to={`/stones/play/${p.id}`} className={ui.momentWhite}>
-            <span>
-              <strong>{p.name}</strong>
-              <span>{p.subtitle ?? p.say}</span>
-            </span>
-            <span aria-hidden="true">›</span>
-          </Link>
-        ))}
+        <h2 className={ui.heading}>My plays</h2>
+        {data && (
+          <div className={ui.group}>
+            {data.plays.map((p) => (
+              <Row
+                key={p.id}
+                to={`/stones/play/${p.id}`}
+                title={p.name}
+                sub={p.subtitle ?? p.say}
+                display
+              />
+            ))}
+          </div>
+        )}
         {writing ? (
           <OwnPlayForm onCancel={() => setWriting(false)} />
         ) : (
           <button type="button" className={ui.btn} onClick={() => setWriting(true)}>
-            + Write my own play
+            <Icon name="plus" size={20} />
+            Write my own play
           </button>
         )}
 
-        <h2 className={ui.cardLabel}>Kept cards</h2>
+        <h2 className={ui.heading}>Kept cards</h2>
         {data?.kept.length === 0 && (
           <p className={ui.muted}>Tap Keep on a verse card to keep it here.</p>
         )}
@@ -117,13 +148,13 @@ export function Stones() {
                 <p className={ui.cardText}>{k.ownWords}</p>
               </>
             ) : (
-              <p className={ui.cardText}>{k.verseText}</p>
+              <p className={ui.scriptureItalic}>{k.verseText}</p>
             )}
             <p className={ui.refs}>{verseLabel(k.verseRef)}</p>
           </article>
         ))}
       </main>
-      <BottomBar resetNow />
+      <BottomBar />
     </>
   );
 }
@@ -132,7 +163,7 @@ function OwnPlayForm({ onCancel }: { onCancel: () => void }) {
   const navigate = useNavigate();
   const [f, setF] = useState({ name: '', if: '', say: '', do: '' });
   const field = (k: keyof typeof f, label: string) => (
-    <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+    <label className={ui.field}>
       <span className={ui.muted}>{label}</span>
       <input
         className={ui.input}

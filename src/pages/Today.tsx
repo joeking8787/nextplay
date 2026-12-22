@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 
-import { BottomBar } from '../components/Chrome';
+import { BottomBar, DayDots } from '../components/Chrome';
 import { ChosenCard, TruthCard, VerseCard } from '../components/Cards';
+import { Icon } from '../components/Icon';
+import { ImageCard, Row } from '../components/Scene';
 import { YesterdayPlayCard } from '../components/TodaysPlay';
 import ui from '../components/ui.module.css';
+import { VideoLinkCard } from '../components/VideoTile';
 import { config, moments, phase1, phase2, stones } from '../content/load';
 import { buildToday, type MomentCard, type TodayInput } from '../engine/today';
 import { db, type RoutineRow } from '../lib/db';
@@ -20,24 +23,51 @@ import {
   type RestPick,
   type ShortInspirePick,
 } from '../lib/season';
+import { sceneFor, weekBanner, type SceneImage } from '../lib/scenes';
 import { getAppState } from '../lib/schedule';
 import { getMyStones } from '../lib/stones';
 import { getTotals, type Totals } from '../lib/totals';
 import { formatDay, useAsync } from '../lib/useAsync';
+import { sceneForClip } from '../lib/videos';
 
+/** Phase 1 Inspire: a video card for a clip day, an image card for a Hear God Speak day. */
 function InspireCard({ n }: { n: number }) {
   const day = getDay(n);
   if (!day) return null;
+  if (day.type === 'inspiration')
+    return (
+      <VideoLinkCard
+        to={`/day/${n}`}
+        clip={day.clip}
+        scene={sceneForClip(n)}
+        title={day.clipTitle}
+        sub={`Inspire · ${day.title} · ${day.minutes} min`}
+      />
+    );
   return (
-    <Link to={`/day/${n}`} className={ui.momentPrimary}>
-      <span className={ui.cardLabel}>
-        Inspire · Day {n} of {phase1.lengthDays}
-      </span>
-      <span className={ui.momentTitle}>{day.title}</span>
-      <span className={ui.momentMeta}>
-        {day.kicker} · {day.minutes} min
-      </span>
-    </Link>
+    <InspireImageCard
+      to={`/day/${n}`}
+      scene={weekBanner(day.theme)}
+      kicker="Inspire"
+      title={day.title}
+      meta={`${day.kicker} · ${day.minutes} min`}
+    />
+  );
+}
+
+function InspireImageCard(p: {
+  to: string;
+  scene: SceneImage;
+  kicker: string;
+  title: string;
+  meta: string;
+}) {
+  return (
+    <ImageCard scene={p.scene} to={p.to}>
+      <span className={ui.kicker}>{p.kicker}</span>
+      <span className={ui.title}>{p.title}</span>
+      <span className={ui.small}>{p.meta}</span>
+    </ImageCard>
   );
 }
 
@@ -46,10 +76,10 @@ const DAY_TYPE_LABEL = { training: 'Training day', game: 'Game day', rest: 'Rest
 function ShortInspire({ pick }: { pick?: ShortInspirePick }) {
   if (!pick) return null;
   return (
-    <section aria-label="Inspire" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <section aria-label="Inspire" className={ui.stack}>
       <p className={ui.cardLabel}>Inspire · {phase2.shortInspire.minutes} min</p>
       {pick.kind === 'game' ? (
-        <TruthCard sourceId={pick.card.id} {...pick.card} />
+        <TruthCard sourceId={pick.card.id} {...pick.card} scene={sceneFor('battle')} />
       ) : (
         <>
           <VerseCard
@@ -68,13 +98,21 @@ function RestCard({ date, pick }: { date: string; pick?: RestPick }) {
   const title =
     pick?.kind === 'rest' ? pick.day.title : pick?.kind === 'kept' ? phase2.keptRestPage.title : '';
   return (
-    <Link to={`/rest/${date}`} className={ui.momentPrimary}>
-      <span className={ui.cardLabel}>Inspire · {phase2.dayTypes.rest.title}</span>
-      <span className={ui.momentTitle}>{title}</span>
-      <span className={ui.momentMeta}>{phase2.dayTypes.rest.minutes} min</span>
-    </Link>
+    <InspireImageCard
+      to={`/rest/${date}`}
+      scene={sceneFor('truth')}
+      kicker={`Inspire · ${phase2.dayTypes.rest.title}`}
+      title={title}
+      meta={`${phase2.dayTypes.rest.minutes} min`}
+    />
   );
 }
+
+/** Lock in, Reflect and Huddle are rows in one group; everything else is its own card. */
+const isRow = (c: MomentCard) => c.type === 'lockIn' || c.type === 'reflect' || c.type === 'huddle';
+
+const clock = (d?: Date) =>
+  d?.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }) ?? '';
 
 function Moment({
   card,
@@ -90,11 +128,8 @@ function Moment({
   switch (card.type) {
     case 'countdown':
       return (
-        <section className={ui.card}>
-          <p className={ui.cardLabel}>
-            Day 1 starts in {card.daysUntilStart} {card.daysUntilStart === 1 ? 'day' : 'days'}
-          </p>
-          <p className={ui.cardText}>Here's a look at Day 1 while you wait.</p>
+        <section className={ui.stack}>
+          <p className={ui.muted}>Here's a look at Day 1 while you wait.</p>
           <InspireCard n={1} />
         </section>
       );
@@ -103,66 +138,55 @@ function Moment({
       if (card.variant === 'short') return <ShortInspire pick={season?.short} />;
       if (card.variant === 'restScripture') return <RestCard date={date} pick={season?.rest} />;
       return (
-        <Link to="/days" className={ui.momentPrimary}>
-          <span className={ui.cardLabel}>Inspire</span>
-          <span className={ui.momentTitle}>Open any day</span>
-          <span className={ui.momentMeta}>All 28 days stay in Days</span>
-        </Link>
+        <InspireImageCard
+          to="/days"
+          scene={sceneFor('days')}
+          kicker="Inspire"
+          title="Open any day"
+          meta="All 28 days stay in Days"
+        />
       );
     case 'lockIn':
     case 'reflect': {
+      const lockIn = card.type === 'lockIn';
       const done = routines.some((r) => r.moment === card.type);
-      const title = card.type === 'lockIn' ? 'Lock in' : 'Reflect';
-      const when = card.type === 'lockIn' ? 'Before' : 'After';
-      const what = card.kind === 'game' ? 'the game' : 'training';
       const locked = card.type === 'reflect' && !card.unlocked;
-      const context = locked
-        ? `Opens at ${card.unlocksAt?.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' })}`
-        : `${when} ${what}`;
-      const body = (
-        <>
-          <span>
-            <strong>{title}</strong>
-            <span>{context}</span>
-          </span>
-          {done ? <span className={ui.doneTick}>✓ done</span> : <span aria-hidden="true">›</span>}
-        </>
-      );
-      if (locked || done) return <div className={ui.momentWhite}>{body}</div>;
+      const spec = lockIn ? moments.lockIn[card.kind] : moments.reflect[card.kind];
       return (
-        <Link
-          to={`/${card.type === 'lockIn' ? 'lockin' : 'reflect'}/${card.kind}`}
-          className={ui.momentWhite}
-        >
-          {body}
-        </Link>
+        <Row
+          scene={sceneFor(card.type)}
+          title={lockIn ? 'Lock in' : 'Reflect'}
+          sub={
+            locked ? `Opens at ${clock(card.unlocksAt)}` : `${spec.kicker} · ${spec.minutes} min`
+          }
+          to={done ? undefined : `/${lockIn ? 'lockin' : 'reflect'}/${card.kind}`}
+          end={done ? 'done' : locked ? 'lock' : 'chevron'}
+          endLabel={locked && !done ? 'Still locked' : undefined}
+        />
       );
     }
     case 'yesterdayPlay':
       return <YesterdayPlayCard n={card.dayNumber} />;
     case 'stoneCheck':
       return (
-        <Link
-          to="/journal/stones?check"
-          className={ui.momentWhite}
-          onClick={() => void saveSetting('seasonStoneCheckMonth', date.slice(0, 7))}
-        >
-          <span>
-            <strong>Stone check</strong>
-            <span>{stones.moments.seasonCheck.prompt}</span>
-          </span>
-          <span aria-hidden="true">›</span>
-        </Link>
+        <div className={ui.group}>
+          <Row
+            scene={sceneFor('stones')}
+            title="Stone check"
+            sub={stones.moments.seasonCheck.prompt}
+            to="/journal/stones?check"
+            onClick={() => void saveSetting('seasonStoneCheckMonth', date.slice(0, 7))}
+          />
+        </div>
       );
     case 'huddle':
       return (
-        <Link to="/huddle" className={ui.momentWhite}>
-          <span>
-            <strong>Tonight · Sunday Huddle</strong>
-            <span>One question for the family, face to face</span>
-          </span>
-          <span aria-hidden="true">›</span>
-        </Link>
+        <Row
+          scene={sceneFor('huddle')}
+          title="Tonight · Sunday Huddle"
+          sub="One question for the family, face to face"
+          to="/huddle"
+        />
       );
     default:
       return null;
@@ -245,7 +269,7 @@ export function Today() {
             />
           ))}
       </main>
-      <BottomBar resetNow />
+      <BottomBar />
     </>
   );
 }
@@ -267,25 +291,51 @@ function TodayBody({
   const inSeason = plan.state === 'phase2';
   const chosen = chosenLineFor(settings, plan.date);
   const week = phase1.weeks.find((w) => w.week === Math.ceil(plan.dayNumber / 7));
+  const [chosenCard, ...rest] = plan.cards;
+  const cards = rest.filter((c) => !isRow(c));
+  const rows = rest.filter(isRow);
+  const moment = (card: MomentCard) => (
+    <Moment key={card.type} card={card} routines={routines} date={plan.date} season={season} />
+  );
+  const { daysUntilStart } = getAppState(settings, plan.date);
+  const [rough = '', routine] = (config.copy.roughDayLink ?? '').split(/(?<=\?) /);
   return (
     <>
-      <p className={ui.kicker}>
-        {formatDay(plan.date)}
-        {plan.state === 'phase1' && week ? ` · Week ${week.week}: ${week.title}` : ''}
-        {inSeason
-          ? ` · ${DAY_TYPE_LABEL[plan.dayType]} · Season week ${seasonWeek(settings, plan.date)}`
-          : ''}
-      </p>
-      <p className={ui.title} style={{ fontSize: 32 }}>
-        {settings.athleteName ? `Hey ${settings.athleteName}` : 'Hey'}
-      </p>
-      {plan.cards.map((card, i) =>
-        card.type === 'chosen' ? (
-          <ChosenCard key={i} text={chosen.text} refs={chosen.refs} />
-        ) : (
-          <Moment key={i} card={card} routines={routines} date={plan.date} season={season} />
-        ),
-      )}
+      <header className={ui.today}>
+        <div>
+          <p className={ui.date}>
+            {formatDay(plan.date)}
+            {plan.state === 'phase1' && week ? ` · Week ${week.week}: ${week.title}` : ''}
+            {inSeason
+              ? ` · ${DAY_TYPE_LABEL[plan.dayType]} · Season week ${seasonWeek(settings, plan.date)}`
+              : ''}
+          </p>
+          <p className={ui.title}>{settings.athleteName ? `Hey ${settings.athleteName}` : 'Hey'}</p>
+        </div>
+        <Link to="/settings" className={`${ui.round} ${ui.gear}`} aria-label="Settings (parents)">
+          <Icon name="gear" />
+        </Link>
+      </header>
+      {chosenCard && <ChosenCard text={chosen.text} refs={chosen.refs} />}
+      {cards.filter((c) => c.type === 'yesterdayPlay').map(moment)}
+      <section className={ui.stack}>
+        <div className={ui.headingRow}>
+          <h2 className={ui.heading}>Today</h2>
+          {plan.state === 'phase1' && (
+            <p className={ui.small}>
+              Day {plan.dayNumber} of {phase1.lengthDays}
+            </p>
+          )}
+          {plan.state === 'before' && (
+            <p className={ui.small}>
+              Day 1 starts in {daysUntilStart} {daysUntilStart === 1 ? 'day' : 'days'}
+            </p>
+          )}
+        </div>
+        {plan.state === 'phase1' && <DayDots day={plan.dayNumber} total={phase1.lengthDays} />}
+        {cards.filter((c) => c.type !== 'yesterdayPlay').map(moment)}
+      </section>
+      {rows.length > 0 && <div className={ui.group}>{rows.map(moment)}</div>}
       <div className={ui.totals} aria-label="Totals">
         {!inSeason && (
           <div className={ui.total}>
@@ -304,15 +354,15 @@ function TodayBody({
           </div>
         )}
       </div>
-      <Link to="/rough" className={ui.link}>
-        {config.copy.roughDayLink}
-      </Link>
-      <Link to="/lockin/test" className={ui.link}>
-        Big test coming up? Lock in for it.
-      </Link>
-      <Link to="/settings" className={ui.link}>
-        Settings (parents)
-      </Link>
+      <div className={ui.group}>
+        <Row scene={sceneFor('rough')} title={rough} sub={routine} to="/rough" />
+        <Row
+          scene={sceneFor('test')}
+          title="Big test coming up?"
+          sub="Lock in for it."
+          to="/lockin/test"
+        />
+      </div>
     </>
   );
 }
@@ -322,10 +372,7 @@ function WelcomeBack({ settings, onDone }: { settings: Settings; onDone: () => v
   const wb = moments.welcomeBack;
   const n = plan.state === 'phase1' ? plan.dayNumber : undefined;
   return (
-    <section
-      aria-label="Welcome back"
-      style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
-    >
+    <section aria-label="Welcome back" className={ui.stack}>
       <h2 className={ui.title}>{wb.title}</h2>
       {n !== undefined && <p className={ui.cardText}>{wb.body.replace('{day}', String(n))}</p>}
       {n !== undefined && <InspireCard n={n} />}

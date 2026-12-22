@@ -168,9 +168,14 @@ describe('day pages', () => {
     const { container } = open('/day/13');
     await h1('FAITH OVER FEAR');
     expect(container.textContent).toContain('Hear God Speak · Devotion · Day 13 · 4 min');
+    const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByText('1 of 6')).toBeInTheDocument();
+    next();
     expect(screen.getByRole('heading', { name: 'Read it slowly' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Pray' })).toBeInTheDocument();
     expect(screen.getByText('Isaiah 41:10 · BSB')).toBeInTheDocument();
+    next();
+    expect(screen.getByRole('heading', { name: 'Pray' })).toBeInTheDocument();
+    next();
     expect(screen.getByText('“When I am afraid, I put my trust in You”')).toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).toBeNull();
     expect(screen.getByRole('link', { name: 'Next play' })).toHaveAttribute(
@@ -182,8 +187,8 @@ describe('day pages', () => {
 
   it('saves the thank when he leaves without blurring the field', async () => {
     onDay(2);
-    const { unmount } = open('/day/2');
-    await h1('GOD SEES THE HEART');
+    const { unmount } = open('/day/2?step=3');
+    await h1("TODAY'S PLAY");
     fireEvent.change(screen.getByLabelText('Thank'), { target: { value: 'my coach' } });
     unmount();
     await waitFor(async () => expect(await texts()).toEqual(['my coach']));

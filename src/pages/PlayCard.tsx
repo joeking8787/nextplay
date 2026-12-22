@@ -52,9 +52,7 @@ export function PlayCard() {
                 onChange={(e) => setDraft(e.target.value)}
               />
             ) : (
-              <p className={ui.cardText} style={{ fontWeight: 700 }}>
-                {say}
-              </p>
+              <p className={ui.strong}>{say}</p>
             )}
             {data?.voice && !editing && <p className={ui.refs}>My voice</p>}
             {play.do.length > 0 && (
@@ -113,7 +111,7 @@ export function PlayCard() {
           >
             +1 {goliath ? 'Goliath rep' : 'Giant faced'}
           </button>
-          <p className={ui.muted} style={{ textAlign: 'center' }}>
+          <p className={`${ui.muted} ${ui.center}`}>
             Giants faced {data?.totals.giants ?? 0}
             {goliath ? ` · Goliath reps ${data?.totals.goliath ?? 0}` : ''}
           </p>

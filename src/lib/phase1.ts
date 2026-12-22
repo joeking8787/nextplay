@@ -63,3 +63,19 @@ export function shouldShowWelcomeBack(
   if (!lastOpened) return false;
   return daysBetween(lastOpened, today) >= afterDays;
 }
+
+/** The steps of a day that live on the day page. The reset rep and Done follow as their own routes. */
+export type DayStep = 'watch' | 'question' | 'verse' | 'reading' | 'truth' | 'answer' | 'play';
+
+export function daySteps(day: Day): DayStep[] {
+  if (day.type === 'inspiration') return ['watch', 'question', 'truth', 'play'];
+  const middle: DayStep[] = day.reading ? ['reading'] : day.truth ? ['truth'] : [];
+  return ['verse', ...middle, 'answer', 'play'];
+}
+
+/** All steps, with the reset rep and Done: the "of 6". */
+export const dayStepTotal = (day: Day): number => daySteps(day).length + 2;
+
+/** Back from the reset rep: the stone moment if the day has one, else the last day-page step. */
+export const beforeReset = (day: Day): string =>
+  day.stoneMoment ? `/day/${day.day}/stones` : `/day/${day.day}?step=${daySteps(day).length}`;

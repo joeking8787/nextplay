@@ -21,7 +21,7 @@ Read `SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/DESIGN.md`,
 15. **Scripture is the Berean Standard Bible (BSB) only**, copied exactly from `content/*.json`. Never retype, paraphrase or "fix" verse text in code, and never add another translation. Every verse shows its reference and `· BSB`. Excerpts must be exact substrings (see SPEC §7, Scripture text).
 16. Lock in and Reflect are before and after only. Nothing in the app is used during a practice or game.
 17. Plain, concrete language for a 13-year-old boy; one instruction per screen; no poster slogans; no meme slang unless the content file says so.
-18. Use only the Sky Blue tokens in `docs/DESIGN.md`. No red anywhere, including errors. Text contrast at least 4.5:1. Honour `prefers-reduced-motion`. Touch targets at least 44 px.
+18. Use only the dark tokens in `docs/DESIGN.md` (permanent dark mode, no light theme). No red anywhere, including errors. Text contrast at least 4.5:1. Honour `prefers-reduced-motion`. Touch targets at least 44 px.
 19. Content lives in `content/*.json` and is validated at build time. Never hard-code dates, verses, questions, stones or clip IDs in components.
 20. **Stones anchor; they never score.** Never count, tick, rate, streak or chart his stones or his plays, never show "did you live your stones", and never suggest his stones make him chosen or help him win. Changing a stone is never framed as failing. His own stones and his Thank lines are private journal data.
 21. **Today's play is an invitation, not a task list.** Do it has no checkbox on the day page; the Yesterday's play card shows once a day, offers Did it · Not yet, and Not yet saves nothing and never says "missed".

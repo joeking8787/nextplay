@@ -7,23 +7,41 @@
 html,
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 16px;
+  background: var(--np-bg);
+}
+body {
+  color: var(--np-text);
+  font-family: var(--np-font-ui);
+  font-size: var(--np-size-body);
   line-height: 1.45;
+  overflow-wrap: break-word;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
-h1,
-h2 {
-  font-family: var(--font-display);
+h1 {
+  font-family: var(--np-font-display);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 a {
-  color: var(--primary);
+  color: var(--np-accent);
+}
+button {
+  cursor: pointer;
+}
+:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--np-accent);
+  outline-offset: 2px;
+}
+/* Headings take focus by script when a step changes, so VoiceOver reads them. */
+[tabindex='-1']:focus {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

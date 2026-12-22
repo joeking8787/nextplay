@@ -1,5 +1,10 @@
 # NEXT PLAY: Product Specification
 
+> **Dark redesign (22 Dec 2026, M8)**
+> - The app has one permanent dark look, with ten local scene images and Source Serif 4 for Scripture. Tokens, scenes and components are in `docs/DESIGN.md`.
+> - Routes, data, settings and product rules don't change. Day pages are now stepped, the reset rep and SOS walk through Ball · Blow · Next before the way out shows, a locked Reflect shows when it opens instead of going back to Today, and the day question gives one line of feedback.
+> - Rough day ends with a quiet Kids Helpline link (`moments.json` `roughDay.helpline`).
+
 > **Final content round (22 Dec 2026, later)**
 > - **Clips picked by the parents.** Ten of the eleven clips are short clips the parents chose and watched (`reviewed: true`); Day 3's Isaiah Thomas Short has since been reviewed too. New day themes: Loved, no matter what (Day 1), Last pick, not last chapter (3), No make without misses (9), Be bold, love others (11), Bounce back (21) and Imperfect is powerful (27).
 > - **Three Bible devotions** replace clips on Days 13 (Faith over fear), 19 (Heart and hands) and 25 (For the joy set before Him, Hebrews 12:2). They are `scripture` days with two new optional fields, `reading` (2-4 short paragraphs) and `prayer`, and a 4-minute length. Odd days are no longer always clip days: the day type comes from `phase1.json`.

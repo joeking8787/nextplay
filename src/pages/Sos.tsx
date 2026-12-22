@@ -1,59 +1,60 @@
 // SOS reset (SPEC rule 11): no logging, no counting, no storage. Do not import lib/db here.
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
+import { BackButton } from '../components/Chrome';
+import { SceneImg } from '../components/Scene';
 import ui from '../components/ui.module.css';
-import { moments } from '../content/load';
-import { BreathRing } from '../engine/steps/BreathRing';
-import { useNightBody } from '../lib/useNightBody';
+import { config, moments } from '../content/load';
+import { BreathRing, StepNames, useBreath } from '../engine/steps/BreathRing';
+import { sceneFor } from '../lib/scenes';
+
+const { steps } = config.resetCue;
 
 export function Sos() {
-  useNightBody();
   const navigate = useNavigate();
-  const [active, setActive] = useState(0);
-  const onStep = useCallback((i: number) => setActive(i), []);
+  // His taps on Next play the reset once; left open after that, it loops (SPEC §5).
+  const [played, setPlayed] = useState(false);
+  const [active, setActive] = useBreath(played);
   const sos = moments.sos;
+  const step = steps[active];
+  const next = () => {
+    setActive(active + 1);
+    if (active + 1 === steps.length - 1) setPlayed(true);
+  };
   return (
     <div className={ui.night}>
+      <div className={ui.nightScene}>
+        <SceneImg scene={sceneFor('sos')} decorative />
+      </div>
       <main className={ui.page}>
-        <h1 className={ui.kicker}>Reset</h1>
-        <ol className={ui.steps} style={{ flexDirection: 'row' }}>
-          {sos.steps.map((s, i) => (
-            <li
-              key={s}
-              className={`${ui.step} ${i === active ? ui.stepActive : ''}`}
-              style={{ flex: 1, justifyContent: 'center' }}
+        <div className={ui.topBar}>
+          <BackButton label="Close" icon="close" to={window.history.length > 1 ? undefined : '/'} />
+          <h1 className={ui.kicker}>Reset</h1>
+          <span style={{ width: 'var(--np-tap)' }} />
+        </div>
+        <StepNames active={active} />
+        <BreathRing active={active} />
+        <p className={`${ui.strong} ${ui.center}`}>{step?.id === 'blow' ? sos.line : step?.chip}</p>
+        <p className={`${ui.small} ${ui.center}`}>{sos.footer}</p>
+        <div className={`${ui.footer} ${ui.footerStack}`}>
+          {played ? (
+            <button
+              type="button"
+              className={ui.btnPrimary}
+              onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
             >
-              {s}
-            </li>
-          ))}
-        </ol>
-        <BreathRing onStep={onStep} />
-        <p style={{ margin: 0, textAlign: 'center' }}>{sos.line}</p>
-        <p
-          className={ui.kicker}
-          style={{ textAlign: 'center', textTransform: 'none', letterSpacing: 0 }}
-        >
-          {sos.footer}
-        </p>
-        <button
-          type="button"
-          className={ui.btnPrimary}
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
-        >
-          {sos.exits.good}
-        </button>
-        <Link
-          to="/rough"
-          className={ui.btn}
-          style={{
-            background: 'transparent',
-            color: 'var(--night-text)',
-            borderColor: 'var(--night-line)',
-          }}
-        >
-          {sos.exits.rough}
-        </Link>
+              {sos.exits.good}
+            </button>
+          ) : (
+            <button type="button" className={ui.btnPrimary} onClick={next}>
+              Next
+            </button>
+          )}
+          <Link to="/rough" className={ui.btn}>
+            {sos.exits.rough}
+          </Link>
+        </div>
       </main>
     </div>
   );

@@ -1,15 +1,17 @@
 // Parent Settings behind the PIN (SPEC §5, §6). Never shows his journal, moods or routines.
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 import { BackButton } from '../components/Chrome';
 import { Field } from '../components/Form';
+import { Row } from '../components/Scene';
 import { ScheduleFields } from '../components/ScheduleFields';
 import ui from '../components/ui.module.css';
 import { config } from '../content/load';
 import { exportData, importData, resetApp } from '../lib/backup';
 import { todayKey } from '../lib/dates';
 import { hashPin, isPin } from '../lib/pin';
+import { sceneFor } from '../lib/scenes';
 import { loadSettings, saveSetting } from '../lib/settings';
 import { useAsync } from '../lib/useAsync';
 import pkg from '../../package.json';
@@ -99,20 +101,20 @@ export function Settings() {
               {settings.previewAll ? 'Preview on: every day opens' : 'Preview off'}
             </button>
           </Field>
-          <Link to="/settings/car-ride" className={ui.momentWhite}>
-            <span>
-              <strong>Car-ride card</strong>
-              <span>What to say after a game</span>
-            </span>
-            <span aria-hidden="true">›</span>
-          </Link>
-          <Link to="/huddle" className={ui.momentWhite}>
-            <span>
-              <strong>Sunday Huddle</strong>
-              <span>One question for the family</span>
-            </span>
-            <span aria-hidden="true">›</span>
-          </Link>
+          <div className={ui.group}>
+            <Row
+              scene={sceneFor('carRide')}
+              title="Car-ride card"
+              sub="What to say after a game"
+              to="/settings/car-ride"
+            />
+            <Row
+              scene={sceneFor('huddle')}
+              title="Sunday Huddle"
+              sub="One question for the family"
+              to="/huddle"
+            />
+          </div>
 
           <section className={ui.card} aria-label="Parent PIN">
             <Field label={settings.parentPinHash ? 'Change PIN' : 'Set a PIN'}>
@@ -161,7 +163,25 @@ export function Settings() {
             <p className={ui.muted}>The backup leaves out the PIN.</p>
           </section>
 
-          <section className={ui.card} aria-label="Reset app">
+          {msg && (
+            <p className={ui.saved} role="status">
+              {msg}
+            </p>
+          )}
+
+          <section className={ui.card} aria-label="About">
+            <p className={ui.cardLabel}>About</p>
+            <p className={ui.cardText}>
+              {config.appName} {pkg.version} · content {config.contentVersion}
+            </p>
+            <p className={ui.muted}>{config.scripture.attribution}</p>
+          </section>
+
+          <section
+            className={ui.stack}
+            aria-label="Reset app"
+            style={{ marginTop: 'var(--np-space-10)' }}
+          >
             <p className={ui.cardLabel}>Reset app</p>
             <button
               type="button"
@@ -178,20 +198,6 @@ export function Settings() {
                 Cancel
               </button>
             )}
-          </section>
-
-          {msg && (
-            <p className={ui.saved} role="status">
-              {msg}
-            </p>
-          )}
-
-          <section className={ui.card} aria-label="About">
-            <p className={ui.cardLabel}>About</p>
-            <p className={ui.cardText}>
-              {config.appName} {pkg.version} · content {config.contentVersion}
-            </p>
-            <p className={ui.muted}>{config.scripture.attribution}</p>
           </section>
         </>
       )}

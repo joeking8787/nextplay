@@ -34,8 +34,8 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        theme_color: '#0369A1',
-        background_color: '#F0F8FF',
+        theme_color: '#0A0F16',
+        background_color: '#0A0F16',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -50,7 +50,7 @@ export default defineConfig({
       workbox: {
         // App shell: everything in dist/. Content JSON is bundled into the JS,
         // so it is precached with it. No runtime caching: nothing is fetched.
-        globPatterns: ['**/*.{html,js,css,woff2,woff,png,svg}'],
+        globPatterns: ['**/*.{html,js,css,woff2,woff,png,svg,webp}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         // Take control on the first visit, so the app works offline straight away.

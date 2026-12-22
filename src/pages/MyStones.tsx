@@ -185,7 +185,7 @@ export function StonesEditor({
             p.source === 'custom' && (
               <div key={p.key} className={s.list}>
                 <StoneTile view={{ name: p.name, line: p.godsWay, custom: true }} his />
-                <div className={ui.btnRow} style={{ marginTop: 0 }}>
+                <div className={ui.btnRow}>
                   <button type="button" className={ui.btn} onClick={() => setWriting(p)}>
                     Edit {p.name}
                   </button>
@@ -242,7 +242,6 @@ export function StonesEditor({
           type="button"
           className={ui.btnPrimary}
           disabled={picks.length < stones.minStones}
-          style={picks.length < stones.minStones ? { opacity: 0.5 } : undefined}
           onClick={() => void save()}
         >
           {button}
@@ -358,7 +357,6 @@ function OwnStoneSheet({
           type="button"
           className={ui.btnPrimary}
           disabled={!ready}
-          style={ready ? undefined : { opacity: 0.5 }}
           onClick={() => onDone(name.trim(), godsWay.trim())}
         >
           {stone ? 'Done' : 'Add it'}

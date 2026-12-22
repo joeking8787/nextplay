@@ -102,3 +102,24 @@ Done when:
 - [ ] Every stone change writes one `stones` journal entry; Export → Reset app → Import restores `myStones`.
 - [ ] Yesterday's play shows once a day from Day 2, never says "missed", and Not yet writes nothing.
 - [ ] Screens 22-25 meet the accessibility rules (44 px targets, 4.5:1 contrast, no red, reduced motion).
+
+## M8: Dark redesign (22 Dec 2026)
+
+Spec: `design/dark-redesign/README.md` and DESIGN. Look only: every route, flow, data model, setting and product rule stays, except the palette in CLAUDE.md rule 18.
+
+- **M8-0 Docs.** This entry, DESIGN tokens, scenes and components, CLAUDE.md rule 18, `design/README.md`, SPEC change log.
+- **M8-1 Tokens and fonts.** New `tokens.css`, Source Serif 4, dark `theme-color` and manifest, old variables gone.
+- **M8-2 Content.** `scenes` map, `durationSeconds`, question `answer`, helpline, `content:check` for scene files.
+- **M8-3 Shared components.** Hero, image card, video card, thumb row, tab bar, Reset pill, stepper header.
+- **M8-4 Screens.** The 12 screens in the spec; every other screen gets the tokens and components.
+- **M8-5 Review fixes.** The 10 fixes listed in the spec.
+
+Done when:
+- [ ] No old colour variable or hard-coded light colour is left in `src/`.
+- [ ] Every text pair is at least 4.5:1 and every control edge at least 3:1, including text over scenes.
+- [ ] Every screen, scene and font loads in Airplane mode.
+- [ ] No third-party request before he taps play (Playwright on Today and Videos).
+- [ ] Reset opens SOS in under 2 seconds from Today and Stones and logs nothing.
+- [ ] The largest iPhone text size clips nothing, and no text is under 12 px.
+- [ ] Reduce Motion stops the ring and the image and card transitions.
+- [ ] A locked Reflect shows its note, the question gives one line of feedback, and one tap can't skip the reset rep.

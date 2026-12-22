@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
   gap: 10px;
 }
 .list {
@@ -8,29 +8,51 @@
   flex-direction: column;
   gap: 10px;
 }
+/* swipe strip, edge to edge */
+.strip {
+  display: flex;
+  gap: 10px;
+  margin: 0 calc(-1 * var(--np-space-5));
+  padding: 4px var(--np-space-5);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--np-space-5);
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.strip > * {
+  flex: 0 0 min(11.5rem, 78vw);
+  scroll-snap-align: start;
+}
 .tile {
-  background: var(--card);
-  border: 2px solid transparent;
-  border-radius: 18px;
-  min-height: 44px;
+  background: var(--np-surface-1);
+  border: 1px solid var(--np-border);
+  border-radius: var(--np-radius-lg);
+  min-height: var(--np-tap);
   display: flex;
   align-items: flex-start;
   gap: 4px;
   overflow: hidden;
 }
 .focus {
-  border-color: var(--sage);
+  border-color: var(--np-success);
+  box-shadow: inset 0 0 0 1px var(--np-success);
 }
 .body {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
-  padding: 12px 4px 12px 12px;
+  min-height: var(--np-tap);
+  padding: 14px 4px 14px 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  color: var(--ink);
+  gap: 6px;
+  color: var(--np-text);
   text-decoration: none;
+}
+.body:focus-visible {
+  outline-offset: -3px;
 }
 .head {
   display: flex;
@@ -39,61 +61,69 @@
   gap: 6px 8px;
 }
 .name {
-  font: 700 22px/1 var(--font-display);
+  font-family: var(--np-font-display);
+  font-size: min(1.375rem, 9vw);
+  font-weight: 700;
+  line-height: 1.05;
   overflow-wrap: anywhere;
 }
 .line {
-  font-size: 13px;
-  color: var(--muted-2);
+  font-size: var(--np-size-footnote);
+  color: var(--np-text-2);
 }
 .icon {
   flex: none;
-  color: var(--sky-300);
+  color: var(--np-accent);
 }
 .his {
-  color: var(--sage);
+  color: var(--np-success);
 }
 .star {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: var(--np-tap);
+  height: var(--np-tap);
+  padding: 0;
   border: 0;
   background: transparent;
-  color: var(--primary);
-  font-size: 20px;
-  cursor: pointer;
+  color: var(--np-accent);
+  display: grid;
+  place-items: center;
 }
 .toggle {
   flex: none;
-  min-width: 64px;
-  min-height: 44px;
-  margin: 8px 8px 8px 0;
-  border-radius: var(--radius-chip);
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--primary);
-  font: 600 14px var(--font-ui);
-  cursor: pointer;
+  min-width: 68px;
+  min-height: var(--np-tap);
+  margin: 10px 10px 10px 0;
+  padding: 0 14px;
+  border-radius: var(--np-radius-pill);
+  border: 1px solid var(--np-border-strong);
+  background: var(--np-surface-2);
+  color: var(--np-accent);
+  font-family: var(--np-font-ui);
+  font-size: var(--np-size-callout);
+  font-weight: 600;
 }
 .toggle[aria-pressed='true'] {
-  background: var(--primary);
-  color: #fff;
+  background: var(--np-accent);
+  border-color: var(--np-accent);
+  color: var(--np-on-accent);
 }
 .slots {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  gap: 8px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .slot {
   width: 100%;
-  min-height: 76px;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--ink);
+  height: 100%;
+  min-height: 80px;
+  border: 1px solid var(--np-border-strong);
+  border-radius: var(--np-radius-md);
+  background: var(--np-surface-1);
+  color: var(--np-text);
   padding: 6px 2px;
   display: flex;
   flex-direction: column;
@@ -101,63 +131,71 @@
   justify-content: center;
   gap: 4px;
   text-align: center;
-  font: 700 13px/1.05 var(--font-display);
+  font-family: var(--np-font-display);
+  /* five across: the names below repeat in the list at full size */
+  font-size: clamp(12px, var(--np-size-footnote), 4vw);
+  font-weight: 700;
+  line-height: 1.05;
   overflow-wrap: anywhere;
 }
-button.slot {
-  cursor: pointer;
-}
 .empty {
-  border-style: dashed;
+  border: 2px dashed var(--np-border-strong);
   background: transparent;
-  color: var(--muted);
+  color: var(--np-text-2);
+}
+.round .slot {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  max-width: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  font-family: var(--np-font-ui);
+  font-size: clamp(12px, var(--np-size-body), 6vw);
 }
 .slotFocus {
-  border-color: var(--sage);
+  border-color: var(--np-success);
+  box-shadow: inset 0 0 0 1px var(--np-success);
 }
 .spotlight {
-  background: var(--surface);
-  border-radius: 16px;
+  background: var(--np-surface-1);
+  border: 1px solid var(--np-border);
+  border-radius: var(--np-radius-lg);
   display: flex;
   align-items: center;
 }
 .spotlightLink {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
-  padding: 14px;
+  min-height: var(--np-tap);
+  padding: 14px var(--np-space-4);
   display: flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--ink);
-  font-size: 14px;
+  color: var(--np-text);
+  font-size: var(--np-size-callout);
 }
-.spotlightLink > span:first-child {
+.spotlightText {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
-}
-.spotlightKicker {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary-ink);
 }
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--np-size-footnote);
   font-weight: 600;
-  color: var(--primary-ink);
+  color: var(--np-success);
 }
 .anchor {
-  background: var(--card);
-  border-radius: 18px;
-  padding: 14px 16px;
+  background: var(--np-surface-1);
+  border: 1px solid var(--np-border);
+  border-radius: var(--np-radius-lg);
+  padding: 14px var(--np-space-4);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -165,70 +203,50 @@ button.slot {
 .anchor p {
   margin: 0;
 }
-.anchorKind {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
 .anchorWhen {
-  font-size: 15px;
+  font-size: var(--np-size-callout);
   font-weight: 600;
-  color: var(--ink);
+  color: var(--np-text);
 }
 .anchorInstead {
-  font-size: 14px;
-  color: var(--muted);
+  font-size: var(--np-size-callout);
+  color: var(--np-text-2);
 }
 .anchorGods {
-  font-size: 15px;
+  font-size: var(--np-size-callout);
   font-weight: 600;
-  color: var(--primary);
+  color: var(--np-accent);
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.play {
-  background: var(--card);
-  border-radius: 22px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.play p {
-  margin: 0;
-}
 .row {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-.rowLabel {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--primary);
-}
-.catch {
-  font-size: 13px;
-  color: var(--muted);
+  gap: 8px;
 }
 .say {
-  font-size: 18px;
+  margin: 0;
+  font-size: var(--np-size-title);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--np-text);
+}
+.sayVerse {
+  font-family: var(--np-font-scripture);
+  font-size: var(--np-size-scripture);
   font-weight: 600;
-  color: var(--ink);
 }
 .doIt {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink);
+  margin: 0;
+  font-size: var(--np-size-body);
+  color: var(--np-text);
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 .doIt svg {
   flex: none;
-  margin-top: 1px;
+  color: var(--np-warm);
 }
 .reading {
   display: flex;
@@ -238,21 +256,15 @@ button.slot {
 }
 .reading p {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--ink);
-}
-.sectionLabel {
-  margin: 0;
-  font: 700 12px var(--font-ui);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: var(--np-size-body);
+  line-height: 1.6;
+  color: var(--np-text);
 }
 .prayer {
   margin: 0;
-  font-size: 16px;
+  font-family: var(--np-font-scripture);
+  font-size: var(--np-size-headline);
   line-height: 1.5;
   font-style: italic;
-  color: var(--ink);
+  color: var(--np-text);
 }

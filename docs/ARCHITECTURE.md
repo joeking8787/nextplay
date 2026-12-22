@@ -9,7 +9,7 @@
 | Storage | **Dexie** (IndexedDB) | Durable, larger than localStorage, works offline; handles future voice notes (blobs) |
 | Validation | **Zod** | Validates content JSON at build and runtime; typed content |
 | Offline / install | **vite-plugin-pwa** (Workbox, `generateSW`) | Precaches the app shell and content; "Add to Home Screen" on iPhone |
-| Styling | Plain CSS with custom properties (tokens in `src/styles/tokens.css`) | No UI framework needed; matches the Sky Blue tokens |
+| Styling | Plain CSS with custom properties (tokens in `src/styles/tokens.css`) | No UI framework needed; matches the dark tokens |
 | Fonts | Inter + Barlow Condensed, **self-hosted** (`@fontsource/inter`, `@fontsource/barlow-condensed`) | No Google Fonts request; works offline |
 | Tests | **Vitest** (+ Testing Library) and **Playwright** (WebKit project for iPhone Safari) | Date logic and offline behaviour must be tested |
 | Deploy | **GitHub Actions → GitHub Pages** | `.github/workflows/deploy.yml` is included |

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react';
-import { Navigate, Route, Routes } from 'react-router';
+import { useEffect, type ReactElement } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router';
 
 import { CarRide } from './pages/CarRide';
 import { Days } from './pages/Days';
@@ -54,7 +54,17 @@ const built: Record<string, ReactElement> = {
   '/huddle': <Huddle />,
 };
 
+/** A new screen opens at its top, hero first. Going back keeps the browser's own position. */
+function useScrollTop() {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  useEffect(() => {
+    if (type !== 'POP') document.documentElement.scrollTop = 0;
+  }, [pathname, type]);
+}
+
 export function App() {
+  useScrollTop();
   return (
     <Routes>
       {routeStubs.map(({ path, screen }) => (

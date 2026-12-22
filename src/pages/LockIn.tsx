@@ -1,16 +1,19 @@
 // Lock in (SPEC §7): one controllable → (take a stone) → target → play card → (game: imagery, battle card) → reset.
-import { useCallback, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { useState } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router';
 
-import { BackButton } from '../components/Chrome';
 import { TruthCard } from '../components/Cards';
 import { Chips, Stepper } from '../components/Form';
+import { Icon } from '../components/Icon';
+import { Hero, Row } from '../components/Scene';
 import ui from '../components/ui.module.css';
 import { config, moments, stones } from '../content/load';
-import { BreathRing, ResetSteps } from '../engine/steps/BreathRing';
+import { BreathRing, ResetSteps, useBreath } from '../engine/steps/BreathRing';
 import { todayKey } from '../lib/dates';
+import { sceneFor } from '../lib/scenes';
 import { getMyStones, viewOf } from '../lib/stones';
 import { useAsync } from '../lib/useAsync';
+import { useSettings } from '../lib/useSettings';
 import { saveLockIn, type LockInKind } from '../lib/routines';
 
 const KINDS: LockInKind[] = ['practice', 'game', 'test'];
@@ -47,8 +50,9 @@ export function LockIn() {
   const [tipoff, setTipoff] = useState('');
   const [mine] = useAsync(() => getMyStones());
   const [stoneId, setStoneId] = useState<string>(); // never saved
-  const [active, setActive] = useState(0);
-  const onStep = useCallback((i: number) => setActive(i), []);
+  const [scene, setScene] = useState(li.imagery.scenes[0]?.id); // never saved
+  const [active] = useBreath(true);
+  const settings = useSettings();
   if (!valid) return <Navigate to="/" replace />;
 
   const card = cards[cardIx % cards.length];
@@ -70,26 +74,26 @@ export function LockIn() {
 
   return (
     <main className={ui.page}>
-      <div className={ui.topBar}>
-        <BackButton to="/" label="Close" />
+      <Hero
+        scene={sceneFor('lockIn')}
+        back={{ to: '/', label: 'Close' }}
+        kicker={`${spec.kicker} · ${spec.minutes} min`}
+        title="LOCK IN"
+        subtitle={kind !== 'test' ? li.bodyLine : undefined}
+        tall
+      >
         {kind === 'game' && (
-          <label className={ui.pill}>
-            Tip-off{' '}
+          <label className={ui.heroField}>
+            Tip-off
             <input
               type="time"
               aria-label="Tip-off time"
-              value={tipoff}
+              value={tipoff || (settings?.defaultTipoff ?? '')}
               onChange={(e) => setTipoff(e.target.value)}
-              style={{ border: 0, background: 'transparent', font: 'inherit', color: 'inherit' }}
             />
           </label>
         )}
-      </div>
-      <p className={ui.kicker}>
-        Lock in · {spec.kicker} · {spec.minutes} min
-      </p>
-      <h1 className={ui.title}>LOCK IN</h1>
-      {kind !== 'test' && <p className={ui.muted}>{li.bodyLine}</p>}
+      </Hero>
 
       <Step n={++n} title="Pick one controllable">
         <Chips
@@ -111,6 +115,7 @@ export function LockIn() {
           />
         ) : (
           <button type="button" className={ui.link} onClick={() => setWriting(true)}>
+            <Icon name="pencil" size={18} />
             Write my own
           </button>
         )}
@@ -148,13 +153,14 @@ export function LockIn() {
 
       {card && (
         <Step n={++n} title="My play card">
-          <Link to={`/stones/play/${card.id}`} className={ui.momentWhite}>
-            <span>
-              <strong>{card.name}</strong>
-              <span>I say: {card.say}</span>
-            </span>
-            <span aria-hidden="true">›</span>
-          </Link>
+          <div className={ui.group}>
+            <Row
+              to={`/stones/play/${card.id}`}
+              title={card.name}
+              sub={`I say: ${card.say}`}
+              display
+            />
+          </div>
           {cards.length > 1 && (
             <button type="button" className={ui.link} onClick={() => setCardIx((i) => i + 1)}>
               Swap
@@ -165,17 +171,22 @@ export function LockIn() {
 
       {has('imagery') && (
         <Step n={++n} title={`Imagery · ${li.imagery.minutes} min`}>
-          {li.imagery.scenes.map((s) => (
-            <p key={s.id} className={ui.cardText}>
-              <strong>{s.title}.</strong> {s.script}
-            </p>
-          ))}
+          <Chips
+            label="Imagery"
+            options={li.imagery.scenes.map((s) => ({ value: s.id, label: s.title }))}
+            value={scene}
+            onChange={setScene}
+          />
+          <p className={ui.cardText} aria-live="polite">
+            {li.imagery.scenes.find((s) => s.id === scene)?.script}
+          </p>
         </Step>
       )}
 
       {has('battleCard') && (
         <TruthCard
           sourceId="lockin-battle"
+          scene={sceneFor('battle')}
           text={li.battleCard.text}
           verseRef={li.battleCard.verseRef}
           verseText={li.battleCard.verseText}
@@ -185,12 +196,14 @@ export function LockIn() {
 
       <Step n={n + 1} title="One reset rep">
         <ResetSteps active={active} />
-        <BreathRing onStep={onStep} />
+        <BreathRing active={active} />
       </Step>
 
-      <button type="button" className={ui.btnPrimary} onClick={() => void finish()}>
-        Lock in. Go play.
-      </button>
+      <div className={ui.footer}>
+        <button type="button" className={ui.btnPrimary} onClick={() => void finish()}>
+          Lock in. Go play.
+        </button>
+      </div>
     </main>
   );
 }

@@ -135,6 +135,7 @@
       "under": "Target {target} · you logged {logged}. That's still a rep.",
       "zero": "Target {target} · no reps logged today. Next play."
     },
+    "lockedNote": "Opens at {time}, two hours after tip-off.",
     "breathPrayer": {
       "in": "I am chosen.",
       "out": "The battle is yours."
@@ -215,7 +216,13 @@
     ],
     "talkButton": "I'll go find Mum or Dad",
     "talkNote": "This doesn't send anything. It's a reminder to talk.",
-    "okButton": "I'm OK for now"
+    "okButton": "I'm OK for now",
+    "helpline": {
+      "before": "No one around?",
+      "label": "Kids Helpline 1800 55 1800",
+      "tel": "1800551800",
+      "after": "Free, any time."
+    }
   },
   "carRide": {
     "firstWords": "I love watching you play.",

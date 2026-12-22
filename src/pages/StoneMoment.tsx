@@ -12,6 +12,7 @@ import ui from '../components/ui.module.css';
 import { stones } from '../content/load';
 import { todayKey } from '../lib/dates';
 import { getDay, lastOpenableDay } from '../lib/phase1';
+import { sceneFor } from '../lib/scenes';
 import { carryStones, getStonesState, viewOf, type StonesState } from '../lib/stones';
 import { useAsync } from '../lib/useAsync';
 import { useSettings } from '../lib/useSettings';
@@ -80,7 +81,7 @@ function StonesIntro({ state, next }: { state: StonesState; next: string }) {
         </div>
       ))}
       <TruthCard sourceId="stones-anchor" {...intro.anchorCard} />
-      <h2 className={ui.cardLabel}>Look through them</h2>
+      <h2 className={ui.heading}>Look through them</h2>
       <div className={s.grid}>
         {stones.stones.map((stone) => (
           <StoneTile
@@ -96,7 +97,7 @@ function StonesIntro({ state, next }: { state: StonesState; next: string }) {
           />
         ))}
       </div>
-      <TruthCard sourceId="stones-rock" {...intro.rockCard} />
+      <TruthCard sourceId="stones-rock" {...intro.rockCard} scene={sceneFor('stones')} />
       <Link to={looking ? '/stones' : next} className={ui.btnPrimary}>
         {intro.button}
       </Link>
@@ -129,9 +130,7 @@ export function StoneCheck({
       <p className={ui.kicker}>{kicker}</p>
       <h1 className={ui.title}>{copy.title}</h1>
       <MyStoneTiles state={state} />
-      <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 700 }}>
-        {copy.prompt}
-      </p>
+      <p className={ui.prompt}>{copy.prompt}</p>
       {ask && (
         <Chips
           label={copy.prompt}

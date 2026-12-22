@@ -46,9 +46,12 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
   "copy": { "welcomeBack": "Welcome back. Next play.", "...": "..." },
   "playCards": ["(Goliath, Next shot, Stuck question; see file)"],
   "scripture": { "translation": "BSB", "attribution": "...", "fallbackWhenTextMissing": "Open your Bible to {ref}." },
-  "video": { "host": "https://www.youtube-nocookie.com/embed/", "onlyReviewed": true, "loadOnTap": true }
+  "video": { "host": "https://www.youtube-nocookie.com/embed/", "onlyReviewed": true, "loadOnTap": true },
+  "scenes": { "images": { "chosen": { "file": "chosen.webp", "alt": "...", "position": "50% 70%" } }, "screens": { "today": "chosen" }, "weeks": { "chosen": { "banner": "chosen", "videos": ["getup", "chosen"] } }, "videoPositions": ["50% 50%"] }
 }
 ```
+
+`scenes` says which image each screen, week banner and clip uses. `content:check` fails when a file is missing from `public/scenes/`.
 
 `phase1Start: null` with strategy `gradingStartMinusLength` means default start = `gradingStart − phase1.lengthDays` (2027-01-31 for 28 days).
 
@@ -66,7 +69,7 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
 
 ### `content/moments.json`
 
-`chosenLines[]`, `controllables[]`, `lockIn` (`practice` / `game` / `test` step lists, `target` range, `imagery` scenes, `battleCard`), `reflect` (choices, target lines, breath prayer), `sos`, `roughDay` (feelings, `truthCards[]`), `carRide`, `welcomeBack`.
+`chosenLines[]`, `controllables[]`, `lockIn` (`practice` / `game` / `test` step lists, `target` range, `imagery` scenes, `battleCard`), `reflect` (choices, target lines, breath prayer), `sos`, `roughDay` (feelings, `truthCards[]`, `helpline`), `carRide`, `welcomeBack`.
 
 ### Zod schema (`src/content/schema.ts`)
 
@@ -85,7 +88,8 @@ export const Clip = z.object({
   startSeconds: z.number().int().min(0).default(0),
   endSeconds: z.number().int().positive().nullable().default(null),
   reviewed: z.boolean(),            // only true clips are embedded
-  reviewNote: z.string().optional()
+  reviewNote: z.string().optional(),
+  durationSeconds: z.number().int().positive().optional() // length badge; hidden when missing
 });
 
 export const Verse = z.object({
@@ -132,7 +136,7 @@ export const InspirationDay = DayBase.extend({
   clipTitle: z.string(),
   story: z.string().max(220),
   virtue: z.object({ name: z.string().max(20), line: z.string().max(100) }).optional(), // for Videos; exactly when stoneId is null
-  question: z.object({ prompt: z.string(), options: z.array(Option).length(2) }),
+  question: z.object({ prompt: z.string(), options: z.array(Option).length(2), answer: z.string() }), // answer = an option id
   truth: VerseCard,
   journalPrompt: z.string()
 });

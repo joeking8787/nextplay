@@ -11,3 +11,8 @@ export function embedUrl(clip: Clip): string {
   if (clip.endSeconds) q.set('end', String(clip.endSeconds));
   return `${config.video.host}${clip.youtubeId}?${q}`;
 }
+
+/** "2:05", or undefined when the length hasn't been checked. */
+export function clipLength({ durationSeconds: s }: Clip): string | undefined {
+  return s === undefined ? undefined : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
