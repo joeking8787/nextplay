@@ -3,12 +3,13 @@ import { Link, Navigate } from 'react-router';
 
 import { BottomBar } from '../components/Chrome';
 import { ChosenCard, TruthCard, VerseCard } from '../components/Cards';
+import { YesterdayPlayCard } from '../components/TodaysPlay';
 import ui from '../components/ui.module.css';
-import { config, moments, phase1, phase2 } from '../content/load';
-import { buildToday, type MomentCard } from '../engine/today';
+import { config, moments, phase1, phase2, stones } from '../content/load';
+import { buildToday, type MomentCard, type TodayInput } from '../engine/today';
 import { db, type RoutineRow } from '../lib/db';
 import { todayKey } from '../lib/dates';
-import { chosenLineFor, getDay, shouldShowWelcomeBack } from '../lib/phase1';
+import { chosenLineFor, dayKeyFor, getDay, shouldShowWelcomeBack } from '../lib/phase1';
 import { loadSettings, saveSetting, type Settings } from '../lib/settings';
 import { todaysLockIn } from '../lib/routines';
 import {
@@ -19,6 +20,8 @@ import {
   type RestPick,
   type ShortInspirePick,
 } from '../lib/season';
+import { getAppState } from '../lib/schedule';
+import { getMyStones } from '../lib/stones';
 import { getTotals, type Totals } from '../lib/totals';
 import { formatDay, useAsync } from '../lib/useAsync';
 
@@ -135,6 +138,22 @@ function Moment({
         </Link>
       );
     }
+    case 'yesterdayPlay':
+      return <YesterdayPlayCard n={card.dayNumber} />;
+    case 'stoneCheck':
+      return (
+        <Link
+          to="/journal/stones?check"
+          className={ui.momentWhite}
+          onClick={() => void saveSetting('seasonStoneCheckMonth', date.slice(0, 7))}
+        >
+          <span>
+            <strong>Stone check</strong>
+            <span>{stones.moments.seasonCheck.prompt}</span>
+          </span>
+          <span aria-hidden="true">›</span>
+        </Link>
+      );
     case 'huddle':
       return (
         <Link to="/huddle" className={ui.momentWhite}>
@@ -172,9 +191,13 @@ async function loadExtras(
 }
 
 /** Reads settings, decides Welcome back once, and records today's open. */
-async function loadToday(
-  date: string,
-): Promise<{ settings: Settings; welcomeBack: boolean; tipoff?: string; huddleTalked?: boolean }> {
+interface TodayState {
+  settings: Settings;
+  welcomeBack: boolean;
+  /** What buildToday needs from storage. */
+  inputs?: Omit<TodayInput, 'settings' | 'now'>;
+}
+async function loadToday(date: string): Promise<TodayState> {
   const settings = await loadSettings();
   if (!settings.onboarded) return { settings, welcomeBack: false };
   const welcomeBack = shouldShowWelcomeBack(
@@ -186,7 +209,16 @@ async function loadToday(
   await saveSetting('lastOpenedDate', date);
   const tipoff = (await todaysLockIn(date))?.tipoff;
   const huddleTalked = await huddleTalkedThisWeek(settings, date);
-  return { settings, welcomeBack, tipoff, huddleTalked };
+  const { dayNumber } = getAppState(settings, date);
+  const yesterdayPlay =
+    settings.yesterdayPlayShownFor !== date && !!(await db.progress.get(dayKeyFor(dayNumber - 1)));
+  const stoneCheckDue =
+    settings.seasonStoneCheckMonth !== date.slice(0, 7) && (await getMyStones()).length > 0;
+  return {
+    settings,
+    welcomeBack,
+    inputs: { tipoff, huddleTalked, yesterdayPlay, stoneCheckDue },
+  };
 }
 
 export function Today() {
@@ -206,8 +238,7 @@ export function Today() {
           ) : (
             <TodayBody
               settings={state.settings}
-              tipoff={state.tipoff}
-              huddleTalked={state.huddleTalked}
+              inputs={state.inputs}
               totals={extras?.totals}
               routines={extras?.routines ?? []}
               season={extras?.season}
@@ -221,20 +252,18 @@ export function Today() {
 
 function TodayBody({
   settings,
-  tipoff,
-  huddleTalked,
+  inputs,
   totals,
   routines,
   season,
 }: {
   settings: Settings;
-  tipoff?: string;
-  huddleTalked?: boolean;
+  inputs: TodayState['inputs'];
   totals?: Totals;
   routines: RoutineRow[];
   season?: SeasonExtras;
 }) {
-  const plan = buildToday({ settings, now: new Date(), tipoff, huddleTalked });
+  const plan = buildToday({ settings, now: new Date(), ...inputs });
   const inSeason = plan.state === 'phase2';
   const chosen = chosenLineFor(settings, plan.date);
   const week = phase1.weeks.find((w) => w.week === Math.ceil(plan.dayNumber / 7));
@@ -260,8 +289,8 @@ function TodayBody({
       <div className={ui.totals} aria-label="Totals">
         {!inSeason && (
           <div className={ui.total}>
-            <b>{totals?.stonesGathered ?? 0}</b>
-            <span>Stones gathered</span>
+            <b>{totals?.daysDone ?? 0}</b>
+            <span>Days done</span>
           </div>
         )}
         <div className={ui.total}>

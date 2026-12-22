@@ -7,7 +7,7 @@ import { phase2 } from '../content/load';
 import { todayKey } from '../lib/dates';
 import { restPageFor } from '../lib/season';
 import { useAsync } from '../lib/useAsync';
-import { LetGodSpeak } from './DayPage';
+import { HearGodSpeak } from './DayPage';
 
 export function RestDay() {
   const date = useParams().date ?? '';
@@ -30,7 +30,7 @@ export function RestDay() {
     </>
   );
   return (
-    <LetGodSpeak
+    <HearGodSpeak
       header={header}
       sourceId={kept ? kept.sourceId : pick.kind === 'rest' ? pick.day.id : ''}
       verseRef={kept ? kept.verseRef : pick.kind === 'rest' ? pick.day.verse.ref : ''}

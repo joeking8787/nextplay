@@ -12,6 +12,7 @@ const fresh = (): RawContent => ({
   phase1: read('phase1'),
   phase2: read('phase2'),
   moments: read('moments'),
+  stones: read('stones'),
 });
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
@@ -71,11 +72,47 @@ describe('content:check', () => {
     expect(checkContent(c).errors.join('\n')).toMatch(/missing day 28/);
   });
 
-  it('fails when odd/even day types are out of pattern', () => {
+  it('fails on a Scripture Say it line that is not exact, or has no verse', () => {
     const c = fresh();
-    const [d1, d2] = (c.phase1 as Any).days;
-    [d1.day, d2.day] = [d2.day, d1.day];
-    expect(checkContent(c).errors.join('\n')).toMatch(/day 2 must be scripture/);
+    const [, d2] = (c.phase1 as Any).days;
+    d2.sayIt.text = 'The Lord sees the heart';
+    expect(checkContent(c).errors.join('\n')).toMatch(/day 2 sayIt is not an exact substring/);
+    d2.sayIt.verseRef = 'John 1:1';
+    expect(checkContent(c).errors.join('\n')).toMatch(/day 2 sayIt: no verse text for John 1:1/);
+  });
+
+  it('fails on a stone that is unknown or missing from stones.json', () => {
+    const c = fresh();
+    (c.phase1 as Any).days[1].stoneId = 'lucky';
+    expect(checkContent(c).errors.join('\n')).toMatch(/day 2 stoneId "lucky"/);
+  });
+
+  it('fails on a stone moment on the wrong day', () => {
+    const c = fresh();
+    (c.phase1 as Any).days[1].stoneMoment = 'pick';
+    (c.phase1 as Any).days[6].stoneMoment = null;
+    const errors = checkContent(c).errors.join('\n');
+    expect(errors).toMatch(/day 2 stoneMoment must be null/);
+    expect(errors).toMatch(/day 7 stoneMoment must be pick/);
+  });
+
+  it('fails on a stone without one anchor of each kind', () => {
+    const c = fresh();
+    (c.stones as Any).stones[0].anchors[1].kind = 'feelings';
+    expect(checkContent(c).errors.join('\n')).toMatch(/one anchor of each kind/);
+  });
+
+  it('fails on a devotion without a prayer', () => {
+    const c = fresh();
+    delete (c.phase1 as Any).days[12].prayer;
+    expect(checkContent(c).errors.join('\n')).toMatch(/day 13: a devotion day needs/);
+  });
+
+  it('takes the day type from phase1.json: 11 clip days and 3 devotions', () => {
+    const of = (f: (d: (typeof phase1.days)[number]) => unknown) =>
+      phase1.days.filter(f).map((d) => d.day);
+    expect(of((d) => d.type === 'inspiration')).toEqual([1, 3, 5, 7, 9, 11, 15, 17, 21, 23, 27]);
+    expect(of((d) => d.type === 'scripture' && d.devotion)).toEqual([13, 19, 25]);
   });
 
   it('fails on a duplicate day', () => {

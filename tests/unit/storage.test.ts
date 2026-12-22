@@ -20,6 +20,7 @@ describe('db', () => {
       [
         'journal',
         'keptCards',
+        'myStones',
         'plays',
         'progress',
         'rotation',
@@ -28,7 +29,7 @@ describe('db', () => {
         'totals',
       ].sort(),
     );
-    expect(db.verno).toBe(1);
+    expect(db.verno).toBe(2);
   });
 });
 
@@ -52,14 +53,14 @@ describe('totals', () => {
     await totals.addGiants(3, {}, db);
     await totals.addGiants(2, { goliath: true }, db);
     await totals.addReset(db);
-    await totals.gatherStone('p1-01', new Date(), db);
-    await totals.gatherStone('p1-01', new Date(), db);
-    await totals.gatherStone('p1-02', new Date(), db);
+    await totals.markDayDone('p1-01', new Date(), db);
+    await totals.markDayDone('p1-01', new Date(), db);
+    await totals.markDayDone('p1-02', new Date(), db);
     expect(await totals.getTotals(db)).toEqual({
       giants: 5,
       goliath: 2,
       resets: 1,
-      stonesGathered: 2,
+      daysDone: 2,
     });
   });
   it('reject zero, negative and fractional counts', async () => {
@@ -71,8 +72,8 @@ describe('totals', () => {
     expect(Object.keys(totals).sort()).toEqual([
       'addGiants',
       'addReset',
-      'gatherStone',
       'getTotals',
+      'markDayDone',
     ]);
   });
 });

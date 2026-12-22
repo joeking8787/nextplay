@@ -9,12 +9,13 @@ const TABLES = [
   'journal',
   'keptCards',
   'plays',
+  'myStones',
   'rotation',
 ] as const;
 type TableName = (typeof TABLES)[number];
 export interface Backup {
   app: 'nextplay';
-  version: 1;
+  schema: 2;
   exportedAt: string;
   tables: Record<TableName, unknown[]>;
 }
@@ -26,15 +27,23 @@ export async function exportData(database: NextPlayDB = db): Promise<Backup> {
     tables[name] =
       name === 'settings' ? rows.filter((r: { key: string }) => r.key !== 'parentPinHash') : rows;
   }
-  return { app: 'nextplay', version: 1, exportedAt: new Date().toISOString(), tables };
+  return { app: 'nextplay', schema: 2, exportedAt: new Date().toISOString(), tables };
 }
 
 /** Replaces everything except the PIN with the backup's contents. */
 export async function importData(data: unknown, database: NextPlayDB = db): Promise<void> {
-  const b = data as Partial<Backup> | null;
-  if (!b || b.app !== 'nextplay' || b.version !== 1 || typeof b.tables !== 'object')
+  // Schema 1 files say `version: 1` and have no myStones table: it is left empty.
+  const b = data as { app?: string; schema?: number; version?: number; tables?: unknown } | null;
+  const schema = b?.schema ?? b?.version;
+  if (
+    !b ||
+    b.app !== 'nextplay' ||
+    (schema !== 1 && schema !== 2) ||
+    !b.tables ||
+    typeof b.tables !== 'object'
+  )
     throw new Error('That file is not a Next Play backup.');
-  const tables = b.tables;
+  const tables = b.tables as Partial<Record<TableName, unknown[]>>;
   await database.transaction(
     'rw',
     TABLES.map((n) => database.table(n)),
@@ -43,7 +52,8 @@ export async function importData(data: unknown, database: NextPlayDB = db): Prom
       for (const name of TABLES) {
         const t = database.table(name);
         await t.clear();
-        const rows = Array.isArray(tables[name]) ? tables[name] : [];
+        const rows = tables[name];
+        if (!Array.isArray(rows)) continue;
         const clean =
           name === 'settings'
             ? rows.filter((r) => (r as { key?: string }).key !== 'parentPinHash')

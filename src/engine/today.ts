@@ -4,6 +4,7 @@ import { toDateKey, type DateKey } from '../lib/dates.ts';
 import {
   getAppState,
   getDayType,
+  isFirstRestDayOfMonth,
   isHuddleTime,
   reflectUnlocksAt,
   type AppStateName,
@@ -15,6 +16,8 @@ export type RoutineKind = 'practice' | 'game';
 
 export type MomentCard =
   | { type: 'chosen' }
+  | { type: 'yesterdayPlay'; dayNumber: number }
+  | { type: 'stoneCheck' }
   | { type: 'countdown'; daysUntilStart: number; previewDay: 1 }
   | { type: 'inspire'; variant: 'phase1Day'; dayNumber: number }
   | { type: 'inspire'; variant: 'replay' }
@@ -39,9 +42,20 @@ export interface TodayInput {
   tipoff?: string;
   /** "We talked" already tapped for this week's Huddle. */
   huddleTalked?: boolean;
+  /** First open today, and he opened yesterday's day page. */
+  yesterdayPlay?: boolean;
+  /** He has stones and hasn't opened this month's Season stone check. */
+  stoneCheckDue?: boolean;
 }
 
-export function buildToday({ settings, now, tipoff, huddleTalked }: TodayInput): TodayPlan {
+export function buildToday({
+  settings,
+  now,
+  tipoff,
+  huddleTalked,
+  yesterdayPlay,
+  stoneCheckDue,
+}: TodayInput): TodayPlan {
   const date = toDateKey(now);
   const { state, dayNumber, daysUntilStart } = getAppState(settings, date);
   const dayType = getDayType(settings, date);
@@ -51,10 +65,13 @@ export function buildToday({ settings, now, tipoff, huddleTalked }: TodayInput):
   if (state === 'before') {
     cards.push({ type: 'countdown', daysUntilStart, previewDay: 1 });
   } else if (state === 'phase1') {
+    if (yesterdayPlay && dayNumber >= 2)
+      cards.push({ type: 'yesterdayPlay', dayNumber: dayNumber - 1 });
     cards.push({ type: 'inspire', variant: 'phase1Day', dayNumber });
   } else if (state === 'gap') {
     cards.push({ type: 'inspire', variant: 'replay' });
   } else if (dayType === 'rest') {
+    if (stoneCheckDue && isFirstRestDayOfMonth(settings, date)) cards.push({ type: 'stoneCheck' });
     cards.push({ type: 'inspire', variant: 'restScripture' });
   } else {
     cards.push({ type: 'inspire', variant: 'short' });

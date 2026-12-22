@@ -7,10 +7,10 @@ import { embedUrl } from '../lib/video';
 import ui from './ui.module.css';
 
 /** Click-to-load facade: no third-party request until he taps play. */
-export function VideoTile({ clip, title }: { clip: Clip; title: string }) {
+export function VideoTile({ clip, title }: { clip: Clip | null; title: string }) {
   const online = useOnline();
   const [playing, setPlaying] = useState(false);
-  const playable = clip.reviewed || !config.video.onlyReviewed;
+  const playable = clip !== null && (clip.reviewed || !config.video.onlyReviewed);
 
   if (!playable || !online) {
     return (

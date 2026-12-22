@@ -35,6 +35,9 @@ export function Days() {
               Week {w.week} · {w.title}
             </h2>
             <p className={ui.muted}>{w.bigIdea}</p>
+            <p className={ui.muted} style={{ fontSize: 13 }}>
+              {w.stonesGoal}
+            </p>
             <div className={s.grid}>
               {phase1.days
                 .filter((d) => d.week === w.week)
@@ -45,13 +48,16 @@ export function Days() {
                     opened?.has(dayKeyFor(d.day)) ? s.opened : '',
                     d.day === current ? s.today : '',
                   ].join(' ');
+                  const dot = d.stoneMoment && <i className={s.dot} aria-hidden="true" />;
+                  const stone = d.stoneMoment ? ' · stones' : '';
                   return d.day <= last ? (
                     <Link
                       key={d.day}
                       to={`/day/${d.day}`}
                       className={cls}
-                      aria-label={`Day ${d.day} · ${label}`}
+                      aria-label={`Day ${d.day} · ${label}${stone}`}
                     >
+                      {dot}
                       <b>{d.day}</b>
                       <span>{label}</span>
                     </Link>
@@ -59,8 +65,9 @@ export function Days() {
                     <div
                       key={d.day}
                       className={`${cls} ${s.locked}`}
-                      aria-label={`Day ${d.day} · locked`}
+                      aria-label={`Day ${d.day} · locked${stone}`}
                     >
+                      {dot}
                       <b>{d.day}</b>
                       <span aria-hidden="true">🔒</span>
                     </div>

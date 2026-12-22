@@ -11,6 +11,7 @@ const { errors, warnings } = checkContent({
   phase1: read('phase1'),
   phase2: read('phase2'),
   moments: read('moments'),
+  stones: read('stones'),
 });
 
 for (const w of warnings) console.warn(`warn  ${w}`);

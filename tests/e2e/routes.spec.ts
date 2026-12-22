@@ -11,6 +11,7 @@ const paths: [string, string][] = [
   ['#/setup/athlete', 'Athlete setup'],
   ['#/', 'Today'],
   ['#/day/1', 'Day page'],
+  ['#/day/1/stones', 'Stone moment'],
   ['#/day/1/reset', 'Reset rep'],
   ['#/day/1/done', 'Done'],
   [`#/rest/${todayKey()}`, 'Rest day'],
@@ -23,7 +24,9 @@ const paths: [string, string][] = [
   ['#/stones', 'Stones'],
   ['#/stones/drill', 'Reset drill'],
   ['#/stones/play/goliath', 'Play card'],
+  ['#/stones/stone/brave', 'Stone detail'],
   ['#/journal', 'Journal'],
+  ['#/journal/stones', 'My Stones'],
   ['#/settings', 'Settings'],
   ['#/settings/car-ride', 'Car-ride card'],
   ['#/reset', 'SOS reset'],
@@ -34,6 +37,7 @@ for (const [hash, stub] of paths) {
     hash
       .slice(1)
       .replace(/^\/day\/1/, '/day/:n')
+      .replace('/stone/brave', '/stone/:id')
       .replace('/play/goliath', '/play/:id')
       .replace(/^\/rest\/.*/, '/rest/:date')
       .replace(/^\/reflect\/.*/, '/reflect/:kind'),

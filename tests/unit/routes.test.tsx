@@ -21,6 +21,7 @@ const samplePath = (path: string) =>
     .replace(':n', '1')
     .replace(':date', todayKey())
     .replace(':kind', 'practice')
+    .replace('stone/:id', 'stone/brave')
     .replace(':id', 'goliath');
 
 describe('routes', () => {
@@ -31,6 +32,7 @@ describe('routes', () => {
       '/setup/athlete',
       '/',
       '/day/:n',
+      '/day/:n/stones',
       '/day/:n/reset',
       '/day/:n/done',
       '/rest/:date',
@@ -43,7 +45,9 @@ describe('routes', () => {
       '/stones',
       '/stones/drill',
       '/stones/play/:id',
+      '/stones/stone/:id',
       '/journal',
+      '/journal/stones',
       '/settings',
       '/settings/car-ride',
     ]);

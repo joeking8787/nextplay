@@ -59,6 +59,15 @@ export function getDayType(s: ScheduleSettings, key: DateKey): DayType {
   return 'rest';
 }
 
+/** Season only: no earlier Season rest day in the same month. */
+export function isFirstRestDayOfMonth(s: ScheduleSettings, key: DateKey): boolean {
+  const isRest = (k: DateKey) =>
+    getAppState(s, k).state === 'phase2' && getDayType(s, k) === 'rest';
+  if (!isRest(key)) return false;
+  for (let d = `${key.slice(0, 7)}-01`; d < key; d = addDays(d, 1)) if (isRest(d)) return false;
+  return true;
+}
+
 /** Sunday Huddle overlay: huddle day, after huddleFrom, in Season mode or from Phase 1 Day 7. */
 export function isHuddleTime(s: ScheduleSettings, now: Date): boolean {
   const key = toDateKey(now);

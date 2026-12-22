@@ -256,6 +256,7 @@ db.version(2).stores({
 | `onboarded` | boolean | `true` |
 | `lastOpenedDate` | ISO date | used for "Welcome back" |
 | `welcomeBackShownFor` | ISO date | so it shows once per return |
+| `previewAll` | boolean | parent Preview: every Phase 1 day can be opened |
 | `starredStones` | StoneId[] | stones he starred before picking (Day 1-7) |
 | `stonesStatus` | `'none' \| 'draft' \| 'carried'` | `draft` after the first save, `carried` after Day 28's moment |
 | `yesterdayPlayShownFor` | ISO date | so the Yesterday's play card shows once a day |

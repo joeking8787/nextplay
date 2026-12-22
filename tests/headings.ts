@@ -4,8 +4,11 @@ import phase2 from '../content/phase2.json' with { type: 'json' };
 
 const built: Record<string, string> = {
   '/day/:n': phase1.days[0]?.title ?? '',
+  '/day/:n/stones': 'YOUR FIVE STONES',
+  '/stones/stone/:id': 'BRAVE',
+  '/journal/stones': 'PICK YOUR DRAFT STONES',
   '/day/:n/reset': 'Ball · Blow · Next',
-  '/day/:n/done': 'STONE GATHERED',
+  '/day/:n/done': "TODAY'S REP DONE",
   '/days': 'Days',
   '/journal': 'Journal',
   '/sos': 'Reset',

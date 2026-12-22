@@ -1,15 +1,24 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 
 import { BackButton } from '../components/Chrome';
 import { TruthCard, VerseCard } from '../components/Cards';
+import { StoneSpotlight } from '../components/Stones';
+import s from '../components/stones.module.css';
+import { TodaysPlayCard } from '../components/TodaysPlay';
 import ui from '../components/ui.module.css';
 import { VideoTile } from '../components/VideoTile';
 import { config } from '../content/load';
-import type { InspirationDay, ScriptureDay } from '../content/schema';
+import type {
+  Day,
+  InspirationDay,
+  ScriptureDay,
+  VerseCard as VerseCardData,
+} from '../content/schema';
 import { todayKey } from '../lib/dates';
 import { addEntry, saveDayAnswer } from '../lib/journal';
-import { dayKeyFor, getDay, lastOpenableDay } from '../lib/phase1';
+import { afterDay, countsAsDone, dayKeyFor, getDay, lastOpenableDay } from '../lib/phase1';
+import { markDayDone } from '../lib/totals';
 import { useOnline } from '../lib/useAsync';
 import { useSettings } from '../lib/useSettings';
 
@@ -17,13 +26,18 @@ export function DayPage() {
   const n = Number(useParams().n);
   const day = getDay(n);
   const settings = useSettings();
+  useEffect(() => {
+    if (settings && day && countsAsDone(settings, day.day, todayKey()))
+      void markDayDone(dayKeyFor(day.day));
+  }, [settings, day]);
   if (!day) return <Navigate to="/days" replace />;
   if (!settings) return null; // never flash a day that is still locked
   if (n > lastOpenableDay(settings, todayKey())) return <Navigate to="/days" replace />;
   return day.type === 'inspiration' ? <Inspiration day={day} /> : <Scripture day={day} />;
 }
 
-function Header({ day, pill }: { day: InspirationDay | ScriptureDay; pill?: string }) {
+function Header({ day, pill }: { day: Day; pill?: string }) {
+  const devotion = day.type === 'scripture' && day.devotion;
   return (
     <>
       <div className={ui.topBar}>
@@ -31,9 +45,20 @@ function Header({ day, pill }: { day: InspirationDay | ScriptureDay; pill?: stri
         {pill && <span className={ui.pill}>{pill}</span>}
       </div>
       <p className={ui.kicker}>
-        {day.kicker} · Day {day.day} · {day.minutes} min
+        {day.kicker}
+        {devotion ? ' · Devotion' : ''} · Day {day.day} · {day.minutes} min
       </p>
       <h1 className={ui.title}>{day.title}</h1>
+    </>
+  );
+}
+
+/** The end of every day page: stone spotlight, then Today's play. */
+function DayEnd({ day }: { day: Day }) {
+  return (
+    <>
+      {day.stoneId && <StoneSpotlight stoneId={day.stoneId} />}
+      <TodaysPlayCard day={day} />
     </>
   );
 }
@@ -42,7 +67,7 @@ function Inspiration({ day }: { day: InspirationDay }) {
   const online = useOnline();
   const [answer, setAnswer] = useState<string>();
   const [sheet, setSheet] = useState(false);
-  const pill = !day.clip.reviewed ? 'Clip coming soon' : !online ? 'Needs internet' : undefined;
+  const pill = !day.clip?.reviewed ? 'Clip coming soon' : !online ? 'Needs internet' : undefined;
   return (
     <main className={ui.page}>
       <Header day={day} pill={pill} />
@@ -72,11 +97,12 @@ function Inspiration({ day }: { day: InspirationDay }) {
         ))}
       </section>
       <TruthCard sourceId={dayKeyFor(day.day)} {...day.truth} />
+      <DayEnd day={day} />
       <div className={ui.btnRow}>
         <button type="button" className={ui.btn} onClick={() => setSheet(true)}>
           Write a line
         </button>
-        <Link to={`/day/${day.day}/reset`} className={ui.btnPrimary}>
+        <Link to={afterDay(day)} className={ui.btnPrimary}>
           Next play
         </Link>
       </div>
@@ -139,7 +165,7 @@ function WriteLineSheet({ day, onClose }: { day: InspirationDay; onClose: () => 
 
 function Scripture({ day }: { day: ScriptureDay }) {
   return (
-    <LetGodSpeak
+    <HearGodSpeak
       header={<Header day={day} />}
       sourceId={dayKeyFor(day.day)}
       verseRef={day.verse.ref}
@@ -148,13 +174,17 @@ function Scripture({ day }: { day: ScriptureDay }) {
       prompt={day.prompt}
       quickTaps={day.quickTaps}
       journal={{ dayKey: dayKeyFor(day.day), type: 'scripture' }}
-      next={`/day/${day.day}/reset`}
+      reading={day.reading}
+      truth={day.truth}
+      prayer={day.prayer}
+      end={<DayEnd day={day} />}
+      next={afterDay(day)}
     />
   );
 }
 
 /** The Hear God Speak template: Phase 1 scripture days and Season rest days (SPEC §7). */
-export function LetGodSpeak(p: {
+export function HearGodSpeak(p: {
   header: ReactNode;
   sourceId: string;
   verseRef: string;
@@ -163,6 +193,11 @@ export function LetGodSpeak(p: {
   prompt: string;
   quickTaps: readonly string[];
   journal: { dayKey: string; type: 'scripture' | 'rest' };
+  /** Phase 1 only: devotion reading, second verse, prayer, then spotlight and Today's play. */
+  reading?: readonly string[];
+  truth?: VerseCardData;
+  prayer?: string;
+  end?: ReactNode;
   next: string;
 }) {
   const [choice, setChoice] = useState<string>();
@@ -189,6 +224,15 @@ export function LetGodSpeak(p: {
           <b style={{ color: 'var(--ink)' }}>In plain words:</b> {p.plainWords}
         </p>
       )}
+      {p.reading && (
+        <section className={s.reading} aria-label="Read it slowly">
+          <h2 className={s.sectionLabel}>Read it slowly</h2>
+          {p.reading.map((r) => (
+            <p key={r}>{r}</p>
+          ))}
+        </section>
+      )}
+      {p.truth && <TruthCard sourceId={`${p.sourceId}-truth`} {...p.truth} />}
       <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 700 }}>
         {p.prompt}
       </p>
@@ -219,6 +263,13 @@ export function LetGodSpeak(p: {
           setSaved(false);
         }}
       />
+      {p.prayer && (
+        <section className={ui.card} aria-label="Pray">
+          <h2 className={s.sectionLabel}>Pray</h2>
+          <p className={s.prayer}>{p.prayer}</p>
+        </section>
+      )}
+      {p.end}
       {saved && <p className={ui.saved}>{config.copy.journalPrivacy}</p>}
       <div className={ui.btnRow}>
         <button type="button" className={ui.btn} onClick={() => void save()}>
