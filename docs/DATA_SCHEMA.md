@@ -131,6 +131,7 @@ export const InspirationDay = DayBase.extend({
   clip: Clip.nullable(),            // null or reviewed:false → "Clip coming soon"
   clipTitle: z.string(),
   story: z.string().max(220),
+  virtue: z.object({ name: z.string().max(20), line: z.string().max(100) }).optional(), // for Videos; exactly when stoneId is null
   question: z.object({ prompt: z.string(), options: z.array(Option).length(2) }),
   truth: VerseCard,
   journalPrompt: z.string()

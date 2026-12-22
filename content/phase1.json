@@ -89,6 +89,10 @@
       },
       "clipTitle": "Joe Mazzulla: tell them you love them",
       "story": "Celtics coach Joe Mazzulla says that when somebody you care about is going through it, you tell them you love them. God said it to you first, before you ever played a game.",
+      "virtue": {
+        "name": "LOVED",
+        "line": "God loved me first, before I ever played a game."
+      },
       "question": {
         "prompt": "When someone you care about is going through it, what does he say to do?",
         "options": [

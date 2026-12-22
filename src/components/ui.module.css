@@ -376,6 +376,7 @@
   color: var(--night-text);
 }
 .video iframe {
+  z-index: 1; /* above the court lines */
   position: absolute;
   inset: 0;
   width: 100%;

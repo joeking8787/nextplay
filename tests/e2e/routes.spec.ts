@@ -21,6 +21,7 @@ const paths: [string, string][] = [
   ['#/rough', 'Rough day'],
   ['#/huddle', 'Huddle'],
   ['#/days', 'Days'],
+  ['#/videos', 'Videos'],
   ['#/stones', 'Stones'],
   ['#/stones/drill', 'Reset drill'],
   ['#/stones/play/goliath', 'Play card'],

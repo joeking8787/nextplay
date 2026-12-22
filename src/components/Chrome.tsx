@@ -20,6 +20,7 @@ export function BackButton({ to, label = 'Back' }: { to?: string; label?: string
 const TABS = [
   ['/', 'Today'],
   ['/days', 'Days'],
+  ['/videos', 'Videos'],
   ['/stones', 'Stones'],
   ['/journal', 'Journal'],
 ] as const;

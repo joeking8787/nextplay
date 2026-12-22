@@ -102,6 +102,8 @@ export const InspirationDay = z.strictObject({
   clip: Clip.nullable(), // null or reviewed: false → "Clip coming soon"
   clipTitle: text,
   story: text.max(220),
+  /** Shown in Videos when the day has no stone. */
+  virtue: z.strictObject({ name: text.max(20), line: text.max(100) }).optional(),
   question: z.strictObject({ prompt: text, options: z.array(Option).length(2) }),
   truth: VerseCard,
   journalPrompt: text,
@@ -171,6 +173,13 @@ export const Phase1 = z
           code: 'custom',
           path: ['days', i, 'stoneMoment'],
           message: `day ${d.day} stoneMoment must be ${moment}`,
+        });
+      }
+      if (d.type === 'inspiration' && !d.stoneId === !d.virtue) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['days', i, 'virtue'],
+          message: `day ${d.day}: a clip day needs a stoneId or a virtue, not both`,
         });
       }
       if (d.type === 'scripture' && d.devotion && !(d.reading && d.prayer)) {
