@@ -155,63 +155,63 @@
     "images": {
       "chosen": {
         "file": "chosen.webp",
-        "alt": "A shepherd and his sheep on a hilltop, in front of the rising sun",
-        "position": "63% 50%"
+        "alt": "A shepherd boy with his sheep, looking toward the sunrise",
+        "position": "25% 8%"
       },
       "giants": {
         "file": "giants.webp",
-        "alt": "A boy facing a huge mountain as the sun breaks over its shoulder",
-        "position": "48% 40%"
+        "alt": "A boy with a backpack facing a huge mountain, the sun breaking behind it",
+        "position": "30% 40%"
       },
       "getup": {
         "file": "getup.webp",
-        "alt": "A boy running up a hill at sunrise",
-        "position": "68% 45%"
+        "alt": "A runner heading up a hill path at sunrise",
+        "position": "30% 45%"
       },
       "stones": {
         "file": "stones.webp",
-        "alt": "Five smooth stones on a creek bank in morning light",
-        "position": "52% 60%"
+        "alt": "Five smooth stones beside a lake at sunrise",
+        "position": "50% 60%"
       },
       "court": {
         "file": "court.webp",
-        "alt": "An outdoor basketball court with the sun rising behind the hoop",
-        "position": "50% 30%"
+        "alt": "An outdoor basketball hoop at first light",
+        "position": "20% 40%"
       },
       "lake": {
         "file": "lake.webp",
-        "alt": "A boy on a jetty, watching the sun rise over a still lake",
-        "position": "42% 45%"
+        "alt": "Someone standing on a jetty, watching the sun rise over a still lake",
+        "position": "52% 45%"
       },
       "home": {
         "file": "home.webp",
-        "alt": "A family outside a warm-lit house on a hill, sun low behind them",
-        "position": "32% 60%"
+        "alt": "A family walking outside their warm-lit house at sunrise",
+        "position": "35% 50%"
       },
       "sea": {
         "file": "sea.webp",
-        "alt": "A small boat on a bright, calm sea at sunrise",
+        "alt": "A sailing boat on a calm sea at sunrise",
         "position": "50% 45%"
       },
       "road": {
         "file": "road.webp",
-        "alt": "An open road running toward the sunrise",
-        "position": "50% 50%"
+        "alt": "A road winding through green hills toward the sunrise",
+        "position": "60% 50%"
       },
       "forest": {
         "file": "forest.webp",
-        "alt": "Sunbeams on a path through a pine forest",
-        "position": "56% 45%"
+        "alt": "A boy walking a pine forest path into the sunlight",
+        "position": "35% 45%"
       },
       "leap": {
         "file": "leap.webp",
-        "alt": "A boy leaping with a basketball in front of the rising sun",
-        "position": "44% 35%"
+        "alt": "A player leaping toward the hoop at sunrise",
+        "position": "55% 35%"
       },
       "summit": {
         "file": "summit.webp",
-        "alt": "A boy with open arms on a mountain top above the clouds at sunrise",
-        "position": "50% 35%"
+        "alt": "A hiker with open arms above the clouds at sunrise",
+        "position": "45% 40%"
       }
     },
     "screens": {
@@ -220,7 +220,7 @@
       "inspire": "getup",
       "days": "chosen",
       "stones": "stones",
-      "drill": "lake",
+      "drill": "sea",
       "lockIn": "court",
       "battle": "giants",
       "test": "forest",
@@ -229,7 +229,17 @@
       "huddle": "home",
       "rough": "sea",
       "carRide": "road",
-      "journal": "forest"
+      "journal": "forest",
+      "welcome": "summit",
+      "parentSetup": "home",
+      "athleteSetup": "leap",
+      "welcomeBack": "road",
+      "settings": "home",
+      "play": "leap",
+      "playCard": "giants",
+      "resetRep": "sea",
+      "dayDone": "summit",
+      "rest": "lake"
     },
     "weeks": {
       "chosen": {

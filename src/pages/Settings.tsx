@@ -2,9 +2,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { BackButton } from '../components/Chrome';
 import { Field } from '../components/Form';
-import { Row } from '../components/Scene';
+import { Hero, Row } from '../components/Scene';
 import { ScheduleFields } from '../components/ScheduleFields';
 import ui from '../components/ui.module.css';
 import { config } from '../content/load';
@@ -79,11 +78,7 @@ export function Settings() {
   const locked = settings?.parentPinHash && !open;
   return (
     <main className={ui.page}>
-      <div className={ui.topBar}>
-        <BackButton to="/" />
-      </div>
-      <p className={ui.kicker}>For parents</p>
-      <h1 className={ui.title}>Settings</h1>
+      <Hero scene={sceneFor('settings')} back={{ to: '/' }} kicker="For parents" title="Settings" />
       <p className={ui.muted}>{config.copy.settingsPrivacy}</p>
       {settings && locked && (
         <PinGate hash={settings.parentPinHash ?? ''} onOpen={() => setOpen(true)} />

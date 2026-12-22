@@ -1,11 +1,12 @@
 // Season rest day (#/rest/:date): the Hear God Speak template from phase2.restDays, kept cards first.
 import { Link, Navigate, useParams } from 'react-router';
 
-import { BackButton } from '../components/Chrome';
 import { VerseCard } from '../components/Cards';
+import { Hero } from '../components/Scene';
 import ui from '../components/ui.module.css';
 import { phase2 } from '../content/load';
 import { todayKey } from '../lib/dates';
+import { sceneFor } from '../lib/scenes';
 import { restPageFor, type RestPick } from '../lib/season';
 import { useAsync } from '../lib/useAsync';
 import { AnswerFields, PlainWords, useAnswer } from './DayPage';
@@ -38,13 +39,12 @@ function RestPage({ date, pick }: { date: string; pick: RestPick }) {
   const answer = useAnswer({ dayKey: `rest-${date}`, type: 'rest', prompt: page.prompt });
   return (
     <main className={ui.page}>
-      <div className={ui.topBar}>
-        <BackButton to="/" />
-      </div>
-      <p className={ui.kicker}>
-        {phase2.dayTypes.rest.title} · {phase2.dayTypes.rest.minutes} min
-      </p>
-      <h1 className={ui.title}>{page.title}</h1>
+      <Hero
+        scene={sceneFor('rest')}
+        back={{ to: '/' }}
+        kicker={`${phase2.dayTypes.rest.title} · ${phase2.dayTypes.rest.minutes} min`}
+        title={page.title}
+      />
       <VerseCard sourceId={verse.sourceId} verseRef={verse.verseRef} text={verse.text} />
       {verse.plainWords && <PlainWords text={verse.plainWords} />}
       <h2 className={ui.prompt}>{page.prompt}</h2>

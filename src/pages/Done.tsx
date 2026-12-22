@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { StepHeader } from '../components/Chrome';
-import { Row } from '../components/Scene';
+import { Banner, Row } from '../components/Scene';
 import { DoItLine } from '../components/TodaysPlay';
 import ui from '../components/ui.module.css';
 import { config, phase1 } from '../content/load';
@@ -47,13 +47,8 @@ export function Done() {
       <StepHeader step={total} total={total}>
         Day {n} of {phase1.lengthDays}
       </StepHeader>
-      <svg
-        width="120"
-        height="96"
-        viewBox="0 0 120 96"
-        aria-hidden="true"
-        style={{ alignSelf: 'center' }}
-      >
+      <Banner scene={sceneFor('dayDone')} />
+      <svg className={ui.tick} width="120" height="96" viewBox="0 0 120 96" aria-hidden="true">
         {MILESTONES.has(n) && (
           <circle cx="60" cy="50" r="46" fill="none" stroke="var(--np-warm)" strokeWidth="4" />
         )}

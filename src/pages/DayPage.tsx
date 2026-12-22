@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 
 import { StepHeader } from '../components/Chrome';
+import { Banner } from '../components/Scene';
 import { TruthCard, VerseCard } from '../components/Cards';
 import { StoneSpotlight } from '../components/Stones';
 import s from '../components/stones.module.css';
@@ -25,6 +26,7 @@ import {
   lastOpenableDay,
   type DayStep,
 } from '../lib/phase1';
+import { sceneFor, weekBanner } from '../lib/scenes';
 import { sceneForClip } from '../lib/videos';
 import { markDayDone } from '../lib/totals';
 import { useSettings } from '../lib/useSettings';
@@ -46,6 +48,9 @@ export function DayPage() {
     <Scripture key={n} day={day} />
   );
 }
+
+/** Steps that already show a scene. */
+const PICTURED = new Set<DayStep>(['watch', 'truth']);
 
 /** Header, the current step, and Back · Next fixed at the bottom. */
 function DaySteps({ day, render }: { day: Day; render: (step: DayStep) => ReactNode }) {
@@ -70,6 +75,9 @@ function DaySteps({ day, render }: { day: Day; render: (step: DayStep) => ReactN
         {day.kicker}
         {devotion ? ' · Devotion' : ''} · Day {day.day} · {day.minutes} min
       </StepHeader>
+      {!PICTURED.has(step) && (
+        <Banner scene={step === 'play' ? sceneFor('play') : weekBanner(day.theme)} />
+      )}
       {render(step)}
       <div className={ui.footer}>
         {at > 1 && (

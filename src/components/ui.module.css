@@ -545,6 +545,20 @@ a.row:active {
   padding: 0 10px;
 }
 
+.banner {
+  position: relative;
+  height: 150px;
+  border-radius: var(--np-radius-xl);
+  overflow: hidden;
+  background: var(--np-night);
+}
+/* The Done tick sits on the edge of its banner. */
+.banner + .tick {
+  position: relative;
+  align-self: center;
+  margin-top: -64px;
+}
+
 .imageCard {
   position: relative;
   min-height: 300px;

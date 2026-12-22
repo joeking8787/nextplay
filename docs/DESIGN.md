@@ -35,22 +35,24 @@ No red anywhere, including errors. The breath ring runs a 10 s cycle and stops u
 
 Twelve local images, precached so they work offline. Which scene goes where, its `alt` text and its `object-position` live in `config.json` `scenes`, never in a component.
 
-**The look (sunrise set, 22 Dec 2026):** always morning, always hopeful. A bright sky with a risen sun, ink silhouettes with a thin gold edge and an amber glow, and fine court arcs round the sun (the DunkApp drawing style). No night skies, no storms. The app stays dark; the light comes from the images. Keep the sun and the subject in the top half of the frame, because text and its gradient cover the bottom half. Draw or change a scene in `design/sunrise-scenes/scenes.html`, then run `node design/sunrise-scenes/render.js`.
+**The look (painted sunrise set, 22 Dec 2026):** supplied by the parents. Painted morning scenes: low sun, green hills, warm light, a fade to dark at the bottom. The app stays dark; the light comes from the images. Files are 1280 x 720 WebP, cropped so the sun and the subject sit in the top half, because text and its gradient cover the bottom half.
 
 | Scene | Shows | Used on |
 | --- | --- | --- |
-| `chosen` | Shepherd and sheep in front of the sun | Chosen card on Today, Days hero, Week 1 banner, Truth card |
-| `giants` | Boy facing a mountain, sun breaking over it | Week 2 banner, Lock in battle card |
-| `getup` | Boy running up a hill | Week 3 banner, default video thumbnail |
-| `stones` | Five smooth stones on a creek bank | Stones hero, Week 4 banner |
-| `court` | Hoop in front of a basketball sun | Lock in hero and Today row |
-| `lake` | Boy on a jetty at sunrise | Reflect hero and row, Drill card |
-| `home` | Family outside a lit house | Huddle hero and Today row |
-| `sea` | Small boat on a bright, calm sea | Rough day hero and row, SOS background |
-| `road` | Open road into the sunrise | Car-ride card hero, video thumbnails |
-| `forest` | Sunbeams on a pine path | Journal hero, "Big test" row |
-| `leap` | Boy leaping with a ball, no make shown | Video thumbnails |
-| `summit` | Boy with open arms above the clouds | Video thumbnails |
+| `chosen` | Shepherd boy and sheep | Chosen card, Days hero, Week 1 banner, Truth card |
+| `giants` | Boy facing a huge mountain | Week 2 banner, Lock in battle card, play cards |
+| `getup` | Runner on a hill path | Week 3 banner, default video thumbnail |
+| `stones` | Five smooth stones by a lake | Stones hero, Week 4 banner, every stone screen |
+| `court` | Hoop at first light | Lock in hero and Today row |
+| `lake` | Someone on a jetty | Reflect hero and row, Season rest day |
+| `home` | Family outside their house | Huddle hero and row, Parent setup, Settings |
+| `sea` | Sailing boat | Rough day hero and row, SOS, Reset rep and Drill background |
+| `road` | Road into the sunrise | Car-ride card, Welcome back, video thumbnails |
+| `forest` | Boy on a sunlit forest path | Journal hero, "Big test" row |
+| `leap` | Player leaping toward the hoop, no make shown | Athlete setup, Today's play step, video thumbnails |
+| `summit` | Hiker above the clouds | Welcome, Done, video thumbnails |
+
+Day-page steps without a picture of their own (question, verse, reading, answer, play) open with a 150 px **Banner**: the week's scene, or `leap` on Today's play. SOS, Reset rep and the Drill keep their scene under a heavy dark gradient.
 
 A clip's thumbnail uses its week's scene (`scenes.weeks`), and `scenes.videoPositions` shifts the crop so neighbours differ. **Text on an image always sits on a gradient**, anchored to the bottom. A scene is decoration (`alt=""`) when it sits inside a labelled control.
 

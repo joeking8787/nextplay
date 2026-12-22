@@ -59,6 +59,15 @@ export function Hero({
   );
 }
 
+/** A wide strip of a scene, for steps that have no picture of their own. */
+export function Banner({ scene }: { scene: SceneImage }) {
+  return (
+    <div className={ui.banner}>
+      <SceneImg scene={scene} decorative />
+    </div>
+  );
+}
+
 /** Scene behind, text at the bottom on a scrim. `to` makes the whole card a link. */
 export function ImageCard({
   scene,
