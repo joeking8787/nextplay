@@ -314,6 +314,15 @@
   align-self: flex-start;
 }
 
+.keyWords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* video */
 .video {
   position: relative;

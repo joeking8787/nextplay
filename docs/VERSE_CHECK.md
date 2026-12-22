@@ -8,7 +8,7 @@ Checked on 21 December 2026. Every reference in the content files and the mockup
 
 | Reference | Where used | Result |
 | --- | --- | --- |
-| 1 Samuel 16:7 | Phase 1 Day 1 (truth card); Phase 1 Day 2 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 16:7 | Phase 1 Day 1 (truth card); Phase 1 Day 25 (truth card); Phase 1 Day 2 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Ephesians 2:10 | Phase 1 Day 3 (truth card) | Text filled from BSB (was blank, WEB) |
 | 1 Samuel 16:11-13 | Phase 1 Day 4 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Jeremiah 1:7 | Phase 1 Day 5 (truth card) | Text filled from BSB (was blank, WEB) |
@@ -30,7 +30,7 @@ Checked on 21 December 2026. Every reference in the content files and the mockup
 | 1 Samuel 17:45-47 | Phase 1 Day 22 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB); note: verse 46 is graphic (see CONTENT_REVIEW) |
 | Philippians 4:11-13 | Phase 1 Day 23 (truth card); Phase 1 Day 28 (Hear God Speak verse card); Season game-day card game-05 | Text filled from BSB (was blank, WEB) |
 | 2 Corinthians 12:9-10 | Phase 1 Day 24 (Hear God Speak verse card); Rough day rough-06 | Text filled from BSB (was blank, WEB) |
-| 1 Samuel 17:47 | Phase 1 Day 25 (truth card); Season game-day card game-01; Game Lock in closing card | Text filled from BSB (was blank, WEB) |
+| 1 Samuel 17:47 | Season game-day card game-01; Game Lock in closing card | Text filled from BSB (was blank, WEB) |
 | 1 Corinthians 1:27-29 | Phase 1 Day 26 (Hear God Speak verse card) | Text filled from BSB (was blank, WEB) |
 | Romans 8:37-39 | Phase 1 Day 27 (truth card); Rough day rough-05 | Text filled from BSB (was blank, WEB) |
 | Joshua 1:9 | Season rest day rest-01; Season game-day card game-04 | New in this pack, BSB |

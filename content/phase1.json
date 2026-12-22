@@ -110,8 +110,7 @@
         "format": "short",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false,
-        "reviewNote": "Found by title only: watch it, check the story text fits, then set reviewed to true"
+        "reviewed": true
       },
       "clipTitle": "Steph Curry on faith",
       "story": "Four-time NBA champion Steph Curry talks about his faith.",
@@ -231,17 +230,16 @@
       "minutes": 3,
       "reset": "ball-blow-next",
       "clip": {
-        "youtubeId": "ezEKYDzbwz4",
-        "sourceTitle": "Even Steph Curry Has Bad Days",
-        "speaker": "Stephen Curry",
+        "youtubeId": "9MVPgpSHh5Y",
+        "sourceTitle": "How to CONQUER your bad days || Kobe Bryant",
+        "speaker": "Kobe Bryant",
         "format": "short",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false,
-        "reviewNote": "Found by title only: watch it, check the story text fits, then set reviewed to true"
+        "reviewed": true
       },
-      "clipTitle": "Even Steph Curry has bad days",
-      "story": "Even one of the best shooters ever has bad days. A bad day doesn't change who you are.",
+      "clipTitle": "Kobe Bryant: conquering bad days",
+      "story": "Kobe Bryant is one of the best players ever, and he had bad days too. Watch how he says to get through them.",
       "question": {
         "prompt": "When a game goes badly, what holds you steady?",
         "options": [
@@ -802,38 +800,47 @@
       "minutes": 3,
       "reset": "ball-blow-next",
       "clip": {
-        "youtubeId": "Jm_OBMUnd0k",
-        "sourceTitle": "Steve Novak Reveals How Close Jeremy Lin Came to Being Cut Before Linsanity",
-        "speaker": "Steve Novak",
+        "youtubeId": "yUACsScIhXQ",
+        "sourceTitle": "The Bad Game That Almost Ended Jeremy Lin's Career #shorts #nba #basketball",
+        "speaker": "Jeremy Lin",
         "format": "short",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false,
-        "reviewNote": "Found by title only: watch it, check the story text fits, then set reviewed to true"
+        "reviewed": true
       },
-      "clipTitle": "How close Jeremy Lin came to being cut",
-      "story": "Jeremy Lin's teammate Steve Novak remembers how close Jeremy came to being cut by the Knicks.",
+      "clipTitle": "Jeremy Lin's bad game",
+      "story": "Jeremy Lin had a bad game in the D-League, the level below the NBA. Did that mean he wasn't good enough for the NBA? No. One bad game didn't decide who he was.",
       "question": {
-        "prompt": "When things get hard, what can you do?",
+        "prompt": "When you \"fail\" and feel like you aren't good enough, what will you choose to do?",
         "options": [
           {
             "id": "a",
-            "text": "Decide it's over"
+            "text": "Let one bad game tell me who I am"
           },
           {
             "id": "b",
-            "text": "Trust God and take the next step"
+            "text": "Remember who I am and take the next rep"
           }
         ]
       },
-      "truth": {
-        "text": "The battle is the LORD's. Your job is to step out.",
-        "verseRef": "1 Samuel 17:47",
-        "translation": "BSB",
-        "verseText": "And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”",
-        "verseExcerpt": "it is not by sword or spear that the LORD saves; for the battle is the LORD’s"
+      "remember": {
+        "prompt": "Where does your confidence to keep going come from? Think back to what you've learnt.",
+        "words": [
+          "Chosen",
+          "God sees the heart",
+          "Made on purpose",
+          "Built on the rock",
+          "Get back up"
+        ]
       },
-      "journalPrompt": "What hard thing am I trusting God with?"
+      "truth": {
+        "text": "You were chosen before you played a minute. A bad game can't change that.",
+        "verseRef": "1 Samuel 16:7",
+        "translation": "BSB",
+        "verseText": "But the LORD said to Samuel, “Do not consider his appearance or height, for I have rejected him; the LORD does not see as man does. For man sees the outward appearance, but the LORD sees the heart.”",
+        "verseExcerpt": "For man sees the outward appearance, but the LORD sees the heart."
+      },
+      "journalPrompt": "When I feel like I'm not good enough, I'll remember…"
     },
     {
       "day": 26,

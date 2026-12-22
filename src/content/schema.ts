@@ -72,6 +72,8 @@ export const InspirationDay = z.strictObject({
   clipTitle: text,
   story: text.max(220),
   question: z.strictObject({ prompt: text, options: z.array(Option).length(2) }),
+  // Optional recall card: key words from earlier days.
+  remember: z.strictObject({ prompt: text, words: z.array(text).min(2).max(6) }).optional(),
   truth: VerseCard,
   journalPrompt: text,
 });

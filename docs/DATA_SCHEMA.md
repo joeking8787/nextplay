@@ -118,6 +118,7 @@ export const InspirationDay = DayBase.extend({
   clipTitle: z.string(),
   story: z.string().max(220),
   question: z.object({ prompt: z.string(), options: z.array(Option).length(2) }),
+  remember: z.object({ prompt: z.string(), words: z.array(z.string()).min(2).max(6) }).optional(), // key words from earlier days
   truth: VerseCard,
   journalPrompt: z.string()
 });

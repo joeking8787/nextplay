@@ -71,6 +71,20 @@ function Inspiration({ day }: { day: InspirationDay }) {
           </button>
         ))}
       </section>
+      {day.remember && (
+        <section className={ui.card} aria-label="Think back">
+          <p className={ui.cardText} style={{ fontWeight: 600, fontSize: 15 }}>
+            {day.remember.prompt}
+          </p>
+          <ul className={ui.keyWords}>
+            {day.remember.words.map((w) => (
+              <li key={w} className={ui.pill}>
+                {w}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <TruthCard sourceId={dayKeyFor(day.day)} {...day.truth} />
       <div className={ui.btnRow}>
         <button type="button" className={ui.btn} onClick={() => setSheet(true)}>

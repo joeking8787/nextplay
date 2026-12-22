@@ -301,7 +301,7 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 3. Title (condensed caps): e.g. `SMILE AT THE GIANT`
 4. Video tile (YouTube thumbnail, or a dark court graphic if it can't load; 16:9, or 9:16 for Shorts; play button, "YouTube · tap to play"). Tap loads the privacy-enhanced player in place
 5. Clip title (bold) + one or two sentence story
-6. Question card: "After the miss, what did he do next?" with two tap answers
+6. Question card: "After the miss, what did he do next?" with two tap answers. A day can add a "think back" card under it: a question with key words from earlier days (Day 25)
 7. Truth card (blue): a "Chosen" line, a short BSB excerpt of the verse in italics, and the reference with `· BSB`, with **Keep card**
 8. Buttons: **Write a line** (opens a one-line journal sheet) · **Next play** (primary → reset rep)
 
