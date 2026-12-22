@@ -35,7 +35,7 @@ This folder is everything Claude Code needs to build **NEXT PLAY**, a private, o
 4. Export the 21 screens from the "Next Play app screens" design canvas (**Share → Export → PNG**) into `design/` and commit them. Claude Code uses them as visual references. See `design/README.md` for file names.
 5. Open Claude Code on the repo and paste the contents of `PROMPT_FOR_CLAUDE_CODE.md`.
 6. Review each pull request against `docs/MILESTONES.md`, then merge.
-7. Before the start date, work through `docs/CONTENT_REVIEW.md` (watch Day 3's clip, check each clip day's story against its clip, and read the three Bible devotions).
+7. Before the start date, work through `docs/CONTENT_REVIEW.md` (check each clip day's story against its clip, and read the three Bible devotions).
 
 ## Key dates (defaults, all configurable in the app)
 

@@ -1,7 +1,7 @@
 # NEXT PLAY: Product Specification
 
 > **Final content round (22 Dec 2026, later)**
-> - **Clips picked by the parents.** Ten of the eleven clips are short clips the parents chose and watched (`reviewed: true`); Day 3's Isaiah Thomas Short is still to be watched. New day themes: Loved, no matter what (Day 1), Last pick, not last chapter (3), No make without misses (9), Be bold, love others (11), Bounce back (21) and Imperfect is powerful (27).
+> - **Clips picked by the parents.** Ten of the eleven clips are short clips the parents chose and watched (`reviewed: true`); Day 3's Isaiah Thomas Short has since been reviewed too. New day themes: Loved, no matter what (Day 1), Last pick, not last chapter (3), No make without misses (9), Be bold, love others (11), Bounce back (21) and Imperfect is powerful (27).
 > - **Three Bible devotions** replace clips on Days 13 (Faith over fear), 19 (Heart and hands) and 25 (For the joy set before Him, Hebrews 12:2). They are `scripture` days with two new optional fields, `reading` (2-4 short paragraphs) and `prayer`, and a 4-minute length. Odd days are no longer always clip days: the day type comes from `phase1.json`.
 > - Seven new BSB references, all checked (see `docs/VERSE_CHECK.md`).
 >
@@ -342,7 +342,7 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 9. **Today's play** card: Say it · Thank (optional field) · Do it
 10. Buttons: **Write a line** (opens a one-line journal sheet) · **Next play** (primary → stone moment if any, else reset rep)
 
-If `clip` is `null`, or `reviewed` is false, the video tile shows "Clip coming soon" and the story carries the day. (In this pack every clip day has a clip; Day 3 is still `reviewed: false` until the parents watch it.)
+If `clip` is `null`, or `reviewed` is false, the video tile shows "Clip coming soon" and the story carries the day. (In this pack every clip day has a clip; all of them are reviewed.)
 
 ### Hear God Speak (`scripture`)
 

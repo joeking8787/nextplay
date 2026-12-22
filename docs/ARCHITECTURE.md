@@ -119,7 +119,7 @@ It **fails** on:
 - the same reference with different text in two places.
 
 It **warns** on:
-- clips with `"reviewed": false` (they render as "Clip coming soon"; in this pack only Day 3).
+- clips with `"reviewed": false` (they render as "Clip coming soon").
 
 ## Schedule logic
 

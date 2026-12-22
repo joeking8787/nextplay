@@ -162,8 +162,7 @@
         "speaker": "Isaiah Thomas",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": false,
-        "reviewNote": "Chosen by Claude because no pick was made for this slot. Cut from the Through the Wire podcast: watch it for language before setting reviewed to true."
+        "reviewed": true
       },
       "clipTitle": "Isaiah Thomas: the last pick",
       "story": "Isaiah Thomas was the very last pick of the 2011 NBA Draft. He became a two-time All-Star. A draft number is a label, not who you are.",

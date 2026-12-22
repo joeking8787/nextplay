@@ -4,9 +4,9 @@ Claude Code builds the app; the parents own the content. Complete this checklist
 
 ## 1. Clips (11, picked by the parents on 22 Dec 2026)
 
-The parents watched and picked ten of these, so they are `"reviewed": true` and will embed. Day 3 was chosen by Claude (no pick was made for that slot) and stays `"reviewed": false` until you watch it.
+The parents watched and picked ten of these, so they are `"reviewed": true` and will embed. Day 3 was chosen by Claude (no pick was made for that slot) and the parents have now reviewed it too (`"reviewed": true`).
 
-- [ ] **Day 3:** watch the Isaiah Thomas Short. It's cut from a podcast, so check the language. If it's fine, set `"reviewed": true`; if not, swap it or set `clip` to `null`.
+- [x] **Day 3:** watch the Isaiah Thomas Short. It's cut from a podcast, so check the language. If it's fine, set `"reviewed": true`; if not, swap it or set `clip` to `null`.
 - [ ] Read each clip day's `story` and question against the clip you watched. Claude wrote them from each video's title and description, without watching. Fix any line that doesn't match, especially Days 5, 7 and 27.
 - [ ] Day 7's speaker isn't named on the video page. Put the name in `speaker` if you know it.
 - [ ] Optional: set `startSeconds` / `endSeconds` if you want only part of a clip.
