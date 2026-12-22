@@ -56,6 +56,10 @@ Day-page steps without a picture of their own (question, verse, reading, answer,
 
 A clip's thumbnail uses its week's scene (`scenes.weeks`), and `scenes.videoPositions` shifts the crop so neighbours differ. **Text on an image always sits on a gradient**, anchored to the bottom. A scene is decoration (`alt=""`) when it sits inside a labelled control.
 
+## App icon
+
+The boy with his sling, in silhouette in the light, cropped from the parents' artwork (`design/app-icon/source.jpg`). No lettering: the phone shows "Next Play" underneath. The Android maskable icon uses a wider crop so a circle mask never cuts him off. To change the crop, edit `scripts/make-icons.ts` and run `node scripts/make-icons.ts`.
+
 ## Shared components
 
 - **Hero header:** full-bleed scene, gradient into `--np-bg`, glass back button (44 px), kicker label, 38 px title, optional one-line subtitle. Used on Lock in, Reflect, Huddle, Days, Stones, Journal, Rough day and Car-ride.
