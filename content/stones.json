@@ -1,0 +1,603 @@
+{
+  "id": "stones",
+  "translation": "BSB",
+  "maxStones": 5,
+  "minStones": 1,
+  "anchorKinds": {
+    "feelings": "When I feel it",
+    "circumstances": "When things go wrong",
+    "failing": "When I mess up",
+    "others": "When other people"
+  },
+  "intro": {
+    "title": "YOUR FIVE STONES",
+    "lines": [
+      "David picked five smooth stones before he faced Goliath.",
+      "Your stones are five ways you choose to live: God's way. They don't make you chosen. You already are.",
+      "They anchor your choices, so your feelings, the score, a bad game or what other people do don't decide for you.",
+      "Look through them this week and star any that catch your eye. On Day 7 you'll pick your draft five."
+    ],
+    "pointer": "1 Samuel 17:40",
+    "anchorCard": {
+      "text": "Your hope in God holds you steady, like an anchor in a storm.",
+      "verseRef": "Hebrews 6:19",
+      "translation": "BSB",
+      "verseText": "We have this hope as an anchor for the soul, firm and secure. It enters the inner sanctuary behind the curtain,",
+      "verseExcerpt": "We have this hope as an anchor for the soul, firm and secure."
+    },
+    "rockCard": {
+      "text": "Storms hit every house. The one built on the rock still stands.",
+      "verseRef": "Matthew 7:24-25",
+      "translation": "BSB",
+      "verseText": "Therefore everyone who hears these words of Mine and acts on them is like a wise man who built his house on the rock. The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall, because its foundation was on the rock."
+    },
+    "button": "Got it"
+  },
+  "moments": {
+    "pick": {
+      "day": 7,
+      "title": "PICK YOUR DRAFT STONES",
+      "lines": [
+        "Pick up to five. Starred stones are at the top.",
+        "These are drafts. You can change them any time as you learn more about what God wants for you."
+      ],
+      "saved": "Your draft stones are in your bag. Change them any time in Journal.",
+      "button": "Save my draft stones"
+    },
+    "check14": {
+      "day": 14,
+      "title": "STONE CHECK",
+      "prompt": "Which stone helped you face your giant this week?",
+      "keep": "Keep my stones",
+      "change": "Change a stone"
+    },
+    "check21": {
+      "day": 21,
+      "title": "STONE CHECK",
+      "prompt": "Which stone held you up on a hard day?",
+      "keep": "Keep my stones",
+      "change": "Change a stone"
+    },
+    "season": {
+      "day": 24,
+      "title": "FIVE SMOOTH STONES",
+      "lines": [
+        "David chose five stones and left Saul's armour behind. Look at your five.",
+        "Keep them, swap any, and tap the one you'll need most."
+      ],
+      "button": "These are my five"
+    },
+    "carry": {
+      "day": 28,
+      "title": "CARRY YOUR STONES",
+      "lines": [
+        "Tomorrow you carry these into the season.",
+        "You can still change them any time. They anchor you; they don't score you."
+      ],
+      "button": "Carry them"
+    },
+    "seasonCheck": {
+      "when": "firstRestDayOfMonth",
+      "title": "STONE CHECK",
+      "prompt": "Still the right five?",
+      "keep": "Keep my stones",
+      "change": "Change a stone"
+    },
+    "lockIn": {
+      "title": "Take a stone",
+      "prompt": "Which stone are you taking today?",
+      "optional": true
+    }
+  },
+  "custom": {
+    "nameMax": 24,
+    "godsWayMax": 120,
+    "nameHint": "Name it as a choice, like \"Encourage\" or \"Work hard\", not \"I'm the best\".",
+    "godsWayHint": "What does God's way look like? For example: \"When I mess up, I own it and go again.\"",
+    "label": "My own stone"
+  },
+  "stones": [
+    {
+      "id": "brave",
+      "name": "BRAVE",
+      "line": "I step toward hard things, even when I feel scared.",
+      "truth": {
+        "text": "Brave isn't feeling no fear. It's stepping in anyway, because God is with you.",
+        "verseRef": "Joshua 1:9",
+        "translation": "BSB",
+        "verseText": "Have I not commanded you to be strong and courageous? Do not be afraid; do not be discouraged, for the LORD your God is with you wherever you go.”",
+        "verseExcerpt": "Do not be afraid; do not be discouraged, for the LORD your God is with you wherever you go."
+      },
+      "david": {
+        "text": "When Goliath came at him, David ran toward the battle line.",
+        "ref": "1 Samuel 17:48"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm nervous before a game",
+          "insteadOf": "I hide from the ball",
+          "godsWay": "I call for it once anyway"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When we're down by 20",
+          "insteadOf": "I go through the motions",
+          "godsWay": "I take the next open shot"
+        },
+        {
+          "kind": "failing",
+          "when": "When I've missed my last three",
+          "insteadOf": "I pass every time",
+          "godsWay": "I shoot the next open look"
+        },
+        {
+          "kind": "others",
+          "when": "When someone bigger keeps pushing me around",
+          "insteadOf": "I back off",
+          "godsWay": "I get there first and box out"
+        }
+      ]
+    },
+    {
+      "id": "thankful",
+      "name": "THANKFUL",
+      "line": "I notice what God has given me and say thanks.",
+      "truth": {
+        "text": "Thanks moves your eyes from what went wrong to what God has given.",
+        "verseRef": "Psalm 103:2",
+        "translation": "BSB",
+        "verseText": "Bless the LORD, O my soul, and do not forget all His kind deeds—",
+        "verseExcerpt": "do not forget all His kind deeds"
+      },
+      "david": {
+        "text": "David wrote songs thanking God for His kindness.",
+        "ref": "Psalm 103:1-2"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm grumpy about training",
+          "insteadOf": "I complain the whole drive there",
+          "godsWay": "I name one thing I'm glad about"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When I get less game time than I wanted",
+          "insteadOf": "I sulk on the bench",
+          "godsWay": "I thank God I get to play and cheer my team"
+        },
+        {
+          "kind": "failing",
+          "when": "After a bad game",
+          "insteadOf": "I only replay my mistakes",
+          "godsWay": "I name one thing that went well and one person to thank"
+        },
+        {
+          "kind": "others",
+          "when": "When a teammate gets the praise I wanted",
+          "insteadOf": "I make a jealous comment",
+          "godsWay": "I say \"good game\" and mean it"
+        }
+      ]
+    },
+    {
+      "id": "joyful",
+      "name": "JOYFUL",
+      "line": "I play with joy, because my worth isn't on the line.",
+      "truth": {
+        "text": "Joy is strength. You can smile at a miss because you are still chosen.",
+        "verseRef": "Nehemiah 8:10",
+        "translation": "BSB",
+        "verseText": "Then Nehemiah told them, “Go and eat what is rich, drink what is sweet, and send out portions to those who have nothing prepared, since today is holy to our Lord. Do not grieve, for the joy of the LORD is your strength.”",
+        "verseExcerpt": "the joy of the LORD is your strength"
+      },
+      "david": {
+        "text": "David danced with all his might before the LORD.",
+        "ref": "2 Samuel 6:14"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm stressed about a big game",
+          "insteadOf": "I make it life or death",
+          "godsWay": "I remember I get to play, and enjoy it"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When the game isn't going our way",
+          "insteadOf": "I wear a sour face",
+          "godsWay": "I bring energy to the bench and the huddle"
+        },
+        {
+          "kind": "failing",
+          "when": "When I miss",
+          "insteadOf": "I slam my hands or yell at myself",
+          "godsWay": "I smile, reset and take the next shot"
+        },
+        {
+          "kind": "others",
+          "when": "When an opponent trash-talks",
+          "insteadOf": "I trash-talk back",
+          "godsWay": "I smile and play my game"
+        }
+      ]
+    },
+    {
+      "id": "neverQuit",
+      "name": "NEVER QUIT",
+      "line": "I keep going when it gets hard, and I get back up when I fall.",
+      "truth": {
+        "text": "Keep going. You won't always see it yet, but the harvest is coming.",
+        "verseRef": "Galatians 6:9",
+        "translation": "BSB",
+        "verseText": "Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up.",
+        "verseExcerpt": "we will reap a harvest if we do not give up"
+      },
+      "david": {
+        "text": "At Ziklag David lost everything, found strength in God and got back up.",
+        "ref": "1 Samuel 30:6"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm tired in the last quarter",
+          "insteadOf": "I jog back",
+          "godsWay": "I sprint back one more time"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When a drill gets hard",
+          "insteadOf": "I stop early",
+          "godsWay": "I finish the drill"
+        },
+        {
+          "kind": "failing",
+          "when": "When I don't make the team I wanted",
+          "insteadOf": "I give up on basketball",
+          "godsWay": "I ask the coach what to work on, then work on it"
+        },
+        {
+          "kind": "others",
+          "when": "When people say I'm too small",
+          "insteadOf": "I believe them",
+          "godsWay": "I keep working on what I can control"
+        }
+      ]
+    },
+    {
+      "id": "humble",
+      "name": "HUMBLE",
+      "line": "I don't need to show off. I'm already chosen, so I give credit away.",
+      "truth": {
+        "text": "You don't have to prove you're the best. Lift others up.",
+        "verseRef": "Philippians 2:3",
+        "translation": "BSB",
+        "verseText": "Do nothing out of selfish ambition or empty pride, but in humility consider others more important than yourselves.",
+        "verseExcerpt": "in humility consider others more important than yourselves"
+      },
+      "david": {
+        "text": "Even as king, David asked God, \"Who am I, O Lord GOD?\"",
+        "ref": "2 Samuel 7:18"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm proud of a big game",
+          "insteadOf": "I brag about it",
+          "godsWay": "I thank my teammates and God"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When I'm the best player on the court",
+          "insteadOf": "I hog the ball",
+          "godsWay": "I make the extra pass"
+        },
+        {
+          "kind": "failing",
+          "when": "When the coach corrects me",
+          "insteadOf": "I make excuses",
+          "godsWay": "I say \"OK, coach\" and try it"
+        },
+        {
+          "kind": "others",
+          "when": "When someone praises me",
+          "insteadOf": "I act like I'm better than others",
+          "godsWay": "I say thanks and share the credit"
+        }
+      ]
+    },
+    {
+      "id": "teamFirst",
+      "name": "TEAM FIRST",
+      "line": "I build my teammates up and play for the team, not just for me.",
+      "truth": {
+        "text": "Your words can lift a teammate. Use them.",
+        "verseRef": "1 Thessalonians 5:11",
+        "translation": "BSB",
+        "verseText": "Therefore encourage and build one another up, just as you are already doing.",
+        "verseExcerpt": "encourage and build one another up"
+      },
+      "david": {
+        "text": "David made sure the men who stayed behind shared the win too.",
+        "ref": "1 Samuel 30:24"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm annoyed at a teammate",
+          "insteadOf": "I roll my eyes",
+          "godsWay": "I say \"next one\""
+        },
+        {
+          "kind": "circumstances",
+          "when": "When I'm on the bench",
+          "insteadOf": "I check out",
+          "godsWay": "I cheer and call out screens"
+        },
+        {
+          "kind": "failing",
+          "when": "When my mistake costs the team",
+          "insteadOf": "I hide or make excuses",
+          "godsWay": "I say \"my bad\" and help on the next play"
+        },
+        {
+          "kind": "others",
+          "when": "When a teammate snaps at me",
+          "insteadOf": "I snap back",
+          "godsWay": "I say \"all good, next one\""
+        }
+      ]
+    },
+    {
+      "id": "selfControl",
+      "name": "SELF-CONTROL",
+      "line": "I choose my response. My feelings don't get to choose it for me.",
+      "truth": {
+        "text": "Controlling your temper is stronger than winning any fight.",
+        "verseRef": "Proverbs 16:32",
+        "translation": "BSB",
+        "verseText": "He who is slow to anger is better than a warrior, and he who controls his temper is greater than one who captures a city.",
+        "verseExcerpt": "he who controls his temper is greater than one who captures a city"
+      },
+      "david": {
+        "text": "David could have hurt Saul in the cave, but he held himself and his men back.",
+        "ref": "1 Samuel 24:6-7"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm angry after a bad call",
+          "insteadOf": "I yell at the ref",
+          "godsWay": "I do Ball · Blow · Next and play on"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When my phone is calling the night before a game",
+          "insteadOf": "I scroll late",
+          "godsWay": "I put the phone away and sleep"
+        },
+        {
+          "kind": "failing",
+          "when": "When I turn it over",
+          "insteadOf": "I foul out of frustration",
+          "godsWay": "I sprint back and defend clean"
+        },
+        {
+          "kind": "others",
+          "when": "When someone shoves me after the whistle",
+          "insteadOf": "I shove back",
+          "godsWay": "I walk away and tell the ref or coach"
+        }
+      ]
+    },
+    {
+      "id": "honest",
+      "name": "HONEST",
+      "line": "I tell the truth and own my mistakes.",
+      "truth": {
+        "text": "Telling the truth lets you walk with nothing to hide.",
+        "verseRef": "Proverbs 10:9",
+        "translation": "BSB",
+        "verseText": "He who walks in integrity walks securely, but he who perverts his ways will be found out.",
+        "verseExcerpt": "He who walks in integrity walks securely"
+      },
+      "david": {
+        "text": "When David was confronted about his worst mistake, he said, \"I have sinned against the LORD.\"",
+        "ref": "2 Samuel 12:13"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm embarrassed",
+          "insteadOf": "I cover it up",
+          "godsWay": "I tell the truth"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When no one would ever know",
+          "insteadOf": "I cut corners on reps or homework",
+          "godsWay": "I do it right anyway"
+        },
+        {
+          "kind": "failing",
+          "when": "When I mess up",
+          "insteadOf": "I blame someone else",
+          "godsWay": "I say \"that was me\" and fix it"
+        },
+        {
+          "kind": "others",
+          "when": "When friends want me to lie for them",
+          "insteadOf": "I go along with it",
+          "godsWay": "I say no, kindly"
+        }
+      ]
+    },
+    {
+      "id": "forgiving",
+      "name": "FORGIVING",
+      "line": "I let go of grudges, because God forgave me.",
+      "truth": {
+        "text": "Holding a grudge hurts you most. Let it go, like God did for you.",
+        "verseRef": "Colossians 3:13",
+        "translation": "BSB",
+        "verseText": "Bear with one another and forgive any complaint you may have against someone else. Forgive as the Lord forgave you.",
+        "verseExcerpt": "Forgive as the Lord forgave you."
+      },
+      "david": {
+        "text": "David showed kindness to the grandson of Saul, the king who had hunted him.",
+        "ref": "2 Samuel 9:7"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm still angry at someone days later",
+          "insteadOf": "I keep replaying it",
+          "godsWay": "I pray for them and let it go"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When a coach's decision feels unfair",
+          "insteadOf": "I hold it against them",
+          "godsWay": "I keep giving my best"
+        },
+        {
+          "kind": "failing",
+          "when": "When I let myself down",
+          "insteadOf": "I beat myself up",
+          "godsWay": "I take God's forgiveness and start fresh"
+        },
+        {
+          "kind": "others",
+          "when": "When a teammate blames me",
+          "insteadOf": "I try to get even",
+          "godsWay": "I talk it out and move on"
+        }
+      ]
+    },
+    {
+      "id": "workForGod",
+      "name": "WORK FOR GOD",
+      "line": "I give my best, even when no one is watching.",
+      "truth": {
+        "text": "God sees the reps nobody else does. Do them for Him.",
+        "verseRef": "Colossians 3:23",
+        "translation": "BSB",
+        "verseText": "Whatever you do, work at it with your whole being, for the Lord and not for men,"
+      },
+      "david": {
+        "text": "David guarded the sheep and fought the lion and the bear with no one watching.",
+        "ref": "1 Samuel 17:34-35"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I don't feel like practising",
+          "insteadOf": "I skip it",
+          "godsWay": "I do 5 minutes anyway"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When it's a boring drill",
+          "insteadOf": "I give half effort",
+          "godsWay": "I do it like God is watching, because He is"
+        },
+        {
+          "kind": "failing",
+          "when": "When my shot isn't falling",
+          "insteadOf": "I stop shooting it",
+          "godsWay": "I put in extra reps"
+        },
+        {
+          "kind": "others",
+          "when": "When teammates slack off",
+          "insteadOf": "I slack off with them",
+          "godsWay": "I keep working and invite them in"
+        }
+      ]
+    },
+    {
+      "id": "trustGod",
+      "name": "TRUST GOD",
+      "line": "I do my part and give God the result.",
+      "truth": {
+        "text": "When you feel afraid, hand it to God. He is with you.",
+        "verseRef": "Psalm 56:3",
+        "translation": "BSB",
+        "verseText": "When I am afraid, I put my trust in You."
+      },
+      "david": {
+        "text": "David remembered God had saved him from the lion and the bear, and trusted Him with Goliath.",
+        "ref": "1 Samuel 17:37"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm worried about trials",
+          "insteadOf": "I lie awake stressing",
+          "godsWay": "I pray, hand it over and sleep"
+        },
+        {
+          "kind": "circumstances",
+          "when": "When things are out of my control, like selection or the ref",
+          "insteadOf": "I stress about it",
+          "godsWay": "I focus on my one controllable"
+        },
+        {
+          "kind": "failing",
+          "when": "When I lose a big game",
+          "insteadOf": "I think God has left me",
+          "godsWay": "I remember He is still with me"
+        },
+        {
+          "kind": "others",
+          "when": "When people doubt me",
+          "insteadOf": "I need to prove them wrong",
+          "godsWay": "I trust that God knows me"
+        }
+      ]
+    },
+    {
+      "id": "respect",
+      "name": "RESPECT",
+      "line": "I treat everyone as made by God: coaches, refs, opponents and family.",
+      "truth": {
+        "text": "Everyone you play with and against was made by God. Treat them that way.",
+        "verseRef": "1 Peter 2:17",
+        "translation": "BSB",
+        "verseText": "Treat everyone with high regard: Love the brotherhood of believers, fear God, honor the king.",
+        "verseExcerpt": "Treat everyone with high regard"
+      },
+      "david": {
+        "text": "David honoured Saul as king, even while Saul was chasing him.",
+        "ref": "1 Samuel 24:6"
+      },
+      "anchors": [
+        {
+          "kind": "feelings",
+          "when": "When I'm frustrated with a coach",
+          "insteadOf": "I answer back",
+          "godsWay": "I listen and say \"yes, coach\""
+        },
+        {
+          "kind": "circumstances",
+          "when": "When the ref makes a bad call",
+          "insteadOf": "I complain all game",
+          "godsWay": "I play on"
+        },
+        {
+          "kind": "failing",
+          "when": "When we lose",
+          "insteadOf": "I storm off",
+          "godsWay": "I shake hands and say \"good game\""
+        },
+        {
+          "kind": "others",
+          "when": "When an opponent is disrespectful",
+          "insteadOf": "I disrespect them back",
+          "godsWay": "I stay classy"
+        }
+      ]
+    }
+  ]
+}

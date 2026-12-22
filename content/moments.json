@@ -37,6 +37,7 @@
       "playCard": "goliath",
       "steps": [
         "controllable",
+        "takeStone",
         "target",
         "playCard",
         "reset"
@@ -48,6 +49,7 @@
       "playCard": "goliath",
       "steps": [
         "controllable",
+        "takeStone",
         "target",
         "playCard",
         "imagery",
@@ -103,6 +105,9 @@
       "translation": "BSB",
       "verseText": "And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”",
       "verseExcerpt": "for the battle is the LORD’s"
+    },
+    "stepNotes": {
+      "takeStone": "Optional. Shown only once he has picked stones (from Day 7). Pick one of his five; show that stone's God's way line. Copy in content/stones.json moments.lockIn."
     }
   },
   "reflect": {

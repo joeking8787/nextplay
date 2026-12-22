@@ -43,13 +43,14 @@ next-play/
 ├─ SPEC.md
 ├─ README.md
 ├─ PROMPT_FOR_CLAUDE_CODE.md
-├─ docs/  (ARCHITECTURE, DATA_SCHEMA, DESIGN, MILESTONES, CONTENT_REVIEW, VERSE_CHECK)
+├─ docs/  (ARCHITECTURE, DATA_SCHEMA, DESIGN, MILESTONES, STONES, CONTENT_REVIEW, VERSE_CHECK)
 ├─ design/                      # exports of the 21 mockup screens (reference only)
 ├─ content/
 │  ├─ config.json               # dates, defaults, reset cue, play cards, copy, Bible attribution
 │  ├─ phase1.json               # 28 Inspire days
 │  ├─ phase2.json               # Season mode: rest days, game-day cards, Huddle questions
-│  └─ moments.json              # Chosen lines, Lock in, Reflect, SOS, rough day, car-ride card
+│  ├─ moments.json              # Chosen lines, Lock in, Reflect, SOS, rough day, car-ride card
+│  └─ stones.json               # Five Stones: 12 stones, intro, stone moments, custom-stone limits
 ├─ public/
 │  ├─ .nojekyll
 │  └─ icons/ (icon-192.png, icon-512.png, apple-touch-icon.png, maskable-512.png)
@@ -62,12 +63,13 @@ next-play/
 │  ├─ content/
 │  │  ├─ schema.ts              # Zod schemas + inferred types
 │  │  ├─ load.ts                # imports content/*.json, validates, exports typed content
-│  │  └─ scripture.ts           # excerpt + ellipsis rules, "· BSB" label, missing-text fallback
+│  │  └─ scripture.ts           # excerpt + ellipsis rules, "· BSB" label, missing-text fallback, sayIt rendering
 │  ├─ lib/
 │  │  ├─ dates.ts               # calendar-date helpers (todayKey, daysBetween, addDays, weekday)
 │  │  ├─ schedule.ts            # getAppState, getDayType, huddle and Reflect unlock times
 │  │  ├─ db.ts                  # Dexie database
 │  │  ├─ totals.ts              # the four totals; the only code that writes them
+│  │  ├─ stones.ts              # his Five Stones (myStones table); writes the stones journal entry; no scoring
 │  │  ├─ settings.ts            # merge config defaults with saved settings
 │  │  ├─ backup.ts              # export/import JSON
 │  │  └─ pin.ts                 # parent PIN (SHA-256 + salt; a convenience lock, not security)
@@ -80,7 +82,10 @@ next-play/
 │  │  ├─ ChosenCard, MomentCard, TruthCard, VerseCard, QuestionCard, QuickTaps, KeepCardButton
 │  │  ├─ VideoTile.tsx          # click-to-load YouTube facade
 │  │  ├─ JournalSheet.tsx       # one-line journal bottom sheet
-│  │  ├─ StoneProgress.tsx      # 28 stones, filled when opened
+│  │  ├─ DayProgress.tsx        # 28 small tiles, filled when opened (Days done)
+│  │  ├─ StoneTile, StoneSpotlight, AnchorRow   # Five Stones building blocks
+│  │  ├─ TodaysPlayCard.tsx     # Say it · Thank · Do it at the end of every day page
+│  │  ├─ YesterdayPlayCard.tsx  # once-a-day check-in on Today (Did it · Not yet)
 │  │  ├─ ResetNowButton.tsx     # bottom of Today and in Stones; navigates to #/sos with no await
 │  │  └─ BreathRing.tsx         # Ball · Blow · Next animation (reduced-motion aware)
 │  └─ pages/
@@ -89,8 +94,9 @@ next-play/
 │     ├─ DayPage (→ InspirationDay | ScriptureDay), ResetRep, Done, RestDay
 │     ├─ LockIn, Reflect, Sos, RoughDay, Huddle
 │     ├─ Days, Stones, PlayCard, ResetDrill, Journal
+│     ├─ StonesIntro, StoneDetail, MyStones (editor), StoneCheck   # screens 22-25; StoneMoment picks one by day.stoneMoment
 │     └─ Settings, CarRide, About
-├─ tests/ (unit: dates, schedule, today engine, totals, scripture, schema; e2e: flow, lockin-reflect, sos, offline)
+├─ tests/ (unit: dates, schedule, today engine, totals, scripture, schema, stones; e2e: flow, stones, lockin-reflect, sos, offline)
 ├─ index.html                    # includes the Content-Security-Policy meta tag
 ├─ vite.config.ts, tsconfig.json, package.json, eslint.config.js
 ```
@@ -104,13 +110,16 @@ Exactly as in SPEC §6, Routes. `#/reset` redirects to `#/sos`. Unknown routes g
 `src/content/load.ts` imports the JSON files at build time (`import phase1 from '../../content/phase1.json'`), validates them with Zod, and exports typed objects. Content is bundled and precached; there is no runtime fetch. `scripts/content-check.ts` runs the same schemas in CI.
 
 It **fails** on:
-- a schema error, or a missing or duplicate day number, or odd/even day types out of pattern;
+- a schema error, or a missing or duplicate day number (day types come from the file; there is no odd/even rule);
+- a day with `devotion: true` but no `reading` or `prayer`;
+- a `sayIt.verseRef` whose `text` is not an exact substring of that reference's BSB text;
+- a `stoneId` that isn't in `content/stones.json`, a `stoneMoment` on the wrong day (intro 1, pick 7, check 14 and 21, season 24, carry 28), or a stone without exactly one anchor of each kind;
 - empty verse text, or a `translation` other than `BSB`;
 - an `excerpt` / `verseExcerpt` that is not an exact substring of its passage's text;
 - the same reference with different text in two places.
 
 It **warns** on:
-- clips with `"reviewed": false` (they render as "Clip coming soon").
+- clips with `"reviewed": false` (they render as "Clip coming soon"; in this pack only Day 3).
 
 ## Schedule logic
 
@@ -118,7 +127,7 @@ Implement exactly as in SPEC §4. `getAppState(settings, todayKey)` returns `{ s
 
 ## Totals
 
-All four totals (SPEC §1, Totals) are written only through `src/lib/totals.ts`, which exposes `addGiants(n, {goliath})`, `addReset()` and `gatherStone(dayKey)`. There is no function to subtract or reset a total. The SOS screen does not import `totals.ts` (enforce with an ESLint `no-restricted-imports` rule on `src/pages/Sos.tsx`).
+All four totals (SPEC §1, Totals) are written only through `src/lib/totals.ts`, which exposes `addGiants(n, {goliath})`, `addReset()` and `markDayDone(dayKey)` (Days done; formerly `gatherStone`). There is no function to subtract or reset a total. The SOS screen does not import `totals.ts` (enforce with an ESLint `no-restricted-imports` rule on `src/pages/Sos.tsx`).
 
 ## SOS performance
 
@@ -145,7 +154,7 @@ frame-src https://www.youtube-nocookie.com; media-src 'self' blob:;
 
 ## Storage (Dexie)
 
-Database name `nextplay`, version 1. Tables and fields are in `docs/DATA_SCHEMA.md`. Request persistent storage on first launch (`navigator.storage.persist()`). Backups: Settings → "Export" downloads `nextplay-backup-YYYY-MM-DD.json`; "Import" restores it after a confirm step.
+Database name `nextplay`, version 2 (version 2 adds `myStones`; see `docs/DATA_SCHEMA.md`). Stones are read and written only through `src/lib/stones.ts` (`getMyStones`, `saveMyStones`, `setFocus`, `starStone`), which also writes the `stones` journal entry on every change and never computes any score. Tables and fields are in `docs/DATA_SCHEMA.md`. Request persistent storage on first launch (`navigator.storage.persist()`). Backups: Settings → "Export" downloads `nextplay-backup-YYYY-MM-DD.json`; "Import" restores it after a confirm step.
 
 ## Reminders
 

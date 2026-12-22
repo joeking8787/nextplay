@@ -263,16 +263,6 @@
       ]
     }
   ],
-  "keptRestPage": {
-    "title": "YOUR KEPT CARD",
-    "prompt": "Where does this card meet your week?",
-    "quickTaps": [
-      "At training",
-      "At school",
-      "At home",
-      "In a game"
-    ]
-  },
   "gameDayCards": [
     {
       "id": "game-01",

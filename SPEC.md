@@ -1,6 +1,17 @@
 # NEXT PLAY: Product Specification
 
-> **Changes in this version (21 Dec 2026)**
+> **Final content round (22 Dec 2026, later)**
+> - **Clips picked by the parents.** Ten of the eleven clips are short clips the parents chose and watched (`reviewed: true`); Day 3's Isaiah Thomas Short is still to be watched. New day themes: Loved, no matter what (Day 1), Last pick, not last chapter (3), No make without misses (9), Be bold, love others (11), Bounce back (21) and Imperfect is powerful (27).
+> - **Three Bible devotions** replace clips on Days 13 (Faith over fear), 19 (Heart and hands) and 25 (For the joy set before Him, Hebrews 12:2). They are `scripture` days with two new optional fields, `reading` (2-4 short paragraphs) and `prayer`, and a 4-minute length. Odd days are no longer always clip days: the day type comes from `phase1.json`.
+> - Seven new BSB references, all checked (see `docs/VERSE_CHECK.md`).
+>
+> **Changes in this version (22 Dec 2026)**
+> - **Five Stones** (new section 3a and `docs/STONES.md`): five values he chooses from 12 Christian virtues in plain words, each with a BSB verse, a moment from David's life and four "Choose God's way" examples that anchor his choices against feelings, circumstances, failing and other people. Day 1 introduces them, Day 7 he picks draft stones, Days 14 and 21 are stone checks, Day 24 sets his five for the season and Day 28 carries them. He can change them any time in Journal. Stones are never scored.
+> - **The 28 days are rewritten** around self-worth, gratitude and joy, with David's ups and downs running through all four weeks: CHOSEN, GIANTS, GET BACK UP, STONES AND THE BATTLE. Every day spotlights one stone and ends with **Today's play** (Say it · Thank · Do it), one concrete action for today, built on the daily habit Catch · Swap · Thank · Next.
+> - "Stones gathered" is renamed **Days done**, and the Done screen says "Today's rep done", so "stones" only ever means his five values.
+> - New content file `content/stones.json`; new screens 22-25; Dexie version 2 adds `myStones`. Every verse is BSB and checked again (see `docs/VERSE_CHECK.md`).
+>
+> **Earlier changes (21 Dec 2026)**
 > - The app is now **one routine engine with three moments: Inspire, Lock in and Reflect** (new section 2). Every routine is the same building blocks in a different order.
 > - **Lock in** and **post-practice Reflect** move up into Phase 1. They run on the configured pre-season training days from Monday 1 February 2027, alongside the 28 days.
 > - **Phase 2 Season Mode is now a real mode**, not a "Coming soon" card: training, game, rest and Sunday Huddle days are built from the same three moments.
@@ -13,7 +24,9 @@
 NEXT PLAY is a private daily companion for a 13-year-old basketball player. It trains one habit above all: responding to a giant (a bigger opponent, a missed shot, a hard task) by stepping in instead of shrinking back. It does this through short daily sessions that combine:
 
 - **Identity before performance.** Every session starts from "Chosen": the athlete's worth is settled before he plays.
-- **The David and Goliath story** as the app's core language (Chosen, Giants, Stones, Lion & bear).
+- **The David and Goliath story** as the app's core language (Chosen, Giants, Stones, Lion & bear), with David's ups and downs across the 28 days.
+- **Five Stones:** five values he chooses (Christian virtues in plain words) that anchor his choices when feelings, circumstances, failure or other people push him the wrong way (section 3a).
+- **Today's play:** every day ends with one thing to say, one thanks and one concrete action for today.
 - **One physical reset**, drilled until automatic: **Ball it up · Blow it out · Next**.
 - **Real stories** of athletes who were overlooked, undersized or failed, and kept going.
 - **Scripture and light journalling.** All verse text is the Berean Standard Bible (BSB). See section 7, Scripture text.
@@ -34,7 +47,9 @@ The app is a static PWA on GitHub Pages. It has no accounts, no server and no an
 | Chosen | Worth is settled before performance | Opening line of every session |
 | Giant | Anything that feels too big, on or off the court | Titles, prompts, "Giants faced" total |
 | Goliath | Bigger, stronger or older opponent | Play card, prompts, "Goliath reps" total |
-| Stones | The athlete's plays and tools | Navigation tab "Stones" |
+| Stones | His **Five Stones**: the five values he chose, plus his plays and tools in the same bag | Navigation tab "Stones", Journal → My Stones, stone spotlight on every day page |
+| Choose God's way | The choice a stone anchors, shown as "Instead of … / God's way …" | Stone detail, spotlight chip |
+| Today's play | The end of every Inspire day: Say it · Thank · Do it | Day pages, Done, Yesterday's play card |
 | Lion & bear | Proof from his own past that he can face giants | Journal history ("Lion & bear") |
 | Slingshot | What Phase 1 builds | Phase 1 name |
 | The battle is the LORD's | Effort is his; outcomes are God's | Truth cards, game day |
@@ -47,7 +62,7 @@ The app is a static PWA on GitHub Pages. It has no accounts, no server and no an
 
 | Total | Counts | Shown on |
 | --- | --- | --- |
-| Stones gathered | Phase 1 days opened at least once (max 28) | Today progress row, Days, Done |
+| Days done | Phase 1 days opened at least once (max 28) | Today progress row, Days, Done |
 | Giants faced | Every rep he logs: reps entered in Reflect plus "+1" taps on any play card | Today, Stones |
 | Goliath reps | The Goliath subset of Giants faced | Today, Stones, Lock in target |
 | Resets | Reset reps finished in sessions, Lock in and the drill. **SOS resets are never counted** | Stones |
@@ -60,8 +75,8 @@ Every routine in the app, from a Phase 1 morning to a grading-game Sunday, is ma
 
 | Moment | When | Building blocks | Length |
 | --- | --- | --- | --- |
-| **Inspire** | Before the day | Chosen line → the day's page (Inspired by Others or Hear God Speak) → one reset rep | 2–4 min |
-| **Lock in** | Before a hard thing: practice, a game, a test, between tournament games | Pick **one controllable** → set a **Goliath-rep target** → read **one play card** → one reset rep | 2–3 min (practice, test); 8–10 min (game) |
+| **Inspire** | Before the day | Chosen line → Yesterday's play check-in (from Day 2, once a day) → the day's page with stone spotlight and **Today's play** → stone moment (Days 1, 7, 14, 21, 24, 28) → one reset rep | 2–4 min (Day 1 and Day 7 up to 6 min) |
+| **Lock in** | Before a hard thing: practice, a game, a test, between tournament games | Pick **one controllable** → take a stone (optional, once he has stones) → set a **Goliath-rep target** → read **one play card** → one reset rep | 2–3 min (practice, test); 8–10 min (game) |
 | **Reflect** | After practice and games | How did it go → did I do my controllable → log reps against the target → one line (best rep) → breath prayer | 2 min (practice); 3–4 min (game) |
 
 Rules for the engine:
@@ -103,23 +118,36 @@ Alternative: a 40-day version (Goliath taunted Israel for 40 days, 1 Samuel 17:1
 
 **Weekly themes**
 
-| Week | Days | Theme | Big idea |
-| --- | --- | --- | --- |
-| 1 | 1–7 | CHOSEN | God picked the youngest and smallest. Worth before work. |
-| 2 | 8–14 | GIANTS | Name your giant. Fear is real; it doesn't get the last word. |
-| 3 | 15–21 | STONES | Prepare: the lion and the bear, your own tools, the reset. |
-| 4 | 22–28 | THE BATTLE IS THE LORD'S | Step out. Effort is yours, the outcome is God's. |
+| Week | Days | Theme | David | Big idea | Stones goal |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1–7 | CHOSEN | 1 Samuel 16: the shepherd boy anointed | God picked the shepherd boy. My worth is settled before I play. | Discover; pick draft stones on Day 7 |
+| 2 | 8–14 | GIANTS | 1 Samuel 17:1-33: Goliath taunts, Eliab mocks, Saul doubts | Fear and "not good enough" are real. I swap the lie for what God says. | Test; stone check on Day 14 |
+| 3 | 15–21 | GET BACK UP | Psalm 37, Psalm 51, Ziklag | David fell and lost, then found strength and joy in the LORD again. So can I. | Hold; stone check on Day 21 |
+| 4 | 22–28 | STONES AND THE BATTLE | 1 Samuel 17:34-48, 2 Samuel 6 | I remember, use my own stones, play with joy and leave the result to God. | Carry; set your five on Day 24, carry them on Day 28 |
+
+The week data, including `david` and `stonesGoal`, is in `content/phase1.json` → `weeks`. 20 of the 28 days call back to David.
 
 **Inspire: two alternating day types**
 
 | Type | Days | Purpose |
 | --- | --- | --- |
-| `inspiration`: "Inspired by Others" | Odd days (1, 3 … 27): 14 days | A real story on video, a "what did they do next?" question, a truth card |
-| `scripture`: "Hear God Speak" | Even days (2, 4 … 28): 14 days | A verse, a plain-words line, one prompt, a quick journal |
+| `inspiration`: "Inspired by Others" | Days 1, 3, 5, 7, 9, 11, 15, 17, 21, 23, 27: 11 days | A real story on a short video, a "what did they do next?" question, a truth card |
+| `scripture`: "Hear God Speak" | Every even day, plus the Bible devotions on Days 13, 19 and 25: 17 days | A verse, a plain-words line, one prompt, a quick journal. Devotion days add a short reading (`reading`) and a prayer (`prayer`) |
 
-Every Inspire session ends with one **Ball it up · Blow it out · Next** rep (about 30 seconds), then the Done screen ("Stone gathered").
+Clip days and Bible devotions are spread so every week has at least two clips and no two devotions fall in the same week. The day type always comes from `phase1.json`; never derive it from odd or even.
 
-**Lock in and Reflect in Phase 1.** On each configured training day from `preseasonStart` (default Monday 1 February 2027, three sessions a week), Today also shows a **Lock in** card before practice and a **Reflect** card after practice (section 2). With the defaults that is 12 pre-season practices inside the 28 days, so the reset and the controllable are rehearsed in real sessions before grading starts. Lock in and Reflect do not change the day number or Stones gathered; only opening the day's Inspire page gathers a stone.
+Every Inspire day page ends with **Today's play** (Say it · Thank · Do it, from the day's `sayIt` and `doIt`), then **Next play** → the stone moment on Days 1, 7, 14, 21, 24 and 28 → one **Ball it up · Blow it out · Next** rep (about 30 seconds) → the Done screen ("Today's rep done", with the Do it line repeated). The daily habit behind it is **Catch · Swap · Thank · Next** (`phase1.habit`). Details in `docs/STONES.md` §3.
+
+**Lock in and Reflect in Phase 1.** On each configured training day from `preseasonStart` (default Monday 1 February 2027, three sessions a week), Today also shows a **Lock in** card before practice and a **Reflect** card after practice (section 2). With the defaults that is 12 pre-season practices inside the 28 days, so the reset and the controllable are rehearsed in real sessions before grading starts. Lock in and Reflect do not change the day number or Days done; only opening the day's Inspire page counts toward Days done.
+
+### 3a. Five Stones (all phases)
+
+Full spec in `docs/STONES.md`; content in `content/stones.json`.
+
+- **What:** 12 preselected stones (Brave, Thankful, Joyful, Never quit, Humble, Team first, Self-control, Honest, Forgiving, Work for God, Trust God, Respect). Each has a one-line choice, a truth card with a BSB verse, a moment from David's life (pointer only) and four anchors: *When I feel it*, *When things go wrong*, *When I mess up*, *When other people*, each written as "Instead of … / God's way …". He picks up to five, at least one, and can write his own.
+- **When:** Day 1 intro (browse and star) · Day 7 pick draft stones · Day 14 and Day 21 stone checks · Day 24 set his five and tap the one he'll need most · Day 28 carry them into the season · any time in Journal → My Stones · Season mode: an optional stone check on the first rest day of each month · Lock in: optional "take a stone".
+- **Every day:** a stone spotlight chip on the day page (`stoneId`), with one God's way line and a tap through to the stone.
+- **Rules:** stones don't make him chosen (he already is); they are never scored, counted or ticked off; changing one is never framed as failing; custom stones stay on the device.
 
 ### Phase 2: SEASON MODE
 
@@ -141,6 +169,7 @@ The 28 days and the season content are the course. When they run out, the app be
 - **His own plays.** In Stones he writes plays for new giants (high school trials, exams, a new team) using the same IF · I SAY · I DO card.
 - **Kept verse cards.** Any verse or truth card can be kept with one tap ("Keep card"). Kept cards are rewritten in his own words if he wants, and rest days and short Inspire moments draw from them first.
 - **The reset** stays one tap away on every screen.
+- **His Five Stones** stay in his bag, and Season mode offers an optional stone check on the first rest day of each month.
 - **Lifetime totals** (Giants faced, Goliath reps, Resets) keep growing and never reset.
 - **New seasons restart the engine.** A parent sets new season dates in Settings; the three moments start again with his playbook, his kept cards and his totals. No new content is needed from the parents.
 
@@ -184,7 +213,7 @@ huddle overlay: weekday == "sun" and local time >= huddleFrom and (state == "pha
 - Today's session is always the calendar day. There is no catch-up pressure.
 - Every unlocked earlier day is in the **Days** list and can be opened at any time.
 - Future days are locked, except in parent Preview mode.
-- No streaks, no "missed" counts. Totals only go up ("Stones gathered" = days opened at least once).
+- No streaks, no "missed" counts. Totals only go up ("Days done" = days opened at least once).
 - After 3+ days away, Home shows "Welcome back. Next play." once.
 - A Lock in or Reflect that wasn't done simply disappears at the end of the day. It is never listed as missed.
 
@@ -229,11 +258,12 @@ First launch → Welcome (what this is, private by default)
 
 Today (Phase 1)
   ├─ Chosen card (identity line)
-  ├─ Inspire card: "Day 5 of 28 · Inspired by Others · 3 min"  → Day page → Reset rep → Done ("Stone gathered") → Today
+  ├─ Yesterday's play card (from Day 2, first open of the day): Did it · Not yet
+  ├─ Inspire card: "Day 5 of 28 · Inspired by Others · 3 min"  → Day page (stone spotlight, Today's play) → Stone moment (Days 1, 7, 14, 21, 24, 28) → Reset rep → Done ("Today's rep done") → Today
   ├─ Lock in card (training days from preseasonStart): "Before training · 3 min" → Lock in → Today
   ├─ Reflect card (training days, after practice): "After training · 2 min" → Reflect → Today (or → Rough day)
   ├─ Phase progress: 28 small stones, opened days filled (no streak)
-  ├─ Totals: Stones gathered · Giants faced
+  ├─ Totals: Days done · Giants faced
   ├─ "Rough day?" link → Rough day
   ├─ Settings gear (asks for the parent PIN) → Settings
   ├─ Reset now (bottom, thumb reach; 1 tap, no questions) → SOS
@@ -251,8 +281,8 @@ Today (Season mode)
 
 Welcome back (3+ days away, once) → Today
 Days → 28 days by week; opened, today, locked; open any unlocked day; Season mode date
-Stones → Reset now · reset drill · play cards (Goliath, Next shot, Stuck question, his own) → play card · kept verse cards · lifetime totals
-Journal → all entries, newest first (Write a line, Hear God Speak answers, Reflect best reps); filter Lion & bear; private
+Stones → My 5 Stones (tap → stone detail; Change → My Stones editor) · Reset now · reset drill · play cards (Goliath, Next shot, Stuck question, his own) → play card · kept verse cards · lifetime totals
+Journal → My Stones (his five, Edit → My Stones editor) · all entries, newest first (Write a line, Hear God Speak answers, Reflect best reps, thanks, yesterday's play, stone changes); filters All · Lion & bear · Kept cards · Stones; private
 Settings (parent, PIN) → dates, training/game days, tip-off, preview any day, car-ride card, Huddle, export/import, reset app, About (version and Bible attribution)
 SOS → I'm good. Next play. (back) · Still rough → Rough day
 Rough day → What's still true → I'll go find Mum or Dad · I'm OK for now → Today
@@ -270,8 +300,9 @@ Hash-based (see ARCHITECTURE).
 | `#/setup/athlete` | Athlete setup |
 | `#/` | Today (Phase 1 or Season mode; Welcome back shows here once) |
 | `#/day/:n` | Phase 1 day page (inspiration or scripture) |
+| `#/day/:n/stones` | Stone moment for that day (intro, pick, check, season or carry) |
 | `#/day/:n/reset` | Reset rep at the end of a session |
-| `#/day/:n/done` | Done ("Stone gathered") |
+| `#/day/:n/done` | Done ("Today's rep done") |
 | `#/rest/:date` | Season rest-day Hear God Speak page |
 | `#/lockin/:kind` | Lock in, `kind` = `practice` \| `game` \| `test` |
 | `#/reflect/:kind` | Reflect, `kind` = `practice` \| `game` |
@@ -282,6 +313,8 @@ Hash-based (see ARCHITECTURE).
 | `#/stones` | Stones |
 | `#/stones/drill` | Reset drill (counted reps) |
 | `#/stones/play/:id` | Play card (built-in or his own) |
+| `#/stones/stone/:id` | Stone detail (catalogue stone or his own) |
+| `#/journal/stones` | My Stones editor (pick, change, write my own) |
 | `#/journal` | Journal |
 | `#/settings` | Parent settings (PIN) |
 | `#/settings/car-ride` | Parent car-ride card |
@@ -289,6 +322,8 @@ Hash-based (see ARCHITECTURE).
 ### Screen list (matches the "Next Play app screens" mockup)
 
 Welcome · Parent setup · Athlete setup · Welcome back · Today (Phase 1) · Inspired by Others day · Hear God Speak day · Reset rep · Done · Lock in · Play card (Goliath) · Reflect · Today (Season mode) · Days · Stones · Journal · Settings · SOS reset · Rough day · Parent car-ride card · Sunday Huddle.
+
+New in the 22 Dec 2026 enhancements, not in the mockup (spec in `docs/DESIGN.md`): 22 Stones intro · 23 Stone detail · 24 My Stones editor · 25 Stone check.
 
 ## 7. Page templates
 
@@ -303,7 +338,11 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 5. Clip title (bold) + one or two sentence story
 6. Question card: "After the miss, what did he do next?" with two tap answers
 7. Truth card (blue): a "Chosen" line, a short BSB excerpt of the verse in italics, and the reference with `· BSB`, with **Keep card**
-8. Buttons: **Write a line** (opens a one-line journal sheet) · **Next play** (primary → reset rep)
+8. Stone spotlight chip: `TODAY'S STONE · BRAVE`, one God's way line, tap → stone detail (not on Day 1, which has the stones intro instead)
+9. **Today's play** card: Say it · Thank (optional field) · Do it
+10. Buttons: **Write a line** (opens a one-line journal sheet) · **Next play** (primary → stone moment if any, else reset rep)
+
+If `clip` is `null`, or `reviewed` is false, the video tile shows "Clip coming soon" and the story carries the day. (In this pack every clip day has a clip; Day 3 is still `reviewed: false` until the parents watch it.)
 
 ### Hear God Speak (`scripture`)
 
@@ -312,9 +351,13 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 3. Title (condensed caps)
 4. Verse card (white, large text): the full BSB text, then the reference and `· BSB`, and **Keep card**
 5. "In plain words" line
-6. Prompt (one question)
-7. Three quick-tap answers, plus a text box "Or say it in your own words"
-8. Buttons: **Save** (secondary) · **Next play** (primary → reset rep)
+6. Optional truth card (`truth`, Days 12, 13, 18, 19, 25 and 28): our line plus a second BSB verse
+6a. Devotion days only (`reading` present: Days 13, 19, 25): a **Read it slowly** section with the 2-4 short paragraphs, placed between the plain words and the truth card, and a **Pray** card with the `prayer` text after the quick taps. Kicker reads `Hear God Speak · Devotion · Day 13 · 4 min`
+7. Prompt (one question)
+8. Three quick-tap answers, plus a text box "Or say it in your own words"
+9. Stone spotlight chip (when `stoneId` is set)
+10. **Today's play** card: Say it · Thank · Do it
+11. Buttons: **Save** (secondary) · **Next play** (primary → stone moment if any, else reset rep)
 
 ### Lock in
 
@@ -322,6 +365,7 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 2. Kicker: `Lock in · Before training · 3 min` (or `Before the game · 9 min`, `Before the test · 2 min`)
 3. Title: `LOCK IN`
 4. Step 1 card, expanded: **Pick one controllable** (chips, one selected, "Write my own")
+4a. Optional step, only once he has stones: **Take a stone** (his five as chips; choosing one shows its God's way line)
 5. Step 2 card: **Goliath-rep target** (− number +, 1–5)
 6. Step 3 card: **My play card** (title + I SAY line; tap opens the card; "Swap")
 7. Game only: Step 4 imagery (2 min) and Step 5 "The battle is the LORD's"
@@ -342,7 +386,9 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 ### Scripture text
 
 - **Translation:** the Berean Standard Bible (BSB) everywhere. It was dedicated to the public domain on 30 April 2023, so the exact text can live in this public repo. Do not mix in other translations; most modern ones (NIV, ESV, NLT, The Message) are copyrighted.
-- **Where the text lives:** only in `content/*.json` (`verse.text` on Hear God Speak pages and rest days, `verseText` on truth and game-day cards). Components never contain verse text.
+- **Where the text lives:** only in `content/*.json` (`verse.text` on Hear God Speak pages and rest days, `verseText` on truth, game-day and stone cards). Components never contain verse text.
+- **Say it lines:** a day's `sayIt` with a `verseRef` is Scripture. Its `text` must be an exact substring of that reference's BSB text in the same file, and it is shown in curly quotes with `{verseRef} · BSB`. A `sayIt` without `verseRef` is our words: no quotes, no reference.
+- **David moments on stones** (`david.ref`) are pointers only, like `refs` on Chosen lines: printed small, no verse text, no quotation marks.
 - **Exact wording:** text is copied character for character from the BSB, including its curly quotes and capitalised LORD. Multi-verse passages are the verses joined with a single space. Psalm headings are not shown; where a verse starts with one, the card uses an excerpt.
 - **Excerpts:** a card may show `excerpt` / `verseExcerpt` instead of the whole passage. It must be an exact substring of the BSB text (checked by `npm run content:check`). Show `…` before it when words come before it in the passage, and after it when words (not just punctuation) follow.
 - **Labels:** every verse shows its reference and `· BSB`.

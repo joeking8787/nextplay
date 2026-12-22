@@ -1,6 +1,6 @@
 # Milestones
 
-Each milestone is one pull request covering all its items; the item IDs (M2-1, M2-2, …) are checklist entries inside it. Turn each milestone into a GitHub issue with the milestone ID as a prefix. **Target: M1–M5 shipped before the Phase 1 start date (default Sunday 31 January 2027)**, because Lock in and Reflect start on Monday 1 February. M6 (Season mode) must ship before Sunday 28 February 2027. For an earlier pilot, ship M1–M3 and set an earlier start date.
+Each item is one pull request. Turn each into a GitHub issue with the ID as a prefix. **Target: M1–M5 shipped before the Phase 1 start date (default Sunday 31 January 2027)**, because Lock in and Reflect start on Monday 1 February. M6 (Season mode) must ship before Sunday 28 February 2027. For an earlier pilot, ship M1–M3 and set an earlier start date.
 
 ## M1: Scaffold and deploy
 
@@ -15,7 +15,7 @@ Done when:
 
 ## M2: Content, schedule engine and storage
 
-- **M2-1 Content schemas.** `src/content/schema.ts` (Zod, per `docs/DATA_SCHEMA.md`) for all four content files, `load.ts`, `scripture.ts`, and `npm run content:check`.
+- **M2-1 Content schemas.** `src/content/schema.ts` (Zod, per `docs/DATA_SCHEMA.md`) for all five content files (including `stones.json`), `load.ts`, `scripture.ts`, and `npm run content:check`.
 - **M2-2 Date and schedule logic.** `src/lib/dates.ts`, `src/lib/schedule.ts` per SPEC §4: state, day type, Huddle time, Reflect unlock.
 - **M2-3 Today engine.** `src/engine/today.ts`: day → ordered moment cards for Phase 1 and Season mode (SPEC §2 table).
 - **M2-4 Storage and totals.** Dexie DB (all tables in DATA_SCHEMA), settings merge with `content/config.json`, `navigator.storage.persist()`, `src/lib/totals.ts` (only goes up).
@@ -31,12 +31,12 @@ Done when:
 - **M3-1 Today (Phase 1).** Chosen card, Inspire card, totals row, Rough day link, Reset now button, Welcome back (once after 3+ days away), "before start" countdown with Day 1 preview.
 - **M3-2 Inspired by Others page.** Screen 6 in `docs/DESIGN.md`: `VideoTile` click-to-load facade (`youtube-nocookie`, reviewed clips only, offline message), question card, truth card with BSB excerpt and Keep card, Write a line sheet.
 - **M3-3 Hear God Speak page.** Screen 7: verse card, plain words, quick taps, text box, Save, Keep card.
-- **M3-4 Reset rep and Done.** Screens 8 and 9. Breath ring 2 s / 4 s / 1 s, reduced-motion fallback with text cues. Done gathers the stone.
+- **M3-4 Reset rep and Done.** Screens 8 and 9. Breath ring 2 s / 4 s / 1 s, reduced-motion fallback with text cues. Done marks the day done (Days done).
 - **M3-5 Days list.** Screen 14.
 - **M3-6 Journal.** Screen 16, filters All · Lion & bear · Kept cards.
 
 Done when:
-- [ ] A full day (Today → day page → Next play → Reset rep → "Stone gathered" → Today) works offline except the video, for both day types.
+- [ ] A full day (Today → day page → Next play → Reset rep → "Today's rep done" → Today) works offline except the video, for both day types.
 - [ ] Every verse on screen matches `content/*.json` exactly and shows `· BSB`.
 - [ ] Unreviewed clips never create an iframe (e2e test checks no request to youtube-nocookie.com).
 - [ ] Screens match the `design/` references; Lighthouse PWA and accessibility checks pass.
@@ -82,3 +82,23 @@ Done when:
 - [ ] Rest days never repeat a verse until all 12 have shown (kept cards first).
 - [ ] Huddle stores no answer; "We talked" is the only thing saved.
 - [ ] Setting new season dates keeps all totals, kept cards and plays.
+
+## M7: Five Stones and Today's play (enhancements, 22 Dec 2026)
+
+Spec: `docs/STONES.md`, SPEC §3 and §3a, DESIGN screens 22-25 and the shared components Stone tile, Stone spotlight, Anchor row and Today's play card. **If M2 or M3 are not merged yet, fold M7-1 and M7-2 into them instead of opening separate PRs.** Ship M7 before the Phase 1 start date.
+
+- **M7-1 Content and schema.** Replace `content/phase1.json`, add `content/stones.json`, update `config.json` and `moments.json` from this pack. Zod schemas for the new fields (`stoneId`, `stoneMoment`, `sayIt`, `doIt`, nullable `clip`, optional scripture `truth`, `devotion`, `reading` and `prayer` (Bible devotions on Days 13, 19, 25), no odd/even day-type rule, `habit`, week `david` and `stonesGoal`) and the `Stones` schema; the new `content:check` rules. Rename "Stones gathered" to Days done everywhere (`markDayDone`, Done title "TODAY'S REP DONE").
+- **M7-2 Today's play.** `TodaysPlayCard` on both day templates (Say it, Thank, Do it), Scripture Say it lines in curly quotes with `ref · BSB`, Thank saved only if typed, Do it repeated on Done. `YesterdayPlayCard` on Today from Day 2 (once a day; Did it saves a `play` journal entry; Not yet saves nothing).
+- **M7-3 Stones data.** Dexie version 2 (`myStones`), `src/lib/stones.ts`, settings `starredStones` and `stonesStatus`, `stones` journal entries, backup `schema: 2` with import of schema 1.
+- **M7-4 Stone screens.** Screens 22 (intro), 23 (detail), 24 (My Stones editor, including My own stone) and 25 (check / carry), the `#/day/:n/stones` step between the day page and the reset rep, routes `#/stones/stone/:id` and `#/journal/stones`.
+- **M7-5 Stones everywhere else.** Stone spotlight chip on day pages, My 5 Stones on the Stones tab, My Stones card and Stones filter in Journal, stones goal on Days and Done, optional Take a stone step in Lock in, monthly Season stone check card.
+
+Done when:
+- [ ] `content:check` fails on a Scripture `sayIt` that isn't an exact substring, an unknown `stoneId`, a stone moment on the wrong day, or a stone without one anchor of each kind.
+- [ ] Days 13, 19 and 25 render as Hear God Speak devotions (Read it slowly + Pray card, kicker with "Devotion"); every other odd day is an Inspired by Others clip day.
+- [ ] Day 1 shows the stones intro; Day 7 saves 1-5 draft stones (a sixth asks for a swap); Days 14, 21, 24 and 28 show their moment; with no stones yet, those moments open the editor in pick mode.
+- [ ] He can add, rename and delete his own stone; it shows "My own stone" and no verse.
+- [ ] Nothing anywhere counts, ticks, scores or streaks stones or plays (unit test: no total changes after any stone or play action).
+- [ ] Every stone change writes one `stones` journal entry; Export → Reset app → Import restores `myStones`.
+- [ ] Yesterday's play shows once a day from Day 2, never says "missed", and Not yet writes nothing.
+- [ ] Screens 22-25 meet the accessibility rules (44 px targets, 4.5:1 contrast, no red, reduced motion).

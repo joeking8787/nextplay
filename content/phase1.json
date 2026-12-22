@@ -3,31 +3,64 @@
   "name": "BUILDING YOUR SLINGSHOT",
   "lengthDays": 28,
   "translation": "BSB",
-  "about": "28 days alongside pre-season. Odd days: Inspired by Others. Even days: Hear God Speak. Every day ends with one Ball · Blow · Next rep. Lock in and Reflect run separately on training days (see content/moments.json).",
+  "about": "28 days alongside pre-season. Most odd days are Inspired by Others (a short clip). Even days, plus the Bible devotions on Days 13, 19 and 25, are Hear God Speak. Every day ends with Today's play (Say it · Thank · Do it), then one Ball · Blow · Next rep. Each day spotlights one of the Five Stones; Days 1, 7, 14, 21, 24 and 28 have a stone moment (see content/stones.json). Lock in and Reflect run separately on training days (see content/moments.json).",
+  "habit": {
+    "name": "Catch · Swap · Thank · Next",
+    "steps": [
+      {
+        "id": "catch",
+        "label": "Catch",
+        "line": "Notice the lie and name it: \"That's the lie talking.\""
+      },
+      {
+        "id": "swap",
+        "label": "Swap",
+        "line": "Say today's line out loud. On a hard day, say it to yourself by name."
+      },
+      {
+        "id": "thank",
+        "label": "Thank",
+        "line": "Name one thing you're thankful for."
+      },
+      {
+        "id": "next",
+        "label": "Next",
+        "line": "One Ball · Blow · Next, then choose God's way and do today's play."
+      }
+    ]
+  },
   "weeks": [
     {
       "week": 1,
       "theme": "chosen",
       "title": "CHOSEN",
-      "bigIdea": "God picked the youngest and smallest. Your worth is settled before you play."
+      "david": "1 Samuel 16: the shepherd boy is anointed",
+      "bigIdea": "God picked the shepherd boy. My worth is settled before I play.",
+      "stonesGoal": "Discover: see what a stone is, then pick your draft five on Day 7."
     },
     {
       "week": 2,
       "theme": "giants",
       "title": "GIANTS",
-      "bigIdea": "Name your giant. Fear is real, but it doesn't get the last word."
+      "david": "1 Samuel 17:1-33: Goliath taunts, Eliab mocks, Saul doubts",
+      "bigIdea": "Fear and \"not good enough\" are real. I swap the lie for what God says.",
+      "stonesGoal": "Test: use your stones against your giant. Stone check on Day 14."
     },
     {
       "week": 3,
-      "theme": "stones",
-      "title": "STONES",
-      "bigIdea": "Get ready: remember the lion and the bear, use your own tools, drill the reset."
+      "theme": "getup",
+      "title": "GET BACK UP",
+      "david": "David's hard days: Psalm 37, Psalm 51, Ziklag",
+      "bigIdea": "David fell and lost, then found strength and joy in the LORD again. So can I.",
+      "stonesGoal": "Hold: your stones hold you when you fail. Stone check on Day 21."
     },
     {
       "week": 4,
       "theme": "battle",
-      "title": "THE BATTLE IS THE LORD'S",
-      "bigIdea": "Step out. Your effort is yours; the outcome is God's."
+      "title": "STONES AND THE BATTLE",
+      "david": "1 Samuel 17:34-48 and 2 Samuel 6: the lion and the bear, five stones, the run to the line",
+      "bigIdea": "I remember, use my own stones, play with joy and leave the result to God.",
+      "stonesGoal": "Carry: set your five for the season on Day 24 and carry them on Day 28."
     }
   ],
   "days": [
@@ -35,52 +68,65 @@
       "day": 1,
       "week": 1,
       "theme": "chosen",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "CHOSEN, NOT IMPRESSIVE",
+      "title": "LOVED, NO MATTER WHAT",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": null,
+      "stoneMoment": "intro",
+      "doIt": "Write \"Loved\" on your wristband or shoe tape, and tell one person today that you love them.",
+      "sayIt": {
+        "text": "God loves me, no matter what."
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
-        "youtubeId": "2WDK6NCsxzo",
-        "sourceTitle": "[HD] Jeremy Lin - Identity",
-        "speaker": "Jeremy Lin",
+        "youtubeId": "JrCyOLiyp1g",
+        "sourceTitle": "Joe Mazzulla says when somebody you care about is going through it, tell them you love them",
+        "speaker": "Joe Mazzulla",
         "startSeconds": 0,
         "endSeconds": null,
         "reviewed": true
       },
-      "clipTitle": "Jeremy Lin: identity",
-      "story": "For years he tried to win over scouts and coaches. Then he decided he wasn't playing to impress anyone, but to glorify God.",
+      "clipTitle": "Joe Mazzulla: tell them you love them",
+      "story": "Celtics coach Joe Mazzulla says that when somebody you care about is going through it, you tell them you love them. God said it to you first, before you ever played a game.",
       "question": {
-        "prompt": "When the scouts doubted him, what changed?",
+        "prompt": "When someone you care about is going through it, what does he say to do?",
         "options": [
           {
             "id": "a",
-            "text": "He tried harder to impress them"
+            "text": "Give them space and say nothing"
           },
           {
             "id": "b",
-            "text": "He played for God, not for their approval"
+            "text": "Tell them you love them"
           }
         ]
       },
       "truth": {
-        "text": "Your worth doesn't come from who's watching. You're chosen.",
-        "verseRef": "1 Samuel 16:7",
+        "text": "God loved you before you did anything right. A bad game doesn't change that.",
+        "verseRef": "Romans 5:8",
         "translation": "BSB",
-        "verseText": "But the LORD said to Samuel, “Do not consider his appearance or height, for I have rejected him; the LORD does not see as man does. For man sees the outward appearance, but the LORD sees the heart.”",
-        "verseExcerpt": "For man sees the outward appearance, but the LORD sees the heart."
+        "verseText": "But God proves His love for us in this: While we were still sinners, Christ died for us.",
+        "verseExcerpt": "While we were still sinners, Christ died for us."
       },
-      "journalPrompt": "Who am I trying to impress right now?"
+      "journalPrompt": "What would change if I really believed God loves me no matter what?"
     },
     {
       "day": 2,
       "week": 1,
       "theme": "chosen",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
       "title": "GOD SEES THE HEART",
       "minutes": 2,
       "reset": "ball-blow-next",
+      "stoneId": "honest",
+      "stoneMoment": null,
+      "doIt": "If you judge yourself on size or stats today, say today's line instead.",
+      "sayIt": {
+        "text": "the LORD sees the heart",
+        "verseRef": "1 Samuel 16:7"
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
       "verse": {
         "ref": "1 Samuel 16:7",
         "translation": "BSB",
@@ -98,58 +144,73 @@
       "day": 3,
       "week": 1,
       "theme": "chosen",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "PICKED BY GOD",
+      "title": "LAST PICK, NOT LAST CHAPTER",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": "humble",
+      "stoneMoment": null,
+      "doIt": "Write one label people have put on you, cross it out, and write \"precious to God\" over it.",
+      "sayIt": {
+        "text": "you are precious and honored in My sight",
+        "verseRef": "Isaiah 43:4"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
-        "youtubeId": "b53MPiPj73I",
-        "sourceTitle": "Stephen Curry Shares When He First Accepted Jesus Christ",
-        "speaker": "Stephen Curry",
+        "youtubeId": "5OU4FxSoQac",
+        "sourceTitle": "Isaiah Thomas on Being The LAST Overall Draft Pick #shorts",
+        "speaker": "Isaiah Thomas",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": true
+        "reviewed": false,
+        "reviewNote": "Chosen by Claude because no pick was made for this slot. Cut from the Through the Wire podcast: watch it for language before setting reviewed to true."
       },
-      "clipTitle": "When Steph first accepted Jesus",
-      "story": "Four-time NBA champion Steph Curry talks about when he first accepted Jesus.",
+      "clipTitle": "Isaiah Thomas: the last pick",
+      "story": "Isaiah Thomas was the very last pick of the 2011 NBA Draft. He became a two-time All-Star. A draft number is a label, not who you are.",
       "question": {
-        "prompt": "If Steph's worth isn't in his stats, where is mine?",
+        "prompt": "People called Isaiah the last pick. What does God call you?",
         "options": [
           {
             "id": "a",
-            "text": "In my stats"
+            "text": "Last pick. That's who I am"
           },
           {
             "id": "b",
-            "text": "In being chosen by God"
+            "text": "Precious to God, whatever the label"
           }
         ]
       },
       "truth": {
-        "text": "God made you on purpose, with a purpose, before you ever stepped on court.",
-        "verseRef": "Ephesians 2:10",
+        "text": "People might pick you last. God calls you precious.",
+        "verseRef": "Isaiah 43:4",
         "translation": "BSB",
-        "verseText": "For we are God’s workmanship, created in Christ Jesus to do good works, which God prepared in advance as our way of life."
+        "verseText": "Because you are precious and honored in My sight, and because I love you, I will give men in exchange for you and nations in place of your life.",
+        "verseExcerpt": "you are precious and honored in My sight, and because I love you"
       },
-      "journalPrompt": "What's one thing God has already given me?"
+      "journalPrompt": "What label do I need to stop believing?"
     },
     {
       "day": 4,
       "week": 1,
       "theme": "chosen",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
       "title": "THE YOUNGEST GOT THE CALL",
       "minutes": 2,
       "reset": "ball-blow-next",
+      "stoneId": "workForGod",
+      "stoneMoment": null,
+      "doIt": "Do one job nobody asked you to, like David looking after the sheep.",
+      "sayIt": {
+        "text": "God picked me before anyone else did."
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
       "verse": {
         "ref": "1 Samuel 16:11-13",
         "translation": "BSB",
         "text": "And Samuel asked him, “Are these all the sons you have?” “There is still the youngest,” Jesse replied, “but he is tending the sheep.” “Send for him,” Samuel replied. “For we will not sit down to eat until he arrives.” So Jesse sent for his youngest son and brought him in. He was ruddy, with beautiful eyes and a handsome appearance. And the LORD said, “Rise and anoint him, for he is the one.” So Samuel took the horn of oil and anointed him in the presence of his brothers, and the Spirit of the LORD rushed upon David from that day forward. Then Samuel set out and went to Ramah."
       },
       "plainWords": "David was the youngest, out tending the sheep. He was the one God chose.",
-      "prompt": "How does it feel to be picked first by God?",
+      "prompt": "David was out with the sheep when God called him. How does it feel that God picked you first?",
       "quickTaps": [
         "Hard to believe",
         "Good",
@@ -160,58 +221,72 @@
       "day": 5,
       "week": 1,
       "theme": "chosen",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "DREAM BIG, START NOW",
+      "title": "THANKS IN EVERYTHING",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": "thankful",
+      "stoneMoment": null,
+      "doIt": "Write 3 thank-yous tonight: one about basketball, one about a person, one about how God made you.",
+      "sayIt": {
+        "text": "do not forget all His kind deeds",
+        "verseRef": "Psalm 103:2"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
-        "youtubeId": "XjCD0R7Fv-c",
-        "sourceTitle": "Aussie Basketball Star Patty Mills as a Teen",
-        "speaker": "Patty Mills",
+        "youtubeId": "naN_93iR3tU",
+        "sourceTitle": "Joe Mazzulla stuns the press with incredible response",
+        "speaker": "Joe Mazzulla",
         "startSeconds": 0,
         "endSeconds": null,
         "reviewed": true
       },
-      "clipTitle": "Patty Mills at 18",
-      "story": "At 18, Patty Mills was learning his trade in Australia with a dream of the NBA. He became an NBA champion and a five-time Olympian.",
+      "clipTitle": "Joe Mazzulla on what really matters",
+      "story": "Asked by the press about basketball, Celtics coach Joe Mazzulla answers with perspective on what really matters. Thanks is a choice you can make on good days and bad ones.",
       "question": {
-        "prompt": "What did 18-year-old Patty have that you have too?",
+        "prompt": "What does being thankful do on a bad day?",
         "options": [
           {
             "id": "a",
-            "text": "A finished career"
+            "text": "Nothing. A bad day is just bad"
           },
           {
             "id": "b",
-            "text": "A dream and the next rep"
+            "text": "It helps me see what God has still given me"
           }
         ]
       },
       "truth": {
-        "text": "You're not too young to be sent. God isn't waiting for a finished you.",
-        "verseRef": "Jeremiah 1:7",
+        "text": "Thanks moves your eyes from what went wrong to what God has given.",
+        "verseRef": "Psalm 103:2",
         "translation": "BSB",
-        "verseText": "But the LORD told me: “Do not say, ‘I am only a child.’ For to everyone I send you, you must go, and all that I command you, you must speak.",
-        "verseExcerpt": "Do not say, ‘I am only a child.’ For to everyone I send you, you must go"
+        "verseText": "Bless the LORD, O my soul, and do not forget all His kind deeds—",
+        "verseExcerpt": "do not forget all His kind deeds"
       },
-      "journalPrompt": "What's my dream, and what's my next rep?"
+      "journalPrompt": "What's one good thing today that I nearly missed?"
     },
     {
       "day": 6,
       "week": 1,
       "theme": "chosen",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
       "title": "MADE ON PURPOSE",
       "minutes": 2,
       "reset": "ball-blow-next",
+      "stoneId": "respect",
+      "stoneMoment": null,
+      "doIt": "Thank God out loud for one thing about how He made you, including your size.",
+      "sayIt": {
+        "text": "I am fearfully and wonderfully made",
+        "verseRef": "Psalm 139:13-14"
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
       "verse": {
         "ref": "Psalm 139:13-14",
         "translation": "BSB",
         "text": "For You formed my inmost being; You knit me together in my mother’s womb. I praise You, for I am fearfully and wonderfully made. Marvelous are Your works, and I know this very well."
       },
-      "plainWords": "God knit you together. Nothing about you is a mistake, including your size.",
+      "plainWords": "David wrote this. God knit you together. Nothing about you is a mistake, including your size.",
       "prompt": "What's one thing about how God made me that I can thank Him for?",
       "quickTaps": [
         "My speed",
@@ -223,23 +298,30 @@
       "day": 7,
       "week": 1,
       "theme": "chosen",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
       "title": "FAITH THAT HOLDS",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": "trustGod",
+      "stoneMoment": "pick",
+      "doIt": "Pick your draft stones, then set the stone you need most as your lock screen.",
+      "sayIt": {
+        "text": "The LORD is my rock",
+        "verseRef": "Psalm 18:2"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
-        "youtubeId": "Vj40dzeVHdk",
-        "sourceTitle": "Testimony: Stories of Active Faith: Stephen Curry",
-        "speaker": "Stephen Curry",
+        "youtubeId": "m7F-c_N9e3M",
+        "sourceTitle": "Unpacking the Truth Behind Performance Anxiety in Sports",
+        "speaker": "Unknown speaker (IsaiahS Studios channel)",
         "startSeconds": 0,
         "endSeconds": null,
         "reviewed": true
       },
-      "clipTitle": "Steph Curry on active faith",
-      "story": "Steph talks about his relationship with Jesus and how his faith has helped him through his career.",
+      "clipTitle": "The truth about nerves",
+      "story": "A short talk on performance anxiety in sport. Nerves before a big moment are normal. What matters is what you hold on to when they come.",
       "question": {
-        "prompt": "When a game goes badly, what holds you steady?",
+        "prompt": "When nerves hit before a big moment, what holds you steady?",
         "options": [
           {
             "id": "a",
@@ -247,28 +329,34 @@
           },
           {
             "id": "b",
-            "text": "Knowing I'm chosen"
+            "text": "God, my rock"
           }
         ]
       },
       "truth": {
-        "text": "Wins and losses change. Being chosen doesn't. Build on the rock.",
-        "verseRef": "Matthew 7:24-25",
+        "text": "Nerves come and go. God doesn't. Build on the rock.",
+        "verseRef": "Psalm 18:2",
         "translation": "BSB",
-        "verseText": "Therefore everyone who hears these words of Mine and acts on them is like a wise man who built his house on the rock. The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall, because its foundation was on the rock.",
-        "verseExcerpt": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall, because its foundation was on the rock."
+        "verseText": "The LORD is my rock, my fortress, and my deliverer. My God is my rock, in whom I take refuge, my shield, and the horn of my salvation, my stronghold.",
+        "verseExcerpt": "The LORD is my rock, my fortress, and my deliverer."
       },
-      "journalPrompt": "What holds me steady when a game goes badly?"
+      "journalPrompt": "What holds me steady when the nerves come?"
     },
     {
       "day": 8,
       "week": 2,
       "theme": "giants",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
       "title": "THE GIANT SHOWS UP",
       "minutes": 2,
       "reset": "ball-blow-next",
+      "stoneId": "brave",
+      "stoneMoment": null,
+      "doIt": "Write your giant in one line, then finish: \"If my giant shows up, then I will ___.\"",
+      "sayIt": {
+        "text": "Fear is normal. God is bigger."
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
       "verse": {
         "ref": "1 Samuel 17:8-11",
         "translation": "BSB",
@@ -286,52 +374,65 @@
       "day": 9,
       "week": 2,
       "theme": "giants",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "HEART OVER HEIGHT",
+      "title": "NO MAKE WITHOUT MISSES",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": "neverQuit",
+      "stoneMoment": null,
+      "doIt": "At training, take the next open shot after a miss. There's no make without misses.",
+      "sayIt": {
+        "text": "My grace is sufficient for you",
+        "verseRef": "2 Corinthians 12:9"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
-        "youtubeId": "d9e0qGoJAfQ",
-        "sourceTitle": "How Muggsy Bogues Dominated the NBA at 5'3\"",
-        "speaker": "Muggsy Bogues",
+        "youtubeId": "JA7G7AV-LT8",
+        "sourceTitle": "Michael Jordan \"Failure\" Commercial HD 1080p",
+        "speaker": "Michael Jordan",
         "startSeconds": 0,
         "endSeconds": null,
         "reviewed": true
       },
-      "clipTitle": "Muggsy Bogues at 5'3\"",
-      "story": "At 5'3\", Muggsy Bogues is the shortest player in NBA history. He made it work with heart, preparation and basketball IQ.",
+      "clipTitle": "Michael Jordan: failure",
+      "story": "In a famous ad, Michael Jordan says: \"I've missed more than 9000 shots in my career... I've failed over and over and over again in my life. And that is why I succeed.\"",
       "question": {
-        "prompt": "Against bigger players, what did Muggsy use?",
+        "prompt": "What did Jordan say all those misses led to?",
         "options": [
           {
             "id": "a",
-            "text": "Size he didn't have"
+            "text": "Proof he wasn't good enough"
           },
           {
             "id": "b",
-            "text": "Speed and smarts he did have"
+            "text": "Every make and every win"
           }
         ]
       },
       "truth": {
-        "text": "Your size isn't the point. God picks the ones others overlook, on purpose.",
-        "verseRef": "1 Corinthians 1:27",
+        "text": "Misses don't disqualify you. God's grace is enough, and His power shows up in weakness.",
+        "verseRef": "2 Corinthians 12:9",
         "translation": "BSB",
-        "verseText": "But God chose the foolish things of the world to shame the wise; God chose the weak things of the world to shame the strong.",
-        "verseExcerpt": "God chose the weak things of the world to shame the strong."
+        "verseText": "But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.” Therefore I will boast all the more gladly in my weaknesses, so that the power of Christ may rest on me.",
+        "verseExcerpt": "My grace is sufficient for you, for My power is perfected in weakness."
       },
-      "journalPrompt": "What's my sling: the strength I do have?"
+      "journalPrompt": "Which miss am I still carrying that I need to let go?"
     },
     {
       "day": 10,
       "week": 2,
       "theme": "giants",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
       "title": "FORTY DAYS OF TAUNTS",
       "minutes": 2,
       "reset": "ball-blow-next",
+      "stoneId": "trustGod",
+      "stoneMoment": null,
+      "doIt": "Make your swap card: the lie on the left, what God says on the right. Keep it in your bag.",
+      "sayIt": {
+        "text": "That's the lie talking. Here's what God says."
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
       "verse": {
         "ref": "1 Samuel 17:16",
         "translation": "BSB",
@@ -349,262 +450,172 @@
       "day": 11,
       "week": 2,
       "theme": "giants",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "LAST PICK, NOT LAST CHAPTER",
+      "title": "BE BOLD, LOVE OTHERS",
       "minutes": 3,
       "reset": "ball-blow-next",
-      "clip": {
-        "youtubeId": "Ay8KK-d-u38",
-        "sourceTitle": "Isaiah Thomas Knows What it's like being the last pick in the NBA Draft",
-        "speaker": "Isaiah Thomas",
-        "startSeconds": 0,
-        "endSeconds": null,
-        "reviewed": true
+      "stoneId": "forgiving",
+      "stoneMoment": null,
+      "doIt": "Is something off with a teammate or friend? Be the first to go and make it right this week.",
+      "sayIt": {
+        "text": "live at peace with everyone",
+        "verseRef": "Romans 12:18"
       },
-      "clipTitle": "Isaiah Thomas: the last pick",
-      "story": "Isaiah Thomas was the very last pick of the 2011 NBA Draft. He became a two-time All-Star.",
-      "question": {
-        "prompt": "When he was picked last, what did he do next?",
-        "options": [
-          {
-            "id": "a",
-            "text": "Believed the label"
-          },
-          {
-            "id": "b",
-            "text": "Kept working and proved it wrong"
-          }
-        ]
-      },
-      "truth": {
-        "text": "People might pick you last. God never does. You're chosen, and He's with you.",
-        "verseRef": "Isaiah 41:10",
-        "translation": "BSB",
-        "verseText": "Do not fear, for I am with you; do not be afraid, for I am your God. I will strengthen you; I will surely help you; I will uphold you with My right hand of righteousness.",
-        "verseExcerpt": "Do not fear, for I am with you; do not be afraid, for I am your God."
-      },
-      "journalPrompt": "What label do I need to stop believing?"
-    },
-    {
-      "day": 12,
-      "week": 2,
-      "theme": "giants",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
-      "title": "THE LION AND THE BEAR",
-      "minutes": 2,
-      "reset": "ball-blow-next",
-      "verse": {
-        "ref": "1 Samuel 17:34-37",
-        "translation": "BSB",
-        "text": "David replied, “Your servant has been tending his father’s sheep, and whenever a lion or a bear came and carried off a lamb from the flock, I went after it, struck it down, and delivered the lamb from its mouth. If it reared up against me, I would grab it by its fur, strike it down, and kill it. Your servant has killed lions and bears; this uncircumcised Philistine will be like one of them, for he has defied the armies of the living God.” David added, “The LORD, who delivered me from the claws of the lion and the bear, will deliver me from the hand of this Philistine.” “Go,” said Saul, “and may the LORD be with you.”"
-      },
-      "plainWords": "David remembered how God helped him before. Past wins are proof for the next fight.",
-      "prompt": "When did I face something hard and get through it?",
-      "quickTaps": [
-        "In a game",
-        "At school",
-        "At home or with friends"
-      ]
-    },
-    {
-      "day": 13,
-      "week": 2,
-      "theme": "giants",
       "type": "inspiration",
       "kicker": "Inspired by Others",
-      "title": "THE BIG GUYS",
-      "minutes": 3,
-      "reset": "ball-blow-next",
       "clip": {
-        "youtubeId": "PDmMHqSG6Ts",
-        "sourceTitle": "Muggsy Bogues - NBA on NBC Feature Story (1993)",
-        "speaker": "Muggsy Bogues",
-        "startSeconds": 0,
-        "endSeconds": null,
-        "reviewed": true
-      },
-      "clipTitle": "Muggsy Bogues, 1993",
-      "story": "A 1993 TV feature on Muggsy Bogues, the shortest player in NBA history, facing much bigger players every night.",
-      "question": {
-        "prompt": "When a giant shows up, what's your play?",
-        "options": [
-          {
-            "id": "a",
-            "text": "Stay away from him"
-          },
-          {
-            "id": "b",
-            "text": "Get there first"
-          }
-        ]
-      },
-      "truth": {
-        "text": "Goliath reps are where you grow. The giant is meant to be bigger than you.",
-        "verseRef": "1 Samuel 17:32",
-        "translation": "BSB",
-        "verseText": "And David said to Saul, “Let no man’s heart fail on account of this Philistine. Your servant will go and fight him!”",
-        "verseExcerpt": "Let no man’s heart fail on account of this Philistine. Your servant will go and fight him!"
-      },
-      "journalPrompt": "Who's my Goliath this week, and what's my play?"
-    },
-    {
-      "day": 14,
-      "week": 2,
-      "theme": "giants",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
-      "title": "NO ARMOUR NEEDED",
-      "minutes": 2,
-      "reset": "ball-blow-next",
-      "verse": {
-        "ref": "1 Samuel 17:38-40",
-        "translation": "BSB",
-        "text": "Then Saul clothed David in his own tunic, put a bronze helmet on his head, and dressed him in armor. David strapped his sword over the tunic and tried to walk, but he was not accustomed to them. “I cannot walk in these,” David said to Saul. “I am not accustomed to them.” So David took them off. And David took his staff in his hand, selected five smooth stones from the brook, and put them in the pouch of his shepherd’s bag. And with his sling in hand, he approached the Philistine."
-      },
-      "plainWords": "David tried on Saul's armour and took it off. He used his own sling and five smooth stones.",
-      "prompt": "What are my stones, the strengths I already have?",
-      "quickTaps": [
-        "Speed",
-        "Ball handling",
-        "Reading the game"
-      ]
-    },
-    {
-      "day": 15,
-      "week": 3,
-      "theme": "stones",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "FAITH OVER FEAR",
-      "minutes": 3,
-      "reset": "ball-blow-next",
-      "clip": {
-        "youtubeId": "RG1aWnB1yVo",
-        "sourceTitle": "Jeremy Lin Talks About His NBA Return, Life Journey & Faith!",
+        "youtubeId": "hjZi-u4YnkI",
+        "sourceTitle": "NBA Player Jeremy Lin's Example of Godly Communication #movieguide #faith #nba #christian #sports",
         "speaker": "Jeremy Lin",
         "startSeconds": 0,
         "endSeconds": null,
         "reviewed": true
       },
-      "clipTitle": "Jeremy Lin: faith over fear",
-      "story": "Jeremy Lin talks about working his way back toward the NBA and choosing faith over fear.",
+      "clipTitle": "Jeremy Lin: making peace",
+      "story": "Jeremy Lin shares how he handled a conflict with a teammate. He didn't let it fester. He went to him and made peace, the way Jesus asks us to.",
       "question": {
-        "prompt": "When fear shows up, what can you choose?",
+        "prompt": "When something goes wrong with a teammate, what takes more courage?",
         "options": [
           {
             "id": "a",
-            "text": "Let it decide"
+            "text": "Ignoring it and staying angry"
           },
           {
             "id": "b",
-            "text": "Choose faith and take the next step"
+            "text": "Going to them and making peace"
           }
         ]
       },
       "truth": {
-        "text": "Fear gets a voice, not a vote. Ball it up, blow it out, next.",
-        "verseRef": "2 Timothy 1:7",
+        "text": "Love is bold. Be the first to make peace.",
+        "verseRef": "Romans 12:18",
         "translation": "BSB",
-        "verseText": "For God has not given us a spirit of fear, but of power, love, and self-control."
+        "verseText": "If it is possible on your part, live at peace with everyone."
       },
-      "journalPrompt": "What fear do I need to hand to God?"
+      "journalPrompt": "Who do I need to make peace with?"
     },
     {
-      "day": 16,
-      "week": 3,
-      "theme": "stones",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
-      "title": "GET BACK UP",
+      "day": 12,
+      "week": 2,
+      "theme": "giants",
+      "title": "TURN FROM THE VOICE",
       "minutes": 2,
       "reset": "ball-blow-next",
+      "stoneId": "selfControl",
+      "stoneMoment": null,
+      "doIt": "If a \"not good enough\" thought or comment comes today, turn from it like David and say your swap line.",
+      "sayIt": {
+        "text": "I turn from that voice. Christ gets the last word."
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
       "verse": {
-        "ref": "Proverbs 24:16",
+        "ref": "1 Samuel 17:28-30",
         "translation": "BSB",
-        "text": "For though a righteous man may fall seven times, he still gets up; but the wicked stumble in bad times."
+        "text": "Now when David’s oldest brother Eliab heard him speaking to the men, his anger burned against David. “Why have you come down here?” he asked. “And with whom did you leave those few sheep in the wilderness? I know your pride and wickedness of heart—you have come down to see the battle!” “What have I done now?” said David. “Was it not just a question?” Then he turned from him toward another and asked about the offer, and those people answered him just as the first ones had answered."
       },
-      "plainWords": "Even good people fall, seven times over. They still get back up.",
-      "prompt": "What does getting back up look like for me in a game?",
+      "plainWords": "David's own brother mocked him in front of everyone. David didn't argue and didn't believe it. He turned away and kept going.",
+      "prompt": "Whose voice tells me I'm not enough?",
       "quickTaps": [
-        "Next open shot, I shoot",
-        "Sprint back after a turnover",
-        "Talk to my teammates"
-      ]
-    },
-    {
-      "day": 17,
-      "week": 3,
-      "theme": "stones",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "THE WORK NOBODY SEES",
-      "minutes": 3,
-      "reset": "ball-blow-next",
-      "clip": {
-        "youtubeId": "cvq49YUjP5M",
-        "sourceTitle": "Teenage Patty Mills on Trans World Sport",
-        "speaker": "Patty Mills",
-        "startSeconds": 0,
-        "endSeconds": null,
-        "reviewed": true
-      },
-      "clipTitle": "Patty Mills in 2007",
-      "story": "In 2007, an 18-year-old Patty Mills talked about his dream of playing in the NBA. Watch the work that came before the dream.",
-      "question": {
-        "prompt": "What turns a dream into reality?",
-        "options": [
-          {
-            "id": "a",
-            "text": "Waiting to be noticed"
-          },
-          {
-            "id": "b",
-            "text": "Daily reps nobody sees"
-          }
-        ]
-      },
+        "Someone at training",
+        "My own head",
+        "Someone online"
+      ],
       "truth": {
-        "text": "David's lion and bear happened when nobody was watching. Do the work for God, not the crowd.",
-        "verseRef": "Colossians 3:23",
+        "text": "Turn from the voice, like David did, and take the thought to Christ.",
+        "verseRef": "2 Corinthians 10:5",
         "translation": "BSB",
-        "verseText": "Whatever you do, work at it with your whole being, for the Lord and not for men,",
-        "verseExcerpt": "Whatever you do, work at it with your whole being, for the Lord and not for men"
-      },
-      "journalPrompt": "What rep can I do today that nobody will see?"
+        "verseText": "We tear down arguments and every presumption set up against the knowledge of God; and we take captive every thought to make it obedient to Christ.",
+        "verseExcerpt": "we take captive every thought to make it obedient to Christ"
+      }
     },
     {
-      "day": 18,
-      "week": 3,
-      "theme": "stones",
+      "day": 13,
+      "week": 2,
+      "theme": "giants",
+      "title": "FAITH OVER FEAR",
+      "minutes": 4,
+      "reset": "ball-blow-next",
+      "stoneId": "brave",
+      "stoneMoment": null,
+      "doIt": "If you feel nervous today, do one Ball · Blow · Next before you act.",
+      "sayIt": {
+        "text": "When I am afraid, I put my trust in You",
+        "verseRef": "Psalm 56:3-4"
+      },
       "type": "scripture",
       "kicker": "Hear God Speak",
-      "title": "NEW EVERY MORNING",
+      "devotion": true,
+      "verse": {
+        "ref": "Psalm 56:3-4",
+        "translation": "BSB",
+        "text": "When I am afraid, I put my trust in You. In God, whose word I praise— in God I trust. I will not be afraid. What can man do to me?"
+      },
+      "plainWords": "David wrote this when his enemies grabbed him in Gath. He was afraid, and he trusted God anyway.",
+      "reading": [
+        "Psalm 56 has a heading: David wrote it \"when the Philistines seized him in Gath.\" Gath was Goliath's hometown. The giant-slayer was caught in enemy territory, and he was scared.",
+        "David doesn't pretend. He doesn't say \"if I am afraid.\" He says \"When I am afraid.\" Fear is a feeling, not a failure. Brave people feel it too. What David does next is the point: he puts his trust in God.",
+        "Before a big game your heart might race and your hands might shake. That's your body getting ready. You don't have to make the fear disappear before you play. Hand it to God, breathe, and take the next step."
+      ],
+      "truth": {
+        "text": "Fear gets a voice, not a vote. God is with you.",
+        "verseRef": "Isaiah 41:10",
+        "translation": "BSB",
+        "verseText": "Do not fear, for I am with you; do not be afraid, for I am your God. I will strengthen you; I will surely help you; I will uphold you with My right hand of righteousness.",
+        "verseExcerpt": "Do not fear, for I am with you"
+      },
+      "prompt": "What fear do I need to hand to God this week?",
+      "quickTaps": [
+        "Nerves before games",
+        "Messing up in front of people",
+        "Something at school or home"
+      ],
+      "prayer": "God, when I am afraid, I will trust You. Thank You that You are with me and You hold me up. Help me take the next step. Amen."
+    },
+    {
+      "day": 14,
+      "week": 2,
+      "theme": "giants",
+      "title": "GOD DELIGHTS IN YOU",
       "minutes": 2,
       "reset": "ball-blow-next",
-      "verse": {
-        "ref": "Lamentations 3:22-23",
-        "translation": "BSB",
-        "text": "Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!"
+      "stoneId": "joyful",
+      "stoneMoment": "check",
+      "doIt": "Read the verse out loud tonight with your name in it.",
+      "sayIt": {
+        "text": "He rescued me because He delighted in me",
+        "verseRef": "Psalm 18:19"
       },
-      "plainWords": "God's mercies never fail. Every morning, and every possession, is a fresh start.",
-      "prompt": "What do I need a fresh start on?",
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "verse": {
+        "ref": "Psalm 18:19",
+        "translation": "BSB",
+        "text": "He brought me out into the open; He rescued me because He delighted in me."
+      },
+      "plainWords": "David wrote this after God rescued him. God isn't just putting up with you. He's glad about you.",
+      "prompt": "How does it feel that God is glad about you, even on a bad day?",
       "quickTaps": [
-        "A bad game",
-        "Something I said",
-        "How I've been feeling"
+        "Hard to believe",
+        "Good",
+        "Like I can relax"
       ]
     },
     {
-      "day": 19,
+      "day": 15,
       "week": 3,
-      "theme": "stones",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "SMILE AT THE GIANT",
+      "theme": "getup",
+      "title": "SMILE AT THE MISS",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": "joyful",
+      "stoneMoment": null,
+      "doIt": "If you miss at training, smile on purpose and take the next shot.",
+      "sayIt": {
+        "text": "the joy of the LORD is your strength",
+        "verseRef": "Nehemiah 8:10"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
         "youtubeId": "zaJ2j8KIqwM",
         "sourceTitle": "Why Curry Smiled After Missing Two Free Throws",
@@ -638,110 +649,292 @@
       "journalPrompt": "What would smiling at my next miss look like?"
     },
     {
-      "day": 20,
+      "day": 16,
       "week": 3,
-      "theme": "stones",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
-      "title": "POWER, LOVE, SELF-CONTROL",
+      "theme": "getup",
+      "title": "GET BACK UP",
       "minutes": 2,
       "reset": "ball-blow-next",
-      "verse": {
-        "ref": "2 Timothy 1:7",
-        "translation": "BSB",
-        "text": "For God has not given us a spirit of fear, but of power, love, and self-control."
+      "stoneId": "neverQuit",
+      "stoneMoment": null,
+      "doIt": "Finish \"If I make a mistake, then I'll ___\" (sprint back, call for the ball) and do it at your next training.",
+      "sayIt": {
+        "text": "Though he falls, he will not be overwhelmed",
+        "verseRef": "Psalm 37:23-24"
       },
-      "plainWords": "God hasn't given you a spirit of fear. He's given you power, love and self-control. The reset is self-control in action.",
-      "prompt": "When do I most need self-control?",
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "verse": {
+        "ref": "Psalm 37:23-24",
+        "translation": "BSB",
+        "text": "The steps of a man are ordered by the LORD who takes delight in his journey. Though he falls, he will not be overwhelmed, for the LORD is holding his hand."
+      },
+      "plainWords": "David wrote it: you'll fall, but you won't be crushed, because God is holding your hand.",
+      "prompt": "What does getting back up look like for me in a game?",
       "quickTaps": [
-        "After a miss",
-        "After a bad call",
-        "When I'm subbed off"
+        "Next open shot, I shoot",
+        "Sprint back after a turnover",
+        "Talk to my teammates"
+      ]
+    },
+    {
+      "day": 17,
+      "week": 3,
+      "theme": "getup",
+      "title": "STRUGGLE AND STAND",
+      "minutes": 3,
+      "reset": "ball-blow-next",
+      "stoneId": "neverQuit",
+      "stoneMoment": null,
+      "doIt": "Write your rough-game plan in 3 lines: what I'll say to myself, who I'll talk to, my first rep at the next training.",
+      "sayIt": {
+        "text": "Though I have fallen, I will arise",
+        "verseRef": "Micah 7:8"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
+      "clip": {
+        "youtubeId": "yUACsScIhXQ",
+        "sourceTitle": "The Bad Game That Almost Ended Jeremy Lin's Career #shorts #nba #basketball",
+        "speaker": "Jeremy Lin",
+        "startSeconds": 0,
+        "endSeconds": null,
+        "reviewed": true
+      },
+      "clipTitle": "Jeremy Lin: the bad game",
+      "story": "Undrafted and cut more than once, Jeremy Lin packed his bags after a bad game and told his agent, \"just tell them to cut me.\" He kept going, and his biggest chance was still ahead.",
+      "question": {
+        "prompt": "After the worst game, what made the difference?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Quitting for good"
+          },
+          {
+            "id": "b",
+            "text": "Showing up for the next chance"
+          }
+        ]
+      },
+      "truth": {
+        "text": "Falling down isn't the last word. Getting up is.",
+        "verseRef": "Micah 7:8",
+        "translation": "BSB",
+        "verseText": "Do not gloat over me, my enemy! Though I have fallen, I will arise; though I sit in darkness, the LORD will be my light.",
+        "verseExcerpt": "Though I have fallen, I will arise"
+      },
+      "journalPrompt": "What will I say to myself after a rough game?"
+    },
+    {
+      "day": 18,
+      "week": 3,
+      "theme": "getup",
+      "title": "A CLEAN HEART",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "stoneId": "forgiving",
+      "stoneMoment": null,
+      "doIt": "Name one thing from yesterday, pray \"Create in me a clean heart\", and let it go. Owe someone a sorry? Say it today.",
+      "sayIt": {
+        "text": "Restore to me the joy of Your salvation",
+        "verseRef": "Psalm 51:10-12"
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "verse": {
+        "ref": "Psalm 51:10-12",
+        "translation": "BSB",
+        "text": "Create in me a clean heart, O God, and renew a right spirit within me. Cast me not away from Your presence; take not Your Holy Spirit from me. Restore to me the joy of Your salvation, and sustain me with a willing spirit."
+      },
+      "plainWords": "David wrote this after the worst thing he ever did. He didn't hide. He asked God for a clean heart and his joy back.",
+      "prompt": "What do I need a fresh start on?",
+      "quickTaps": [
+        "A bad game",
+        "Something I said",
+        "How I've been feeling"
+      ],
+      "truth": {
+        "text": "Messed up? Own it, then let it go. God doesn't hold it over you.",
+        "verseRef": "Romans 8:1",
+        "translation": "BSB",
+        "verseText": "Therefore, there is now no condemnation for those who are in Christ Jesus."
+      }
+    },
+    {
+      "day": 19,
+      "week": 3,
+      "theme": "getup",
+      "title": "HEART AND HANDS",
+      "minutes": 4,
+      "reset": "ball-blow-next",
+      "stoneId": "workForGod",
+      "stoneMoment": null,
+      "doIt": "Pick one thing you control (effort, voice, sprinting back) and keep doing it to the end of training, even if it goes badly.",
+      "sayIt": {
+        "text": "we will reap a harvest if we do not give up",
+        "verseRef": "Galatians 6:9"
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "devotion": true,
+      "verse": {
+        "ref": "Psalm 78:70-72",
+        "translation": "BSB",
+        "text": "He chose David His servant and took him from the sheepfolds; from tending the ewes He brought him to be shepherd of His people Jacob, of Israel His inheritance. So David shepherded them with integrity of heart and guided them with skillful hands."
+      },
+      "plainWords": "God took David from looking after sheep to leading His people. David led with a true heart and skilful hands.",
+      "reading": [
+        "Before David was a king, he was a shepherd boy doing work nobody clapped for. Psalm 78 says God \"took him from the sheepfolds,\" and David led \"with integrity of heart\" and \"skillful hands.\"",
+        "Heart is who you are when nobody is watching. Hands are the skill you build one rep at a time. God cares about both. The lion and the bear came on ordinary days in the fields, and David was ready because he'd been faithful there.",
+        "Hustle isn't how you earn God's love. You already have it. Hustle is how you say thank you with your effort. Galatians 6:9 says don't grow weary of doing good: the harvest comes in due time, if you don't give up."
+      ],
+      "truth": {
+        "text": "Keep going. Effort for God is never wasted.",
+        "verseRef": "Galatians 6:9",
+        "translation": "BSB",
+        "verseText": "Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up.",
+        "verseExcerpt": "we will reap a harvest if we do not give up"
+      },
+      "prompt": "Where do I need to keep going, even when nobody notices?",
+      "quickTaps": [
+        "At training",
+        "At school",
+        "At home"
+      ],
+      "prayer": "Lord, give me a true heart and willing hands. Help me work for You, not for the crowd, and keep going when I'm tired. Amen."
+    },
+    {
+      "day": 20,
+      "week": 3,
+      "theme": "getup",
+      "title": "STRENGTH AT ZIKLAG",
+      "minutes": 2,
+      "reset": "ball-blow-next",
+      "stoneId": "trustGod",
+      "stoneMoment": null,
+      "doIt": "Pick your Ziklag move for a hard night (a psalm, a prayer or a person to talk to) and do it once tonight.",
+      "sayIt": {
+        "text": "David found strength in the LORD his God",
+        "verseRef": "1 Samuel 30:6"
+      },
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "verse": {
+        "ref": "1 Samuel 30:6",
+        "translation": "BSB",
+        "text": "And David was greatly distressed because the people spoke of stoning him, because the soul of every man grieved for his sons and daughters. But David found strength in the LORD his God."
+      },
+      "plainWords": "At Ziklag David lost everything, and his own men talked of stoning him. He found strength in God, then got up and went after what was lost.",
+      "prompt": "When everything goes wrong, where do I find strength?",
+      "quickTaps": [
+        "Praying",
+        "A psalm or verse",
+        "Talking to Mum or Dad"
       ]
     },
     {
       "day": 21,
       "week": 3,
-      "theme": "stones",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "HEART AND HUSTLE",
+      "theme": "getup",
+      "title": "BOUNCE BACK",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": "selfControl",
+      "stoneMoment": "check",
+      "doIt": "After your next mistake at training, say \"Next\" and get your eyes on the next play within five seconds.",
+      "sayIt": {
+        "text": "They are new every morning",
+        "verseRef": "Lamentations 3:22-23"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
-        "youtubeId": "BZ0w_2_NS0U",
-        "sourceTitle": "How Muggsy Bogues Survived Baltimore, Beat the Odds, and Made the NBA",
-        "speaker": "Muggsy Bogues",
+        "youtubeId": "c--Tvq_Wp6Y",
+        "sourceTitle": "Biggest Lesson About Mental Strength.",
+        "speaker": "Novak Djokovic",
         "startSeconds": 0,
         "endSeconds": null,
-        "reviewed": true,
-        "reviewNote": "Long interview: choose a 2-3 minute segment"
+        "reviewed": true
       },
-      "clipTitle": "Muggsy Bogues: heart and hustle",
-      "story": "Muggsy Bogues shares how the shortest player in NBA history built a 14-year career with heart and hustle.",
+      "clipTitle": "Novak Djokovic: mental strength",
+      "story": "Tennis great Novak Djokovic shares his biggest lesson about mental strength: you'll feel frustration, but you can bring your mind back to the present, fast.",
       "question": {
-        "prompt": "Which of these can you control today?",
+        "prompt": "After a mistake, where does he say to bring your mind?",
         "options": [
           {
             "id": "a",
-            "text": "My height"
+            "text": "Back to the point I just lost"
           },
           {
             "id": "b",
-            "text": "My hustle"
+            "text": "Back to this moment and the next point"
           }
         ]
       },
       "truth": {
-        "text": "Use your own stones. You don't need Saul's armour.",
-        "verseRef": "1 Samuel 17:39-40",
+        "text": "Every play is a fresh start. God's mercy is new every morning.",
+        "verseRef": "Lamentations 3:22-23",
         "translation": "BSB",
-        "verseText": "David strapped his sword over the tunic and tried to walk, but he was not accustomed to them. “I cannot walk in these,” David said to Saul. “I am not accustomed to them.” So David took them off. And David took his staff in his hand, selected five smooth stones from the brook, and put them in the pouch of his shepherd’s bag. And with his sling in hand, he approached the Philistine.",
-        "verseExcerpt": "So David took them off. And David took his staff in his hand, selected five smooth stones from the brook"
+        "verseText": "Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!",
+        "verseExcerpt": "They are new every morning; great is Your faithfulness!"
       },
-      "journalPrompt": "What's in my bag of stones?"
+      "journalPrompt": "What helps me get back to the present after a mistake?"
     },
     {
       "day": 22,
       "week": 4,
       "theme": "battle",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
-      "title": "THE BATTLE IS THE LORD'S",
+      "title": "THE LION AND THE BEAR",
       "minutes": 2,
       "reset": "ball-blow-next",
-      "verse": {
-        "ref": "1 Samuel 17:45-47",
-        "translation": "BSB",
-        "text": "But David said to the Philistine, “You come against me with sword and spear and javelin, but I come against you in the name of the LORD of Hosts, the God of the armies of Israel, whom you have defied. This day the LORD will deliver you into my hand. This day I will strike you down, cut off your head, and give the carcasses of the Philistines to the birds of the air and the creatures of the earth. Then the whole world will know that there is a God in Israel. And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”"
+      "stoneId": "thankful",
+      "stoneMoment": null,
+      "doIt": "Write one lion-and-bear memory in your journal and thank God for it.",
+      "sayIt": {
+        "text": "The LORD, who delivered me from the claws of the lion and the bear, will deliver me",
+        "verseRef": "1 Samuel 17:34-37"
       },
-      "plainWords": "David came in the name of the LORD, not in his own strength. The battle is the LORD's.",
-      "prompt": "What changes if this week's battle belongs to God, not me?",
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "verse": {
+        "ref": "1 Samuel 17:34-37",
+        "translation": "BSB",
+        "text": "David replied, “Your servant has been tending his father’s sheep, and whenever a lion or a bear came and carried off a lamb from the flock, I went after it, struck it down, and delivered the lamb from its mouth. If it reared up against me, I would grab it by its fur, strike it down, and kill it. Your servant has killed lions and bears; this uncircumcised Philistine will be like one of them, for he has defied the armies of the living God.” David added, “The LORD, who delivered me from the claws of the lion and the bear, will deliver me from the hand of this Philistine.” “Go,” said Saul, “and may the LORD be with you.”"
+      },
+      "plainWords": "David remembered how God helped him before. Past wins are proof for the next fight.",
+      "prompt": "When did God help me through something hard?",
       "quickTaps": [
-        "Less pressure",
-        "More courage",
-        "I can just play"
+        "In a game",
+        "At school",
+        "At home or with friends"
       ]
     },
     {
       "day": 23,
       "week": 4,
       "theme": "battle",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
       "title": "WRITTEN ON HIS SHOES",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": "humble",
+      "stoneMoment": null,
+      "doIt": "Write \"Phil 4:13\" on your shoe or wristband and say what it means: strength, win or lose.",
+      "sayIt": {
+        "text": "I can do all things through Christ who gives me strength",
+        "verseRef": "Philippians 4:11-13"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
-        "youtubeId": "QIZ_HhMMKns",
-        "sourceTitle": "The Verse on Steph Curry's Shoes Changed His Entire Career",
+        "youtubeId": "MquqNpJfxrM",
+        "sourceTitle": "Steph Curry on His Favorite Bible Verse | Philippians 4:13",
         "speaker": "Stephen Curry",
         "startSeconds": 0,
         "endSeconds": null,
         "reviewed": true
       },
-      "clipTitle": "The verse on Steph's shoes",
-      "story": "Steph wears a Bible verse on his shoes. Here's the story behind Philippians 4:13.",
+      "clipTitle": "Steph Curry on Philippians 4:13",
+      "story": "Steph tells Stephen Colbert how Philippians 4:13 first meant something to him in college, and why he still writes it on his shoes.",
       "question": {
         "prompt": "\"I can do all things\" means…",
         "options": [
@@ -768,150 +961,184 @@
       "day": 24,
       "week": 4,
       "theme": "battle",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
-      "title": "STRONG WHEN WEAK",
+      "title": "FIVE SMOOTH STONES",
       "minutes": 2,
       "reset": "ball-blow-next",
-      "verse": {
-        "ref": "2 Corinthians 12:9-10",
-        "translation": "BSB",
-        "text": "But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.” Therefore I will boast all the more gladly in my weaknesses, so that the power of Christ may rest on me. That is why, for the sake of Christ, I delight in weaknesses, in insults, in hardships, in persecutions, in difficulties. For when I am weak, then I am strong."
+      "stoneId": null,
+      "stoneMoment": "season",
+      "doIt": "Read your five stones out loud. For the one you'll need most, finish: \"When ___, I'll choose God's way by ___.\"",
+      "sayIt": {
+        "text": "I go with what God gave me."
       },
-      "plainWords": "God's power shows up best in our weakness. Weak is where He works.",
-      "prompt": "Where do I feel weak right now?",
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "verse": {
+        "ref": "1 Samuel 17:38-40",
+        "translation": "BSB",
+        "text": "Then Saul clothed David in his own tunic, put a bronze helmet on his head, and dressed him in armor. David strapped his sword over the tunic and tried to walk, but he was not accustomed to them. “I cannot walk in these,” David said to Saul. “I am not accustomed to them.” So David took them off. And David took his staff in his hand, selected five smooth stones from the brook, and put them in the pouch of his shepherd’s bag. And with his sling in hand, he approached the Philistine."
+      },
+      "plainWords": "David tried on Saul's armour and took it off. He used his own sling and five smooth stones.",
+      "prompt": "Which of my five stones will I need most this season?",
       "quickTaps": [
-        "Against bigger players",
-        "My confidence",
-        "Something off the court"
+        "The one for nerves",
+        "The one for mistakes",
+        "The one for how people treat me"
       ]
     },
     {
       "day": 25,
       "week": 4,
       "theme": "battle",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "STRUGGLE AND STAND",
-      "minutes": 3,
+      "title": "FOR THE JOY SET BEFORE HIM",
+      "minutes": 4,
       "reset": "ball-blow-next",
-      "clip": {
-        "youtubeId": "C32rNVvQe3M",
-        "sourceTitle": "林書豪 Jeremy Lin Testimony at Brooklyn Tabernacle",
-        "speaker": "Jeremy Lin",
-        "startSeconds": 0,
-        "endSeconds": null,
-        "reviewed": true,
-        "reviewNote": "Long talk: choose a 2-3 minute segment"
+      "stoneId": "teamFirst",
+      "stoneMoment": null,
+      "doIt": "Tell one teammate by name something you love about playing with them.",
+      "sayIt": {
+        "text": "for the joy set before Him",
+        "verseRef": "Hebrews 12:1-2"
       },
-      "clipTitle": "Jeremy Lin's testimony",
-      "story": "Jeremy Lin shares his rise, his struggles in the NBA, and what kept him going.",
-      "question": {
-        "prompt": "When things got hard, what kept him going?",
-        "options": [
-          {
-            "id": "a",
-            "text": "Proving people wrong"
-          },
-          {
-            "id": "b",
-            "text": "Trusting God through it"
-          }
-        ]
-      },
-      "truth": {
-        "text": "The battle is the LORD's. Your job is to step out.",
-        "verseRef": "1 Samuel 17:47",
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "devotion": true,
+      "verse": {
+        "ref": "Hebrews 12:1-2",
         "translation": "BSB",
-        "verseText": "And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”",
-        "verseExcerpt": "it is not by sword or spear that the LORD saves; for the battle is the LORD’s"
+        "text": "Therefore, since we are surrounded by such a great cloud of witnesses, let us throw off every encumbrance and the sin that so easily entangles, and let us run with endurance the race set out for us. Let us fix our eyes on Jesus, the author and perfecter of our faith, who for the joy set before Him endured the cross, scorning its shame, and sat down at the right hand of the throne of God."
       },
-      "journalPrompt": "What hard thing am I trusting God with?"
+      "plainWords": "Jesus kept His eyes on the joy ahead: rescuing us. He went to the cross for others, not for Himself.",
+      "reading": [
+        "Hebrews says Jesus endured the cross \"for the joy set before Him.\" What joy? Rescuing the people He loves. His joy wasn't about getting something for Himself. It was about others.",
+        "David knew a joy like that. When the ark came back to Jerusalem, he \"danced with all his might before the LORD\", not to look good, but for God. Selfish joy needs the win. God's joy shows up in how you treat people.",
+        "On a team, selfish desires sound like my shots, my minutes, my highlights. Fixing your eyes on Jesus turns you outward: the extra pass, the loud cheer from the bench, the word for a teammate who's down."
+      ],
+      "truth": {
+        "text": "Real joy looks out for others.",
+        "verseRef": "Philippians 2:3-4",
+        "translation": "BSB",
+        "verseText": "Do nothing out of selfish ambition or empty pride, but in humility consider others more important than yourselves. Each of you should look not only to your own interests, but also to the interests of others.",
+        "verseExcerpt": "look not only to your own interests, but also to the interests of others"
+      },
+      "prompt": "Who on my team can I put first this week?",
+      "quickTaps": [
+        "A teammate who's struggling",
+        "Someone who doesn't get many minutes",
+        "My coach or my family"
+      ],
+      "prayer": "Jesus, thank You for going to the cross for me. Fix my eyes on You. Turn me toward others, and give me Your joy in serving them. Amen."
     },
     {
       "day": 26,
       "week": 4,
       "theme": "battle",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
-      "title": "GOD PICKS THE UNDERDOG",
+      "title": "THE BATTLE IS THE LORD'S",
       "minutes": 2,
       "reset": "ball-blow-next",
-      "verse": {
-        "ref": "1 Corinthians 1:27-29",
-        "translation": "BSB",
-        "text": "But God chose the foolish things of the world to shame the wise; God chose the weak things of the world to shame the strong. He chose the lowly and despised things of the world, and the things that are not, to nullify the things that are, so that no one may boast in His presence."
+      "stoneId": "brave",
+      "stoneMoment": null,
+      "doIt": "Before training, pray \"The battle is Yours, my effort is mine\", then give full effort every rep.",
+      "sayIt": {
+        "text": "the battle is the LORD’s",
+        "verseRef": "1 Samuel 17:47"
       },
-      "plainWords": "God chooses the ones the world overlooks, so no one can boast and the credit goes to Him.",
-      "prompt": "How can I play this season so God gets the credit?",
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "verse": {
+        "ref": "1 Samuel 17:47",
+        "translation": "BSB",
+        "text": "And all those assembled here will know that it is not by sword or spear that the LORD saves; for the battle is the LORD’s, and He will give all of you into our hands.”"
+      },
+      "plainWords": "David came in the name of the LORD, not in his own strength. The battle is the LORD's.",
+      "prompt": "What changes if this week's battle belongs to God, not me?",
       "quickTaps": [
-        "Play hard every rep",
-        "Encourage my teammates",
-        "Stay humble when I win"
+        "Less pressure",
+        "More courage",
+        "I can just play"
       ]
     },
     {
       "day": 27,
       "week": 4,
       "theme": "battle",
-      "type": "inspiration",
-      "kicker": "Inspired by Others",
-      "title": "GREATER THAN WINNING",
+      "title": "IMPERFECT IS POWERFUL",
       "minutes": 3,
       "reset": "ball-blow-next",
+      "stoneId": "honest",
+      "stoneMoment": null,
+      "doIt": "Read your swap card and thank-yous out loud, and keep your top 3 lines.",
+      "sayIt": {
+        "text": "it is the gift of God",
+        "verseRef": "Ephesians 2:8-9"
+      },
+      "type": "inspiration",
+      "kicker": "Inspired by Others",
       "clip": {
-        "youtubeId": "fzdr7geblis",
-        "sourceTitle": "Testimony Stephen Curry & Sydney Mclaughlin Faith in Jesus Christ",
-        "speaker": "Stephen Curry and Sydney McLaughlin",
+        "youtubeId": "kHfhuMa73tQ",
+        "sourceTitle": "Amazing Inspirational Speech By Chris Pratt ⚡️",
+        "speaker": "Chris Pratt",
         "startSeconds": 0,
         "endSeconds": null,
         "reviewed": true
       },
-      "clipTitle": "Steph Curry and Sydney McLaughlin on faith",
-      "story": "Two of the world's best athletes on why what they have in Christ is greater than anything they win.",
+      "clipTitle": "Chris Pratt: nobody is perfect",
+      "story": "In a speech to young people, actor Chris Pratt says nobody is perfect. You're imperfect and always will be, and God's grace is a gift for people exactly like that.",
       "question": {
-        "prompt": "What's greater than winning?",
+        "prompt": "What does God give imperfect people?",
         "options": [
           {
             "id": "a",
-            "text": "Nothing"
+            "text": "A list of rules to get it right"
           },
           {
             "id": "b",
-            "text": "Knowing I'm chosen and loved by God"
+            "text": "Grace, as a gift"
           }
         ]
       },
       "truth": {
-        "text": "Win or lose on Sunday, you walk off the court chosen. Nothing can separate you from God's love.",
-        "verseRef": "Romans 8:37-39",
+        "text": "You'll never be perfect, and you don't have to be. Grace is a gift.",
+        "verseRef": "Ephesians 2:8-9",
         "translation": "BSB",
-        "verseText": "No, in all these things we are more than conquerors through Him who loved us. For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.",
-        "verseExcerpt": "neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord."
+        "verseText": "For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God, not by works, so that no one can boast.",
+        "verseExcerpt": "it is the gift of God"
       },
-      "journalPrompt": "What do I want to remember before my first game?"
+      "journalPrompt": "Where do I need to stop trying to be perfect?"
     },
     {
       "day": 28,
       "week": 4,
       "theme": "battle",
-      "type": "scripture",
-      "kicker": "Hear God Speak",
-      "title": "READY FOR SUNDAY",
+      "title": "RUN TO THE LINE",
       "minutes": 2,
       "reset": "ball-blow-next",
-      "verse": {
-        "ref": "Philippians 4:11-13",
-        "translation": "BSB",
-        "text": "I am not saying this out of need, for I have learned to be content regardless of my circumstances. I know how to live humbly, and I know how to abound. I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need. I can do all things through Christ who gives me strength."
+      "stoneId": null,
+      "stoneMoment": "carry",
+      "doIt": "Finish tomorrow's plan, \"If I make a mistake, then I'll ___\", and say your top stone line before bed.",
+      "sayIt": {
+        "text": "Forget what's behind. Run to the line."
       },
-      "plainWords": "Paul learned to be content whatever happened, good times and hard times. Christ's strength is for every outcome.",
+      "type": "scripture",
+      "kicker": "Hear God Speak",
+      "verse": {
+        "ref": "1 Samuel 17:48",
+        "translation": "BSB",
+        "text": "As the Philistine started forward to attack him, David ran quickly toward the battle line to meet him."
+      },
+      "plainWords": "When Goliath came at him, David didn't wait or hide. He ran toward the battle line.",
       "prompt": "What do I want to remember tomorrow, win or lose?",
       "quickTaps": [
         "I'm chosen",
         "Next play",
         "The battle is the LORD's"
-      ]
+      ],
+      "truth": {
+        "text": "Tomorrow, win or lose: forget what's behind and press on.",
+        "verseRef": "Philippians 3:13-14",
+        "translation": "BSB",
+        "verseText": "Brothers, I do not consider myself yet to have taken hold of it. But one thing I do: Forgetting what is behind and straining toward what is ahead, I press on toward the goal to win the prize of God’s heavenly calling in Christ Jesus.",
+        "verseExcerpt": "Forgetting what is behind and straining toward what is ahead, I press on toward the goal"
+      }
     }
   ]
 }
