@@ -1,8 +1,10 @@
 import { useState } from 'react';
 
 import { BackButton } from '../components/Chrome';
+import { SceneImg } from '../components/Scene';
 import ui from '../components/ui.module.css';
 import { BreathRing, ResetSteps, useBreath } from '../engine/steps/BreathRing';
+import { sceneFor } from '../lib/scenes';
 import { addReset } from '../lib/totals';
 
 /** Reset drill: unlike SOS, each finished rep counts toward Resets. */
@@ -11,6 +13,9 @@ export function Drill() {
   const [reps, setReps] = useState(0);
   return (
     <div className={ui.night}>
+      <div className={ui.nightScene}>
+        <SceneImg scene={sceneFor('drill')} decorative />
+      </div>
       <main className={ui.page}>
         <div className={ui.topBar}>
           <BackButton to="/stones" />

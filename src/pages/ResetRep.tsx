@@ -1,10 +1,12 @@
 import { useNavigate, useParams } from 'react-router';
 
 import { StepHeader } from '../components/Chrome';
+import { SceneImg } from '../components/Scene';
 import ui from '../components/ui.module.css';
 import { config } from '../content/load';
 import { BreathRing, StepNames, useBreath } from '../engine/steps/BreathRing';
 import { beforeReset, dayStepTotal, getDay } from '../lib/phase1';
+import { sceneFor } from '../lib/scenes';
 import { addReset } from '../lib/totals';
 
 const { steps } = config.resetCue;
@@ -24,6 +26,9 @@ export function ResetRep() {
     active > 0 ? setActive(active - 1) : navigate(day ? beforeReset(day) : `/day/${n}`);
   return (
     <div className={ui.night}>
+      <div className={ui.nightScene}>
+        <SceneImg scene={sceneFor('resetRep')} decorative />
+      </div>
       <main className={ui.page}>
         <StepHeader step={total - 1} total={total}>
           Day {n} · last step

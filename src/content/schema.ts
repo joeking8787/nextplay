@@ -350,6 +350,8 @@ export const SceneKey = z.enum([
   'sea',
   'road',
   'forest',
+  'leap',
+  'summit',
 ]);
 const SceneScreen = z.enum([
   'today',
@@ -367,6 +369,16 @@ const SceneScreen = z.enum([
   'rough',
   'carRide',
   'journal',
+  'welcome',
+  'parentSetup',
+  'athleteSetup',
+  'welcomeBack',
+  'settings',
+  'play',
+  'playCard',
+  'resetRep',
+  'dayDone',
+  'rest',
 ]);
 const objectPosition = z.string().regex(/^\d{1,3}% \d{1,3}%$/);
 

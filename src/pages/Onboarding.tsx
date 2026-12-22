@@ -3,18 +3,19 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
 import { Field } from '../components/Form';
+import { Hero } from '../components/Scene';
 import { ScheduleFields } from '../components/ScheduleFields';
 import ui from '../components/ui.module.css';
 import { config } from '../content/load';
 import { hashPin, isPin } from '../lib/pin';
+import { sceneFor } from '../lib/scenes';
 import { loadSettings, saveSetting } from '../lib/settings';
 import { useAsync } from '../lib/useAsync';
 
 export function Welcome() {
   return (
     <main className={ui.page}>
-      <p className={ui.kicker}>{config.appName}</p>
-      <h1 className={ui.title}>Welcome</h1>
+      <Hero scene={sceneFor('welcome')} kicker={config.appName} title="Welcome" tall />
       <p className={ui.cardText}>
         A few minutes before and after the hard things: training, games, tests. You're chosen before
         any of it starts.
@@ -43,8 +44,7 @@ export function ParentSetup() {
   };
   return (
     <main className={ui.page}>
-      <p className={ui.kicker}>For a parent · 1 min</p>
-      <h1 className={ui.title}>Parent setup</h1>
+      <Hero scene={sceneFor('parentSetup')} kicker="For a parent · 1 min" title="Parent setup" />
       <Field label="Parent PIN (4 digits)">
         <input
           className={ui.input}
@@ -79,8 +79,7 @@ export function AthleteSetup() {
   };
   return (
     <main className={ui.page}>
-      <p className={ui.kicker}>For you</p>
-      <h1 className={ui.title}>Athlete setup</h1>
+      <Hero scene={sceneFor('athleteSetup')} kicker="For you" title="Athlete setup" />
       <Field label="What should the app call you?">
         <input className={ui.input} value={name} onChange={(e) => setName(e.target.value)} />
       </Field>

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 
-import { BackButton } from '../components/Chrome';
+import { Hero } from '../components/Scene';
 import ui from '../components/ui.module.css';
 import { getPlay, getVoice, setVoice } from '../lib/plays';
+import { sceneFor } from '../lib/scenes';
 import { addGiants, getTotals } from '../lib/totals';
 import { useAsync } from '../lib/useAsync';
 
@@ -31,12 +32,11 @@ export function PlayCard() {
 
   return (
     <main className={ui.page}>
-      <div className={ui.topBar}>
-        <BackButton to="/stones" />
-      </div>
-      <h1 className={ui.title}>
-        {play ? `${play.name} play${play.number ? ` ${play.number}` : ''}` : 'Play card'}
-      </h1>
+      <Hero
+        scene={sceneFor('playCard')}
+        back={{ to: '/stones' }}
+        title={play ? `${play.name} play${play.number ? ` ${play.number}` : ''}` : 'Play card'}
+      />
       {play && (
         <>
           <section className={ui.card}>

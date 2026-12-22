@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { TruthCard } from '../components/Cards';
-import { BackButton } from '../components/Chrome';
+import { Hero } from '../components/Scene';
 import { Chips } from '../components/Form';
 import { MyStoneTiles, StarButton, StoneTile } from '../components/Stones';
 import s from '../components/stones.module.css';
@@ -69,11 +69,13 @@ function StonesIntro({ state, next }: { state: StonesState; next: string }) {
   const looking = useSearchParams()[0].has('look');
   return (
     <main className={ui.page}>
-      <div className={ui.topBar}>
-        <BackButton to={looking ? '/stones' : '/day/1'} />
-      </div>
-      <p className={ui.kicker}>Day 1 · Your stones</p>
-      <h1 className={ui.title}>{intro.title}</h1>
+      <Hero
+        scene={sceneFor('stones')}
+        back={{ to: looking ? '/stones' : '/day/1' }}
+        kicker="Day 1 · Your stones"
+        title={intro.title}
+        tall
+      />
       {intro.lines.map((l, i) => (
         <div key={l}>
           <p className={ui.cardText}>{l}</p>
@@ -124,11 +126,7 @@ export function StoneCheck({
   const [thinking, setThinking] = useState<string>();
   return (
     <main className={ui.page}>
-      <div className={ui.topBar}>
-        <BackButton />
-      </div>
-      <p className={ui.kicker}>{kicker}</p>
-      <h1 className={ui.title}>{copy.title}</h1>
+      <Hero scene={sceneFor('stones')} back={{}} kicker={kicker} title={copy.title} tall />
       <MyStoneTiles state={state} />
       <p className={ui.prompt}>{copy.prompt}</p>
       {ask && (
@@ -161,11 +159,7 @@ function StonesCarry({
   const navigate = useNavigate();
   return (
     <main className={ui.page}>
-      <div className={ui.topBar}>
-        <BackButton />
-      </div>
-      <p className={ui.kicker}>{kicker}</p>
-      <h1 className={ui.title}>{moments.carry.title}</h1>
+      <Hero scene={sceneFor('stones')} back={{}} kicker={kicker} title={moments.carry.title} tall />
       <MyStoneTiles state={state} />
       {moments.carry.lines.map((l) => (
         <p key={l} className={ui.cardText}>

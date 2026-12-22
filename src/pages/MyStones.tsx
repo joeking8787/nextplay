@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router';
 import { BackButton } from '../components/Chrome';
 import { StoneIcon, StoneTile } from '../components/Stones';
 import s from '../components/stones.module.css';
+import { Banner } from '../components/Scene';
 import ui from '../components/ui.module.css';
 import { config, stones } from '../content/load';
 import type { StoneId } from '../content/schema';
@@ -20,6 +21,7 @@ import {
   type StonePick,
   type StonesState,
 } from '../lib/stones';
+import { sceneFor } from '../lib/scenes';
 import { useAsync } from '../lib/useAsync';
 import { StoneCheck } from './StoneMoment';
 
@@ -133,6 +135,7 @@ export function StonesEditor({
           </Link>
         )}
       </div>
+      <Banner scene={sceneFor('stones')} />
       <p className={ui.kicker}>{kicker}</p>
       <h1 className={ui.title}>{title}</h1>
       {lines.map((l) => (

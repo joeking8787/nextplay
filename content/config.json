@@ -155,53 +155,63 @@
     "images": {
       "chosen": {
         "file": "chosen.webp",
-        "alt": "A shepherd and his sheep on a hill at dawn",
-        "position": "50% 70%"
+        "alt": "A shepherd boy with his sheep, looking toward the sunrise",
+        "position": "25% 8%"
       },
       "giants": {
         "file": "giants.webp",
-        "alt": "A tiny figure below a towering peak",
-        "position": "50% 40%"
+        "alt": "A boy with a backpack facing a huge mountain, the sun breaking behind it",
+        "position": "30% 40%"
       },
       "getup": {
         "file": "getup.webp",
-        "alt": "Sunrise breaking over misty ridges",
-        "position": "50% 50%"
+        "alt": "A runner heading up a hill path at sunrise",
+        "position": "30% 45%"
       },
       "stones": {
         "file": "stones.webp",
-        "alt": "Smooth stones in a creek under the moon",
-        "position": "50% 70%"
+        "alt": "Five smooth stones beside a lake at sunrise",
+        "position": "50% 60%"
       },
       "court": {
         "file": "court.webp",
-        "alt": "An empty basketball court under arena lights",
-        "position": "50% 35%"
+        "alt": "An outdoor basketball hoop at first light",
+        "position": "20% 40%"
       },
       "lake": {
         "file": "lake.webp",
-        "alt": "Stars over a still mountain lake",
-        "position": "40% 45%"
+        "alt": "Someone standing on a jetty, watching the sun rise over a still lake",
+        "position": "52% 45%"
       },
       "home": {
         "file": "home.webp",
-        "alt": "A warm-lit house on a hill at dusk",
-        "position": "33% 60%"
+        "alt": "A family walking outside their warm-lit house at sunrise",
+        "position": "35% 50%"
       },
       "sea": {
         "file": "sea.webp",
-        "alt": "A calm sea at dusk",
-        "position": "50% 50%"
+        "alt": "A sailing boat on a calm sea at sunrise",
+        "position": "50% 45%"
       },
       "road": {
         "file": "road.webp",
-        "alt": "A road into the hills at dusk",
-        "position": "50% 60%"
+        "alt": "A road winding through green hills toward the sunrise",
+        "position": "60% 50%"
       },
       "forest": {
         "file": "forest.webp",
-        "alt": "A misty pine forest",
-        "position": "55% 40%"
+        "alt": "A boy walking a pine forest path into the sunlight",
+        "position": "35% 45%"
+      },
+      "leap": {
+        "file": "leap.webp",
+        "alt": "A player leaping toward the hoop at sunrise",
+        "position": "55% 35%"
+      },
+      "summit": {
+        "file": "summit.webp",
+        "alt": "A hiker with open arms above the clouds at sunrise",
+        "position": "45% 40%"
       }
     },
     "screens": {
@@ -210,41 +220,60 @@
       "inspire": "getup",
       "days": "chosen",
       "stones": "stones",
-      "drill": "lake",
+      "drill": "sea",
       "lockIn": "court",
       "battle": "giants",
       "test": "forest",
       "reflect": "lake",
-      "sos": "lake",
+      "sos": "sea",
       "huddle": "home",
       "rough": "sea",
       "carRide": "road",
-      "journal": "forest"
+      "journal": "forest",
+      "welcome": "summit",
+      "parentSetup": "home",
+      "athleteSetup": "leap",
+      "welcomeBack": "road",
+      "settings": "home",
+      "play": "leap",
+      "playCard": "giants",
+      "resetRep": "sea",
+      "dayDone": "summit",
+      "rest": "lake"
     },
     "weeks": {
       "chosen": {
         "banner": "chosen",
         "videos": [
+          "summit",
           "getup",
+          "leap",
           "chosen"
         ]
       },
       "giants": {
         "banner": "giants",
         "videos": [
-          "giants"
+          "giants",
+          "leap",
+          "summit"
         ]
       },
       "getup": {
         "banner": "getup",
         "videos": [
-          "getup"
+          "getup",
+          "leap",
+          "road"
         ]
       },
       "battle": {
         "banner": "stones",
         "videos": [
-          "stones"
+          "stones",
+          "leap",
+          "summit",
+          "giants"
         ]
       }
     },

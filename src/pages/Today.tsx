@@ -4,7 +4,7 @@ import { Link, Navigate } from 'react-router';
 import { BottomBar, DayDots } from '../components/Chrome';
 import { ChosenCard, TruthCard, VerseCard } from '../components/Cards';
 import { Icon } from '../components/Icon';
-import { ImageCard, Row } from '../components/Scene';
+import { Banner, ImageCard, Row } from '../components/Scene';
 import { YesterdayPlayCard } from '../components/TodaysPlay';
 import ui from '../components/ui.module.css';
 import { VideoLinkCard } from '../components/VideoTile';
@@ -373,6 +373,7 @@ function WelcomeBack({ settings, onDone }: { settings: Settings; onDone: () => v
   const n = plan.state === 'phase1' ? plan.dayNumber : undefined;
   return (
     <section aria-label="Welcome back" className={ui.stack}>
+      <Banner scene={sceneFor('welcomeBack')} />
       <h2 className={ui.title}>{wb.title}</h2>
       {n !== undefined && <p className={ui.cardText}>{wb.body.replace('{day}', String(n))}</p>}
       {n !== undefined && <InspireCard n={n} />}
