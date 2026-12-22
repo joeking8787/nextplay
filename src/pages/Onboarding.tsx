@@ -3,33 +3,57 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
 import { Field } from '../components/Form';
+import { Icon } from '../components/Icon';
 import { Hero } from '../components/Scene';
 import { ScheduleFields } from '../components/ScheduleFields';
 import ui from '../components/ui.module.css';
-import { config } from '../content/load';
+import { config, moments } from '../content/load';
 import { hashPin, isPin } from '../lib/pin';
 import { sceneFor } from '../lib/scenes';
 import { loadSettings, saveSetting } from '../lib/settings';
 import { useAsync } from '../lib/useAsync';
+import css from './Onboarding.module.css';
 
+/** The whole app on one screen: chosen first, then the day's routine around the game, then the reset. */
 export function Welcome() {
+  const { welcome } = moments;
   return (
     <main className={ui.page}>
-      <Hero scene={sceneFor('welcome')} kicker={config.appName} title="Welcome" tall />
-      <p className={ui.cardText}>
-        A few minutes before and after the hard things: training, games, tests. You're chosen before
-        any of it starts.
-      </p>
-      <section className={ui.card} aria-label="Private by default">
-        <p className={ui.cardLabel}>Private by default</p>
-        <p className={ui.cardText}>
-          Everything stays on this phone. Nobody else can see your journal, moods or answers. Not
-          even your parents.
-        </p>
+      <Hero scene={sceneFor('welcome')} title={welcome.title} subtitle={welcome.purpose} />
+      <p className={ui.strong}>{welcome.chosen}</p>
+      <section className={ui.stack} aria-labelledby="routine">
+        <h2 id="routine" className={ui.heading}>
+          {welcome.routineTitle}
+        </h2>
+        <ol className={css.day}>
+          {welcome.routine.map(({ name, when, line }) => (
+            <li key={name} className={when ? css.step : css.play}>
+              <span className={css.mark}>{!when && <Icon name="basketball" />}</span>
+              <div className={css.stepText}>
+                <h3 className={css.name}>{name}</h3>
+                {when && <p className={css.when}>{when}</p>}
+                <p className={ui.muted}>{line}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
-      <Link to="/setup/parent" className={ui.btnPrimary}>
-        Next
-      </Link>
+      <section className={ui.card} aria-labelledby="reset">
+        <h2 id="reset" className={ui.heading}>
+          {welcome.resetTitle}
+        </h2>
+        <p className={css.name}>{config.resetCue.name}</p>
+        <p className={ui.muted}>{welcome.resetLine}</p>
+      </section>
+      <p className={css.privacy}>
+        <Icon name="lock" />
+        <span>{welcome.privacy}</span>
+      </p>
+      <div className={ui.footer}>
+        <Link to="/setup/parent" className={ui.btnPrimary}>
+          {welcome.button}
+        </Link>
+      </div>
     </main>
   );
 }

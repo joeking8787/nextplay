@@ -1,8 +1,10 @@
 // The h1 of each built screen (placeholders show their screen name).
+import moments from '../content/moments.json' with { type: 'json' };
 import phase1 from '../content/phase1.json' with { type: 'json' };
 import phase2 from '../content/phase2.json' with { type: 'json' };
 
 const built: Record<string, string> = {
+  '/welcome': moments.welcome.title,
   '/day/:n': phase1.days[0]?.title ?? '',
   '/day/:n/stones': 'YOUR FIVE STONES',
   '/stones/stone/:id': 'BRAVE',

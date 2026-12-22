@@ -1,0 +1,72 @@
+/* Welcome: the day as one line down the page, broken where he plays. */
+.day {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.step,
+.play {
+  position: relative;
+  display: flex;
+  gap: var(--np-space-4);
+  padding-bottom: var(--np-space-5);
+}
+.day > :last-child {
+  padding-bottom: 0;
+}
+.mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--np-warm);
+}
+.step .mark::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--np-accent);
+}
+/* The line from this mark down to the next one */
+.day > :not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: -2px;
+  left: 11px;
+  border-left: 2px solid var(--np-accent);
+}
+.day > .play::before,
+.day > .step:has(+ .play)::before {
+  border-left: 2px dotted var(--np-warm);
+}
+.stepText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.name {
+  margin: 0;
+  font-family: var(--np-font-display);
+  font-size: var(--np-size-display-l);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--np-text);
+}
+.when {
+  margin: 0;
+  font-size: var(--np-size-callout);
+  font-weight: 600;
+  color: var(--np-text);
+}
+.privacy {
+  margin: 0;
+  display: flex;
+  gap: var(--np-space-4);
+  color: var(--np-text-2);
+  font-size: var(--np-size-callout);
+}

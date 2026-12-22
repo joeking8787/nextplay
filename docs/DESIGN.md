@@ -98,7 +98,7 @@ Every other screen (Welcome, setup, Welcome back, Done, Stone screens, Play card
 ## The 21 screens
 
 ### 1. Welcome (`#/welcome`)
-Barlow Condensed "Welcome to NEXT PLAY", line "A few minutes a day to face giants: on court, at school, anywhere." Four rows with icons: Worth before work · One reset (Ball it up · Blow it out · Next) · Inspire · Lock in · Reflect · Private (everything stays on this phone). Primary "Get started"; text link "Skip parent setup and use defaults".
+First launch only (and after a reset of the app). `summit` hero, title "Welcome to Next Play", line "A few minutes a day to face giants: on court, at school, anywhere." Then the Chosen line, before any routine. "How a day goes" is a line down the page through his day: Inspire (morning) → Lock in (before) → **You play** (a break in the line, marked with a ball: phone away) → Reflect (after). A card shows the one reset, "Ball it up · Blow it out · Next", and how to do it. Last, the privacy line. Primary "Get started" stays at the bottom of the screen. All copy is `welcome` in `content/moments.json`.
 
 ### 2. Parent setup (`#/setup/parent`)
 "Step 1 of 2 · for parents", title "SET THE SEASON". Fields: Parent PIN (locks Settings only), Day 1 of 28 (Phase 1 starts), Pre-season training (Lock in starts), First grading game (Season mode starts), Training days (7 weekday chips, pick 3), Game day (7 chips, pick 1). Primary "Save and hand over"; secondary "Use the defaults".

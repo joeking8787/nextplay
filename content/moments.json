@@ -241,5 +241,36 @@
     "title": "WELCOME BACK. NEXT PLAY.",
     "body": "Nothing to catch up on. Today is Day {day}, and it starts right here.",
     "footer": "The days you were away are still in Days whenever you want them."
+  },
+  "welcome": {
+    "title": "Welcome to Next Play",
+    "purpose": "A few minutes a day to face giants: on court, at school, anywhere.",
+    "chosen": "You're chosen before any of it starts.",
+    "routineTitle": "How a day goes",
+    "routine": [
+      {
+        "name": "Inspire",
+        "when": "In the morning",
+        "line": "A short story or a Bible verse, and one thing to try today."
+      },
+      {
+        "name": "Lock in",
+        "when": "Before training or a game",
+        "line": "Pick what you can control and get your head ready."
+      },
+      {
+        "name": "You play",
+        "line": "Phone away. Nothing to do in here."
+      },
+      {
+        "name": "Reflect",
+        "when": "After training or a game",
+        "line": "Look back at what you controlled, not the score."
+      }
+    ],
+    "resetTitle": "When something goes wrong",
+    "resetLine": "Squeeze a fistful of shorts and breathe in twice through your nose. Let go and blow out slowly through your mouth. Eyes up. Say \"Next\".",
+    "privacy": "Everything stays on this phone. Nobody else can see your journal, moods or answers. Not even your parents.",
+    "button": "Get started"
   }
 }

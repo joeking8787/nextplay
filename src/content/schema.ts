@@ -538,6 +538,18 @@ export const Moments = z.strictObject({
     privacyFooter: text,
   }),
   welcomeBack: z.strictObject({ title: text, body: text, footer: text }),
+  welcome: z.strictObject({
+    title: text,
+    purpose: text,
+    chosen: text,
+    routineTitle: text,
+    /** The step without `when` is the playing itself: nothing in the app is used then. */
+    routine: z.array(z.strictObject({ name: text, when: text.optional(), line: text })).length(4),
+    resetTitle: text,
+    resetLine: text,
+    privacy: text,
+    button: text,
+  }),
 });
 
 export type SceneKey = z.infer<typeof SceneKey>;
