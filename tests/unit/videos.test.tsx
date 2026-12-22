@@ -66,7 +66,8 @@ describe('Videos library', () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     act(() => void window.dispatchEvent(new Event('offline')));
     expect(screen.queryByRole('button', { name: /^Play / })).toBeNull();
-    expect(screen.getByText(/You're offline/)).toBeInTheDocument();
+    // Above the list, and in each clip's own 16:9 box.
+    expect(screen.getAllByText(/You're offline/)).toHaveLength(clipDays.length + 1);
     for (const d of clipDays) expect(screen.getByText(d.story)).toBeInTheDocument();
   });
 

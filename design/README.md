@@ -27,6 +27,8 @@ Export the screens from the "Next Play app screens" design canvas with **Share â
 | `19-rough-day.png` | Rough day |
 | `20-car-ride.png` | Parent car-ride card |
 | `21-huddle.png` | Sunday Huddle |
+| `dark-redesign/` | **The current look** (M8, 22 Dec 2026): spec, tokens, scenes and 12 screen mockups. It replaces the colours in the files above |
+| `dark-redesign/before-after.png` | The live app before and after M8 at 390 px |
 
 Screens 22-25 (Stones intro, Stone detail, My Stones editor, Stone check) and the Today's play card were added on 22 Dec 2026 and are not in the mockup. Their written spec is in `docs/DESIGN.md`. The mockup's Done screen still says "Stone gathered" and its Today screen "stones gathered"; the spec now says "Today's rep done" and "days done".
 

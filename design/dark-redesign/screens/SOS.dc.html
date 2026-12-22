@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reset now</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--np-bg)}
+a{color:var(--np-accent);text-decoration:none}a:hover{color:var(--np-accent-pressed)}
+.np-scroll{overflow-y:auto;scrollbar-width:none}.np-scroll::-webkit-scrollbar{display:none}
+.np-x{overflow-x:auto;scrollbar-width:none}.np-x::-webkit-scrollbar{display:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--np-accent);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+input::placeholder{color:var(--np-text-3);opacity:1}
+@keyframes np-breathe{from{transform:scale(0.9)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.np-ring{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--np-night); font-family: var(--np-font-ui); color: var(--np-text); display: flex; flex-direction: column">
+<img src="../scenes/lake.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,11,18,0.7) 0%, rgba(7,11,18,0.82) 45%, rgba(7,11,18,0.96) 100%)"></div>
+<main style="position: relative; flex: 1; padding: 52px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; gap: 12px"><a href="Main.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(7,11,18,0.55); border: 1px solid rgba(255,255,255,0.22); box-sizing: border-box; backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <h1 style="margin: 0; font-size: var(--np-size-label); line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--np-accent)">Reset</h1></div>
+  <ol aria-label="Reset steps" style="margin: 0; padding: 0; list-style: none; display: flex; justify-content: space-around">
+    <sc-for list="{{steps}}" as="st" hint-placeholder-count="3"><li aria-current="{{st.current}}" style="padding: 8px 2px; font-size: 17px; line-height: 22px; font-weight: {{st.weight}}; color: {{st.color}}; border-bottom: 3px solid {{st.bar}}">{{st.text}}</li></sc-for>
+  </ol>
+  <div style="display: flex; justify-content: center; padding: 26px 0 10px">
+    <div class="np-ring" style="width: 240px; height: 240px; border-radius: 120px; border: 6px solid var(--np-accent); box-sizing: border-box; background: rgba(7,11,18,0.5); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 52px rgba(92,200,255,0.3); animation: np-breathe 4s ease-in-out infinite alternate">
+      <span style="font-family: var(--np-font-display); font-size: 36px; line-height: 1; font-weight: 700; color: var(--np-image-text); text-transform: uppercase; text-align: center">{{word}}</span>
+    </div>
+  </div>
+  <p role="status" style="margin: 0; font-size: 19px; line-height: 28px; text-align: center; color: var(--np-image-text)">{{line}}</p>
+  <p style="margin: 0; font-size: var(--np-size-footnote); line-height: 18px; text-align: center; color: var(--np-image-text-2)">Nothing here is saved.</p>
+</main>
+<footer style="position: relative; flex: none; padding: 12px 20px 30px; display: flex; flex-direction: column; gap: 10px">
+  <sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{next}}" style="min-height: var(--np-button-h); border-radius: var(--np-radius-pill); border: 0; background: var(--np-accent); color: var(--np-on-accent); font-size: 17px; font-weight: 700">{{nextLabel}}</button>
+  </sc-if>
+  <sc-if value="{{last}}" hint-placeholder-val="{{ false }}"><a href="Main.dc.html" style="min-height: var(--np-button-h); border-radius: var(--np-radius-pill); background: var(--np-accent); color: var(--np-on-accent); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">I&#39;m good. Next play.</a></sc-if>
+  <a href="Rough.dc.html" style="min-height: var(--np-button-h); border-radius: var(--np-radius-pill); border: 1px solid var(--np-border-strong); box-sizing: border-box; background: transparent; color: var(--np-text); font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Still rough</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0 }; }
+  renderVals() {
+    const i = this.state.i;
+    const words = ['Ball it up', 'Blow it out', 'Next'];
+    const lines = ['Squeeze your shorts. Double breath in.', 'Let go of your shorts. Blow it out slow. Hands open.', 'Eyes up. Say \u201cnext\u201d. You\u2019re OK.'];
+    const labels = ['Next: blow it out', 'Next: say \u201cnext\u201d'];
+    return { steps: words.map((w, k) => ({ text: w, current: k === i ? 'step' : 'false', weight: k === i ? '700' : '500', color: k === i ? 'var(--np-image-text)' : 'var(--np-image-text-2)', bar: k === i ? 'var(--np-accent)' : 'transparent' })),
+      word: words[i], line: lines[i], notLast: i < 2, last: i === 2, nextLabel: labels[i] || '', next: () => this.setState({ i: Math.min(i + 1, 2) }) };
+  }
+}
+</script>
+</body>
+</html>

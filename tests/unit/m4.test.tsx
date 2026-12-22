@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { moments } from '../../src/content/load';
 import { db } from '../../src/lib/db';
 import { addGiants, getTotals } from '../../src/lib/totals';
 import { Rough } from '../../src/pages/Rough';
@@ -30,6 +31,11 @@ describe('hard moments write nothing', () => {
       </MemoryRouter>,
     );
     expect(screen.getByText('Nothing here is saved.')).toBeInTheDocument();
+    // The breathing can't be skipped with one tap: Next walks him through the steps first.
+    for (let i = 0; i < 2; i++) {
+      expect(screen.queryByRole('button', { name: "I'm good. Next play." })).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    }
     fireEvent.click(screen.getByRole('button', { name: "I'm good. Next play." }));
     expect(container.textContent).not.toMatch(/\d/);
     for (const s of spies) expect(s).not.toHaveBeenCalled();
@@ -45,7 +51,15 @@ describe('hard moments write nothing', () => {
     );
     fireEvent.click(screen.getAllByRole('button')[0] as HTMLElement);
     fireEvent.click(screen.getByRole('link', { name: "I'll go find Mum or Dad" }));
-    const text = (container.textContent ?? '').replace(/[A-Za-z ]+\d+:\d+(-\d+)? · BSB/g, '');
+    // Verse references and the helpline's phone number are the only digits.
+    const { helpline } = moments.roughDay;
+    expect(screen.getByRole('link', { name: helpline.label })).toHaveAttribute(
+      'href',
+      `tel:${helpline.tel}`,
+    );
+    const text = (container.textContent ?? '')
+      .replace(/[A-Za-z ]+\d+:\d+(-\d+)? · BSB/g, '')
+      .replace(helpline.label, '');
     expect(text).not.toMatch(/\d/);
     for (const s of spies) expect(s).not.toHaveBeenCalled();
     expect(fetchSpy).not.toHaveBeenCalled();

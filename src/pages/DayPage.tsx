@@ -1,25 +1,32 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { Link, Navigate, useParams } from 'react-router';
+// A day, one step at a time: the day-page steps here, then the stone moment (if any),
+// the reset rep and Done on their own routes. `?step=` keeps his place on a refresh.
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 
-import { BackButton } from '../components/Chrome';
+import { StepHeader } from '../components/Chrome';
 import { TruthCard, VerseCard } from '../components/Cards';
 import { StoneSpotlight } from '../components/Stones';
 import s from '../components/stones.module.css';
 import { TodaysPlayCard } from '../components/TodaysPlay';
 import ui from '../components/ui.module.css';
 import { VideoTile } from '../components/VideoTile';
+import { WriteLineSheet } from '../components/WriteLine';
 import { config } from '../content/load';
-import type {
-  Day,
-  InspirationDay,
-  ScriptureDay,
-  VerseCard as VerseCardData,
-} from '../content/schema';
+import type { Day, InspirationDay, ScriptureDay } from '../content/schema';
 import { todayKey } from '../lib/dates';
-import { addEntry, saveDayAnswer } from '../lib/journal';
-import { afterDay, countsAsDone, dayKeyFor, getDay, lastOpenableDay } from '../lib/phase1';
+import { saveDayAnswer } from '../lib/journal';
+import {
+  afterDay,
+  countsAsDone,
+  dayKeyFor,
+  daySteps,
+  dayStepTotal,
+  getDay,
+  lastOpenableDay,
+  type DayStep,
+} from '../lib/phase1';
+import { sceneForClip } from '../lib/videos';
 import { markDayDone } from '../lib/totals';
-import { useOnline } from '../lib/useAsync';
 import { useSettings } from '../lib/useSettings';
 
 export function DayPage() {
@@ -33,252 +40,272 @@ export function DayPage() {
   if (!day) return <Navigate to="/days" replace />;
   if (!settings) return null; // never flash a day that is still locked
   if (n > lastOpenableDay(settings, todayKey())) return <Navigate to="/days" replace />;
-  return day.type === 'inspiration' ? <Inspiration day={day} /> : <Scripture day={day} />;
-}
-
-function Header({ day, pill }: { day: Day; pill?: string }) {
-  const devotion = day.type === 'scripture' && day.devotion;
-  return (
-    <>
-      <div className={ui.topBar}>
-        <BackButton to="/" />
-        {pill && <span className={ui.pill}>{pill}</span>}
-      </div>
-      <p className={ui.kicker}>
-        {day.kicker}
-        {devotion ? ' · Devotion' : ''} · Day {day.day} · {day.minutes} min
-      </p>
-      <h1 className={ui.title}>{day.title}</h1>
-    </>
+  return day.type === 'inspiration' ? (
+    <Inspiration key={n} day={day} />
+  ) : (
+    <Scripture key={n} day={day} />
   );
 }
 
-/** The end of every day page: stone spotlight, then Today's play. */
-function DayEnd({ day }: { day: Day }) {
+/** Header, the current step, and Back · Next fixed at the bottom. */
+function DaySteps({ day, render }: { day: Day; render: (step: DayStep) => ReactNode }) {
+  const [params, setParams] = useSearchParams();
+  const steps = daySteps(day);
+  const asked = Math.trunc(Number(params.get('step'))) || 1;
+  const at = Math.min(Math.max(asked, 1), steps.length);
+  const step = steps[at - 1] ?? 'play';
+  const main = useRef<HTMLElement>(null);
+  const shown = useRef(at);
+  useEffect(() => {
+    if (shown.current === at) return;
+    shown.current = at;
+    document.documentElement.scrollTop = 0;
+    main.current?.querySelector('h1')?.focus({ preventScroll: true });
+  }, [at]);
+  const go = (to: number) => setParams({ step: String(to) }, { replace: true });
+  const devotion = day.type === 'scripture' && day.devotion;
+  return (
+    <main className={ui.page} ref={main}>
+      <StepHeader step={at} total={dayStepTotal(day)}>
+        {day.kicker}
+        {devotion ? ' · Devotion' : ''} · Day {day.day} · {day.minutes} min
+      </StepHeader>
+      {render(step)}
+      <div className={ui.footer}>
+        {at > 1 && (
+          <button type="button" className={`${ui.btn} ${ui.back}`} onClick={() => go(at - 1)}>
+            Back
+          </button>
+        )}
+        {at < steps.length ? (
+          <button type="button" className={ui.btnPrimary} onClick={() => go(at + 1)}>
+            Next
+          </button>
+        ) : (
+          <Link to={afterDay(day)} className={ui.btnPrimary}>
+            Next play
+          </Link>
+        )}
+      </div>
+    </main>
+  );
+}
+
+function Title({ children, prompt = false }: { children: ReactNode; prompt?: boolean }) {
+  return (
+    <h1 className={prompt ? ui.prompt : ui.title} tabIndex={-1}>
+      {children}
+    </h1>
+  );
+}
+
+/** The last day-page step: stone spotlight, then Today's play. */
+function PlayStep({ day }: { day: Day }) {
   return (
     <>
+      <Title>{config.copy.todaysPlayTitle}</Title>
       {day.stoneId && <StoneSpotlight stoneId={day.stoneId} />}
       <TodaysPlayCard day={day} />
     </>
   );
 }
 
+/** One line after a pick: no red, no score, nothing saved. */
+function feedback({ options, answer }: InspirationDay['question'], picked: string): string {
+  const text = options.find((o) => o.id === answer)?.text ?? '';
+  const line = picked === answer ? config.copy.questionYes : config.copy.questionOther;
+  return (line ?? '').replace('{answer}', text);
+}
+
 function Inspiration({ day }: { day: InspirationDay }) {
-  const online = useOnline();
   const [answer, setAnswer] = useState<string>();
   const [sheet, setSheet] = useState(false);
-  const pill = !day.clip?.reviewed ? 'Clip coming soon' : !online ? 'Needs internet' : undefined;
-  return (
-    <main className={ui.page}>
-      <Header day={day} pill={pill} />
-      <VideoTile clip={day.clip} title={day.clipTitle} />
-      <div>
-        <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 700 }}>
-          {day.clipTitle}
-        </p>
-        <p className={ui.muted} style={{ color: 'var(--muted-2)' }}>
-          {day.story}
-        </p>
-      </div>
-      <section className={ui.card} aria-label="Question">
-        <p className={ui.cardText} style={{ fontWeight: 600, fontSize: 15 }}>
-          {day.question.prompt}
-        </p>
-        {day.question.options.map((o) => (
-          <button
-            key={o.id}
-            type="button"
-            className={ui.option}
-            aria-pressed={answer === o.id}
-            onClick={() => setAnswer(o.id)}
-          >
-            {o.text}
-          </button>
-        ))}
-      </section>
-      <TruthCard sourceId={dayKeyFor(day.day)} {...day.truth} />
-      <DayEnd day={day} />
-      <div className={ui.btnRow}>
+  const steps: Partial<Record<DayStep, () => ReactNode>> = {
+    watch: () => (
+      <>
+        <Title>{day.title}</Title>
+        <VideoTile clip={day.clip} title={day.clipTitle} scene={sceneForClip(day.day)} />
+        <h2 className={ui.strong}>{day.clipTitle}</h2>
+        <p className={ui.cardText}>{day.story}</p>
+      </>
+    ),
+    question: () => (
+      <>
+        <p className={ui.kicker}>Question</p>
+        <Title prompt>{day.question.prompt}</Title>
+        <div className={ui.stack} role="group" aria-label={day.question.prompt}>
+          {day.question.options.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              className={ui.option}
+              aria-pressed={answer === o.id}
+              onClick={() => setAnswer(o.id)}
+            >
+              {o.text}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          {answer && (
+            <div className={ui.soft}>
+              <p className={ui.cardText}>{feedback(day.question, answer)}</p>
+            </div>
+          )}
+        </div>
+      </>
+    ),
+    truth: () => (
+      <>
+        <Title>Truth</Title>
+        <TruthCard sourceId={dayKeyFor(day.day)} {...day.truth} />
         <button type="button" className={ui.btn} onClick={() => setSheet(true)}>
           Write a line
         </button>
-        <Link to={afterDay(day)} className={ui.btnPrimary}>
-          Next play
-        </Link>
-      </div>
-      {sheet && <WriteLineSheet day={day} onClose={() => setSheet(false)} />}
-    </main>
-  );
-}
-
-function WriteLineSheet({ day, onClose }: { day: InspirationDay; onClose: () => void }) {
-  const [text, setText] = useState('');
-  const [saved, setSaved] = useState(false);
-  const save = async () => {
-    if (!text.trim()) return;
-    await addEntry({
-      dayKey: dayKeyFor(day.day),
-      date: todayKey(),
-      type: 'inspiration',
-      prompt: day.journalPrompt,
-      text: text.trim().slice(0, 2000),
-      lionBear: false,
-    });
-    setSaved(true);
+      </>
+    ),
+    play: () => <PlayStep day={day} />,
   };
   return (
-    <div className={ui.sheetBackdrop} onClick={onClose}>
-      <div
-        className={ui.sheet}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Write a line"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <label htmlFor="line" className={ui.cardText} style={{ fontWeight: 700 }}>
-          {day.journalPrompt}
-        </label>
-        <input
-          id="line"
-          className={ui.input}
-          value={text}
-          maxLength={2000}
-          autoFocus
-          onChange={(e) => {
-            setText(e.target.value);
-            setSaved(false);
-          }}
+    <>
+      <DaySteps day={day} render={(step) => steps[step]?.()} />
+      {sheet && (
+        <WriteLineSheet
+          dayKey={dayKeyFor(day.day)}
+          type="inspiration"
+          prompt={day.journalPrompt}
+          onClose={() => setSheet(false)}
         />
-        {saved && <p className={ui.saved}>{config.copy.journalPrivacy}</p>}
-        <div className={ui.btnRow}>
-          <button type="button" className={ui.btn} onClick={onClose}>
-            Close
-          </button>
-          <button type="button" className={ui.btnPrimary} onClick={() => void save()}>
-            Save
-          </button>
-        </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 }
 
 function Scripture({ day }: { day: ScriptureDay }) {
-  return (
-    <HearGodSpeak
-      header={<Header day={day} />}
-      sourceId={dayKeyFor(day.day)}
-      verseRef={day.verse.ref}
-      verseText={day.verse.text}
-      plainWords={day.plainWords}
-      prompt={day.prompt}
-      quickTaps={day.quickTaps}
-      journal={{ dayKey: dayKeyFor(day.day), type: 'scripture' }}
-      reading={day.reading}
-      truth={day.truth}
-      prayer={day.prayer}
-      end={<DayEnd day={day} />}
-      next={afterDay(day)}
-    />
-  );
-}
-
-/** The Hear God Speak template: Phase 1 scripture days and Season rest days (SPEC §7). */
-export function HearGodSpeak(p: {
-  header: ReactNode;
-  sourceId: string;
-  verseRef: string;
-  verseText: string;
-  plainWords?: string;
-  prompt: string;
-  quickTaps: readonly string[];
-  journal: { dayKey: string; type: 'scripture' | 'rest' };
-  /** Phase 1 only: devotion reading, second verse, prayer, then spotlight and Today's play. */
-  reading?: readonly string[];
-  truth?: VerseCardData;
-  prayer?: string;
-  end?: ReactNode;
-  next: string;
-}) {
-  const [choice, setChoice] = useState<string>();
-  const [text, setText] = useState('');
-  const [saved, setSaved] = useState(false);
-  const save = async () => {
-    if (!choice && !text.trim()) return;
-    await saveDayAnswer({
-      ...p.journal,
-      date: todayKey(),
-      prompt: p.prompt,
-      choice,
-      text: text.trim() ? text.trim().slice(0, 2000) : undefined,
-      lionBear: false,
-    });
-    setSaved(true);
-  };
-  return (
-    <main className={ui.page}>
-      {p.header}
-      <VerseCard sourceId={p.sourceId} verseRef={p.verseRef} text={p.verseText} />
-      {p.plainWords && (
-        <p className={ui.muted} style={{ fontSize: 15, color: 'var(--muted-2)' }}>
-          <b style={{ color: 'var(--ink)' }}>In plain words:</b> {p.plainWords}
-        </p>
-      )}
-      {p.reading && (
+  const answer = useAnswer({
+    dayKey: dayKeyFor(day.day),
+    type: 'scripture',
+    prompt: day.prompt,
+  });
+  const truth = day.truth && <TruthCard sourceId={`${dayKeyFor(day.day)}-truth`} {...day.truth} />;
+  const steps: Partial<Record<DayStep, () => ReactNode>> = {
+    verse: () => (
+      <>
+        <Title>{day.title}</Title>
+        <VerseCard sourceId={dayKeyFor(day.day)} verseRef={day.verse.ref} text={day.verse.text} />
+        <PlainWords text={day.plainWords} />
+      </>
+    ),
+    reading: () => (
+      <>
+        <Title>Read it slowly</Title>
         <section className={s.reading} aria-label="Read it slowly">
-          <h2 className={s.sectionLabel}>Read it slowly</h2>
-          {p.reading.map((r) => (
+          {day.reading?.map((r) => (
             <p key={r}>{r}</p>
           ))}
         </section>
-      )}
-      {p.truth && <TruthCard sourceId={`${p.sourceId}-truth`} {...p.truth} />}
-      <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 700 }}>
-        {p.prompt}
-      </p>
-      {p.quickTaps.map((t) => (
-        <button
-          key={t}
-          type="button"
-          className={ui.option}
-          aria-pressed={choice === t}
-          onClick={() => {
-            setChoice(choice === t ? undefined : t);
-            setSaved(false);
-          }}
-        >
-          {t}
-        </button>
-      ))}
-      <label htmlFor="own" className={ui.muted}>
-        Or say it in your own words
-      </label>
-      <input
-        id="own"
-        className={ui.input}
-        value={text}
-        maxLength={2000}
-        onChange={(e) => {
-          setText(e.target.value);
-          setSaved(false);
-        }}
-      />
-      {p.prayer && (
-        <section className={ui.card} aria-label="Pray">
-          <h2 className={s.sectionLabel}>Pray</h2>
-          <p className={s.prayer}>{p.prayer}</p>
-        </section>
-      )}
-      {p.end}
-      {saved && <p className={ui.saved}>{config.copy.journalPrivacy}</p>}
-      <div className={ui.btnRow}>
-        <button type="button" className={ui.btn} onClick={() => void save()}>
-          Save
-        </button>
-        <Link to={p.next} className={ui.btnPrimary}>
-          Next play
-        </Link>
+        {truth}
+      </>
+    ),
+    truth: () => (
+      <>
+        <Title>Truth</Title>
+        {truth}
+      </>
+    ),
+    answer: () => (
+      <>
+        <Title prompt>{day.prompt}</Title>
+        <AnswerFields quickTaps={day.quickTaps} answer={answer} />
+        {day.prayer && (
+          <section className={ui.soft} aria-label="Pray">
+            <h2 className={ui.cardLabel}>Pray</h2>
+            <p className={s.prayer}>{day.prayer}</p>
+          </section>
+        )}
+      </>
+    ),
+    play: () => <PlayStep day={day} />,
+  };
+  return <DaySteps day={day} render={(step) => steps[step]?.()} />;
+}
+
+export function PlainWords({ text }: { text: string }) {
+  return (
+    <p className={ui.cardText}>
+      <b>In plain words:</b> {text}
+    </p>
+  );
+}
+
+/** His answer to a Hear God Speak page: a quick tap, his own words, or both. */
+export function useAnswer(journal: { dayKey: string; type: 'scripture' | 'rest'; prompt: string }) {
+  const [choice, setChoice] = useState<string>();
+  const [text, setText] = useState('');
+  const [saved, setSaved] = useState(false);
+  return {
+    choice,
+    text,
+    saved,
+    choose: (t: string) => {
+      setChoice(choice === t ? undefined : t);
+      setSaved(false);
+    },
+    write: (t: string) => {
+      setText(t);
+      setSaved(false);
+    },
+    save: async () => {
+      if (!choice && !text.trim()) return;
+      await saveDayAnswer({
+        ...journal,
+        date: todayKey(),
+        choice,
+        text: text.trim() ? text.trim().slice(0, 2000) : undefined,
+        lionBear: false,
+      });
+      setSaved(true);
+    },
+  };
+}
+
+export function AnswerFields({
+  quickTaps,
+  answer,
+}: {
+  quickTaps: readonly string[];
+  answer: ReturnType<typeof useAnswer>;
+}) {
+  return (
+    <>
+      <div className={ui.stack} role="group" aria-label="Quick taps">
+        {quickTaps.map((t) => (
+          <button
+            key={t}
+            type="button"
+            className={ui.option}
+            aria-pressed={answer.choice === t}
+            onClick={() => answer.choose(t)}
+          >
+            {t}
+          </button>
+        ))}
       </div>
-    </main>
+      <label className={ui.field}>
+        <span className={ui.muted}>Or say it in your own words</span>
+        <input
+          className={ui.input}
+          value={answer.text}
+          maxLength={2000}
+          onChange={(e) => answer.write(e.target.value)}
+        />
+      </label>
+      <button type="button" className={ui.btn} onClick={() => void answer.save()}>
+        Save
+      </button>
+      <div aria-live="polite">
+        {answer.saved && <p className={ui.saved}>{config.copy.journalPrivacy}</p>}
+      </div>
+    </>
   );
 }

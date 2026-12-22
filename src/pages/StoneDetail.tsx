@@ -6,6 +6,7 @@ import { BackButton } from '../components/Chrome';
 import { AnchorRow, MyStoneBadge, StarButton, StoneIcon } from '../components/Stones';
 import ui from '../components/ui.module.css';
 import { stones } from '../content/load';
+import { sceneFor } from '../lib/scenes';
 import { getStone, getStonesState, viewOf } from '../lib/stones';
 import { useAsync } from '../lib/useAsync';
 
@@ -29,18 +30,14 @@ export function StoneDetail() {
       <h1 className={ui.title}>{stone?.name ?? mine?.name}</h1>
       {stone ? (
         <>
-          <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 600 }}>
-            {stone.line}
-          </p>
-          <TruthCard sourceId={`stone-${stone.id}`} {...stone.truth} />
-          <section className={ui.card} style={{ background: 'var(--surface)' }} aria-label="David">
-            <h2 className={ui.cardLabel} style={{ color: 'var(--primary-ink)' }}>
-              David
-            </h2>
+          <p className={ui.strong}>{stone.line}</p>
+          <TruthCard sourceId={`stone-${stone.id}`} {...stone.truth} scene={sceneFor('stones')} />
+          <section className={ui.soft} aria-label="David">
+            <h2 className={ui.cardLabel}>David</h2>
             <p className={ui.cardText}>{stone.david.text}</p>
             <p className={ui.refs}>{stone.david.ref}</p>
           </section>
-          <h2 className={ui.cardLabel}>Choose God's way</h2>
+          <h2 className={ui.heading}>Choose God's way</h2>
           {stone.anchors.map((a) => (
             <AnchorRow key={a.kind} anchor={a} />
           ))}

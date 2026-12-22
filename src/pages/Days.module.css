@@ -1,57 +1,65 @@
 .week {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  background: var(--np-surface-1);
+  border: 1px solid var(--np-border);
+  border-radius: var(--np-radius-lg);
+  box-shadow: var(--np-shadow-1);
+  overflow: hidden;
 }
-.weekTitle {
-  margin: 0;
-  font-size: 22px;
-  color: var(--ink);
+.banner {
+  border-radius: 0;
+  box-shadow: none;
 }
-.grid {
+.goal {
+  padding: 12px var(--np-space-4) 4px;
+}
+.num {
+  flex: none;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 1.5em;
+  border: 1px solid var(--np-border-strong);
+  background: var(--np-surface-2);
+  color: var(--np-text);
+  font-weight: 700;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
+  place-items: center;
 }
-.tile {
-  position: relative;
-  min-height: 52px;
-  border-radius: 12px;
-  background: var(--card);
-  border: 1px solid var(--line);
+.opened .num {
+  background: var(--np-accent-soft);
+  border-color: var(--np-accent);
+  color: var(--np-accent);
+}
+.today .num {
+  background: var(--np-accent);
+  border-color: var(--np-accent);
+  color: var(--np-on-accent);
+}
+.locked .num,
+.locked .title {
+  color: var(--np-text-2);
+}
+.title {
+  font-family: var(--np-font-display);
+  font-size: var(--np-size-title);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.meta,
+.legend {
+  margin: 0;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  color: var(--ink);
-  font-size: 10px;
+  gap: 4px 8px;
+  font-size: var(--np-size-footnote);
+  color: var(--np-text-2);
 }
-.tile b {
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1;
+.legend {
+  gap: 6px 18px;
 }
-.dot {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 8px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--sky-500);
-}
-.opened .dot {
-  background: var(--sky-300);
-}
-.opened {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
-}
-.today {
-  border: 2px solid var(--primary);
-}
-.locked {
-  opacity: 0.4;
+.meta span,
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }

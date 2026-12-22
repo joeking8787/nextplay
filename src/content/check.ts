@@ -54,7 +54,8 @@ function formatIssues(file: string, error: z.ZodError): string[] {
   return error.issues.map((i) => `${file}: ${i.path.join('.') || '(root)'}: ${i.message}`);
 }
 
-export function checkContent(raw: RawContent): CheckResult {
+/** `sceneFiles`: the file names in public/scenes. Left out, the scene file check is skipped. */
+export function checkContent(raw: RawContent, sceneFiles?: readonly string[]): CheckResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
@@ -62,6 +63,13 @@ export function checkContent(raw: RawContent): CheckResult {
     const result = schemas[key].safeParse(raw[key]);
     if (!result.success) errors.push(...formatIssues(`${key}.json`, result.error));
   }
+
+  const images = (raw.config as { scenes?: { images?: Record<string, { file?: string }> } })?.scenes
+    ?.images;
+  if (sceneFiles)
+    for (const [key, { file }] of Object.entries(images ?? {}))
+      if (!file || !sceneFiles.includes(file))
+        errors.push(`config.json: scene "${key}": public/scenes/${file} does not exist`);
 
   // The same reference must have the same text everywhere.
   const passages: { ref: string; text: string; where: string }[] = [];

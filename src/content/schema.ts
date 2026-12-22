@@ -17,6 +17,8 @@ export const Clip = z.strictObject({
   speaker: z.string(),
   startSeconds: z.number().int().min(0).default(0),
   endSeconds: z.number().int().positive().nullable().default(null),
+  /** Shown as the length badge. Leave out when it hasn't been checked: the badge hides. */
+  durationSeconds: z.number().int().positive().optional(),
   reviewed: z.boolean(),
   reviewNote: z.string().optional(),
 });
@@ -104,7 +106,17 @@ export const InspirationDay = z.strictObject({
   story: text.max(220),
   /** Shown in Videos when the day has no stone. */
   virtue: z.strictObject({ name: text.max(20), line: text.max(100) }).optional(),
-  question: z.strictObject({ prompt: text, options: z.array(Option).length(2) }),
+  question: z
+    .strictObject({
+      prompt: text,
+      options: z.array(Option).length(2),
+      /** The option the one line of feedback points to. No score, nothing saved. */
+      answer: text,
+    })
+    .refine((q) => q.options.some((o) => o.id === q.answer), {
+      message: 'answer must be the id of one of the options',
+      path: ['answer'],
+    }),
   truth: VerseCard,
   journalPrompt: text,
 });
@@ -327,6 +339,56 @@ export const PlayCard = z.strictObject({
   usedFor: z.array(routineKind),
 });
 
+export const SceneKey = z.enum([
+  'chosen',
+  'giants',
+  'getup',
+  'stones',
+  'court',
+  'lake',
+  'home',
+  'sea',
+  'road',
+  'forest',
+]);
+const SceneScreen = z.enum([
+  'today',
+  'truth',
+  'inspire',
+  'days',
+  'stones',
+  'drill',
+  'lockIn',
+  'battle',
+  'test',
+  'reflect',
+  'sos',
+  'huddle',
+  'rough',
+  'carRide',
+  'journal',
+]);
+const objectPosition = z.string().regex(/^\d{1,3}% \d{1,3}%$/);
+
+/** Local scene images (public/scenes) and where each is used. */
+export const Scenes = z.strictObject({
+  images: z.record(
+    SceneKey,
+    z.strictObject({
+      file: z.string().regex(/^[a-z]+\.webp$/),
+      alt: text,
+      position: objectPosition,
+    }),
+  ),
+  screens: z.record(SceneScreen, SceneKey),
+  weeks: z.record(
+    z.enum(['chosen', 'giants', 'getup', 'battle']),
+    z.strictObject({ banner: SceneKey, videos: z.array(SceneKey).min(1) }),
+  ),
+  /** Rotated through, so neighbouring video cards don't look the same. */
+  videoPositions: z.array(objectPosition).min(1),
+});
+
 export const Config = z.strictObject({
   appName: text,
   contentVersion: isoDate,
@@ -367,6 +429,7 @@ export const Config = z.strictObject({
   copy: z.record(z.string(), z.string()),
   playCards: z.array(PlayCard).min(1),
   playCardNote: z.string().optional(),
+  scenes: Scenes,
   scripture: z.strictObject({
     translation: BSB,
     translationName: z.literal('Berean Standard Bible'),
@@ -432,6 +495,7 @@ export const Moments = z.strictObject({
     howDidItGo: z.array(text).length(3),
     didIDoIt: z.array(text).length(3),
     targetLine: z.strictObject({ met: text, under: text, zero: text }),
+    lockedNote: z.string().includes('{time}'),
     breathPrayer: z.strictObject({ in: text, out: text }),
   }),
   sos: z.strictObject({
@@ -448,6 +512,12 @@ export const Moments = z.strictObject({
     talkButton: text,
     talkNote: text,
     okButton: text,
+    helpline: z.strictObject({
+      before: text,
+      label: text,
+      tel: z.string().regex(/^\d+$/),
+      after: text,
+    }),
   }),
   carRide: z.strictObject({
     firstWords: text,
@@ -458,6 +528,8 @@ export const Moments = z.strictObject({
   welcomeBack: z.strictObject({ title: text, body: text, footer: text }),
 });
 
+export type SceneKey = z.infer<typeof SceneKey>;
+export type SceneScreen = z.infer<typeof SceneScreen>;
 export type Clip = z.infer<typeof Clip>;
 export type Verse = z.infer<typeof Verse>;
 export type VerseCard = z.infer<typeof VerseCard>;

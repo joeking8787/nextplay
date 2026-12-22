@@ -1,32 +1,94 @@
-/* Sky Blue tokens. Source of truth: docs/DESIGN.md. Do not add colours here. */
+/* Next Play design tokens: permanent dark theme.
+   One source of truth for colour, type, spacing, radii and elevation.
+   Every colour pair used for text meets WCAG 2.2 AA (4.5:1); control edges meet 3:1. */
 :root {
-  --bg: #f0f8ff;
-  --surface: #e0f2fe;
-  --card: #ffffff;
-  --line: #bae6fd;
-  --sky-300: #7dd3fc;
-  --sky-500: #0ea5e9;
-  --primary: #0369a1;
-  --primary-ink: #075985;
-  --ink: #0c2a3f;
-  --muted: #475569;
-  --muted-2: #334155;
-  --sage: #3f8f78;
-  --celebrate: #f59e0b;
-  --night-bg: #0b1f33;
-  --night-card: #132c45;
-  --night-line: #24476a;
-  --night-text: #e6f4ff;
-  --night-muted: #a9c3d9;
-  --night-accent: #7dd3fc;
+  color-scheme: dark;
 
-  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Barlow Condensed', 'Inter', system-ui, sans-serif;
+  /* Surfaces, lowest to highest elevation */
+  --np-bg: #0a0f16; /* app background */
+  --np-surface-1: #111923; /* cards, tab bar */
+  --np-surface-2: #172230; /* rows, inputs and chips inside cards */
+  --np-surface-3: #1e2c3d; /* sheets, pressed state */
+  --np-night: #070b12; /* calm moments: Reset, Reset rep */
 
-  --radius-card: 20px;
-  --radius-button: 16px;
-  --radius-chip: 12px;
-  --radius-pill: 99px;
-  --pad-x: 20px;
-  --tap-min: 44px;
+  /* Borders */
+  --np-border: #26364a; /* dividers and card outlines (decorative) */
+  --np-border-strong: #56708c; /* control edges: inputs, chips, empty slots (3.45:1 on surface-1) */
+
+  /* Text */
+  --np-text: #eef4fa; /* 15.97:1 on surface-1 */
+  --np-text-2: #a8b8c9; /* 8.73:1 secondary */
+  --np-text-3: #8a9cb0; /* 6.29:1 tertiary, never below 12px */
+
+  /* Accent and states */
+  --np-accent: #5cc8ff; /* primary actions, selected, links (9.40:1 on surface-1) */
+  --np-accent-pressed: #38b2f0;
+  --np-on-accent: #04121d; /* text on accent (10.06:1) */
+  --np-accent-soft: #0f2d42; /* selected chip fill (accent text on it 7.57:1) */
+  --np-success: #5ed3a6; /* done, kept */
+  --np-warm: #ffb86b; /* milestones, Huddle warmth */
+
+  /* Image overlays: put text only on the solid part of the scrim */
+  --np-scrim: linear-gradient(
+    180deg,
+    rgba(7, 11, 18, 0) 20%,
+    rgba(7, 11, 18, 0.82) 52%,
+    rgba(7, 11, 18, 0.96) 70%
+  );
+  --np-scrim-strong: linear-gradient(
+    180deg,
+    rgba(7, 11, 18, 0.15) 0%,
+    rgba(7, 11, 18, 0.9) 60%,
+    rgba(7, 11, 18, 0.98) 100%
+  );
+  --np-image-text: #ffffff;
+  --np-image-text-2: #cfdce8;
+
+  /* Type */
+  --np-font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --np-font-ui: Inter, -apple-system, system-ui, sans-serif;
+  --np-font-scripture: 'Source Serif 4', Georgia, serif;
+  --np-size-display-xl: 2.375rem; /* 38px screen titles */
+  --np-size-display-l: 1.75rem; /* 28px card titles */
+  --np-size-title: 1.25rem; /* 20px section headings */
+  --np-size-headline: 1.0625rem; /* 17px row titles */
+  --np-size-body: 1rem; /* 16px body */
+  --np-size-callout: 0.9375rem; /* 15px secondary */
+  --np-size-footnote: 0.8125rem; /* 13px refs, meta */
+  --np-size-label: 0.75rem; /* 12px caps labels, the minimum */
+  --np-size-scripture: 1.375rem; /* 22px verse text */
+
+  /* Spacing (4px grid) */
+  --np-space-1: 4px;
+  --np-space-2: 8px;
+  --np-space-3: 12px;
+  --np-space-4: 16px;
+  --np-space-5: 20px;
+  --np-space-6: 24px;
+  --np-space-8: 32px;
+  --np-space-10: 40px;
+
+  /* Radii */
+  --np-radius-sm: 10px;
+  --np-radius-md: 14px;
+  --np-radius-lg: 20px;
+  --np-radius-xl: 28px;
+  --np-radius-pill: 999px;
+
+  /* Elevation */
+  --np-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+  --np-shadow-2: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* Sizes */
+  --np-tap: 44px; /* minimum touch target */
+  --np-button-h: 54px;
+  --np-video-ratio: 16 / 9;
+}
+html {
+  font: -apple-system-body;
+} /* lets Safari follow the iPhone text size setting */
+body {
+  background: var(--np-bg);
+  color: var(--np-text);
+  font-family: var(--np-font-ui);
 }

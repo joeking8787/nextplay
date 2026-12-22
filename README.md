@@ -14,7 +14,7 @@ This folder is everything Claude Code needs to build **NEXT PLAY**, a private, o
 | `SPEC.md` | Product spec: the three moments (Inspire, Lock in, Reflect), day types, phases, start-date logic, hard moments, UX flow, routes, page templates, Scripture rules |
 | `docs/ARCHITECTURE.md` | Tech stack, routing, the routine engine, storage, PWA, YouTube embedding, file tree |
 | `docs/DATA_SCHEMA.md` | Data model for content, settings, totals, routines and journal storage, plus the backup file format |
-| `docs/DESIGN.md` | Sky Blue design tokens and layout specs for the 21 mockup screens plus screens 22-25 (Five Stones) |
+| `docs/DESIGN.md` | Dark design tokens, scene map and layout specs for the 21 mockup screens plus screens 22-25 (Five Stones) |
 | `docs/STONES.md` | The Five Stones and Today's play: what they are, when they appear, why, and the data |
 | `docs/MILESTONES.md` | Build order with "done when" checklists, ready to turn into GitHub issues |
 | `docs/CONTENT_REVIEW.md` | What the parents check before launch (clips, verse choices, wording) |

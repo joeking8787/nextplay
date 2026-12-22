@@ -1,92 +1,33 @@
 .week {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--np-space-4);
 }
-.weekTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 26px;
-  line-height: 1;
-  color: var(--ink);
-}
-.row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-}
-button.row {
-  cursor: pointer;
-}
-.thumb {
-  position: relative;
-  flex: 0 0 128px;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-chip);
-  overflow: hidden;
-  background: var(--night-bg);
-  display: grid;
-  place-items: center;
-}
-.thumb::before {
-  content: '';
-  position: absolute;
-  width: 60%;
-  height: 90%;
-  bottom: -45%;
-  border: 2px solid var(--night-line);
-  border-radius: 50%;
-}
-.play {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--night-accent);
-  color: var(--night-bg);
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-}
-.heading {
-  flex: 1;
-  min-width: 0;
+.item {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
+  padding-bottom: 10px;
 }
-.name {
-  font-size: 16px;
-  line-height: 1.25;
-}
-.caption,
-.virtue {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted-2);
-}
-.virtue b {
-  color: var(--primary-ink);
+.playing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 .close {
-  scroll-margin-bottom: 110px; /* focus lands clear of the tab bar */
-  min-width: 64px;
-  min-height: var(--tap-min);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-chip);
-  background: var(--card);
-  color: var(--primary);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  scroll-margin-bottom: 180px; /* focus lands clear of the tab bar and Reset */
+}
+.filters {
+  flex-wrap: nowrap;
+  margin: 0 calc(-1 * var(--np-space-5));
+  padding: 4px var(--np-space-5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar {
+  display: none;
+}
+.filters > * {
+  flex: none;
 }

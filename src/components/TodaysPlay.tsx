@@ -9,24 +9,16 @@ import { todayKey } from '../lib/dates';
 import { addEntry, getThanks, saveThanks } from '../lib/journal';
 import { dayKeyFor, getDay } from '../lib/phase1';
 import { saveSetting } from '../lib/settings';
+import { Icon } from './Icon';
 import s from './stones.module.css';
 import ui from './ui.module.css';
 
 const copy = config.copy;
 
-function TargetIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="8.5" fill="none" stroke="var(--sky-500)" strokeWidth="2" />
-      <circle cx="10" cy="10" r="3.5" fill="var(--primary)" />
-    </svg>
-  );
-}
-
 export function DoItLine({ text }: { text: string }) {
   return (
     <p className={s.doIt}>
-      <TargetIcon />
+      <Icon name="basketball" size={24} />
       <span>{text}</span>
     </p>
   );
@@ -52,8 +44,8 @@ function ThankField({ dayKey }: { dayKey: string }) {
   }, [dayKey]);
   useEffect(() => save, [save]);
   return (
-    <label className={s.row}>
-      <span className={s.rowLabel}>{copy.thankLabel}</span>
+    <label className={ui.card}>
+      <span className={ui.cardLabel}>{copy.thankLabel}</span>
       <input
         className={ui.input}
         value={text}
@@ -72,17 +64,16 @@ function ThankField({ dayKey }: { dayKey: string }) {
 export function TodaysPlayCard({ day }: { day: Day }) {
   const { text, verseRef } = day.sayIt;
   return (
-    <section className={s.play} aria-label="Today's play">
-      <h2 className={ui.cardLabel}>{copy.todaysPlayTitle}</h2>
-      <div className={s.row}>
-        <p className={s.rowLabel}>{copy.sayItLabel}</p>
-        <p className={s.catch}>{copy.catchLine}</p>
-        <p className={s.say}>{verseRef ? `“${text}”` : text}</p>
+    <section className={s.list} aria-label="Today's play">
+      <div className={ui.card}>
+        <p className={ui.cardLabel}>{copy.sayItLabel}</p>
+        <p className={ui.muted}>{copy.catchLine}</p>
+        <p className={`${s.say} ${verseRef ? s.sayVerse : ''}`}>{verseRef ? `“${text}”` : text}</p>
         {verseRef && <p className={ui.refs}>{verseLabel(verseRef)}</p>}
       </div>
       <ThankField dayKey={dayKeyFor(day.day)} />
-      <div className={s.row}>
-        <p className={s.rowLabel}>{copy.doItLabel}</p>
+      <div className={ui.card}>
+        <p className={ui.cardLabel}>{copy.doItLabel}</p>
         <DoItLine text={day.doIt} />
       </div>
     </section>
@@ -118,10 +109,10 @@ export function YesterdayPlayCard({ n }: { n: number }) {
       </div>
       {!answer && (
         <div className={ui.btnRow}>
-          <button type="button" className={ui.option} onClick={() => void didIt()}>
+          <button type="button" className={ui.btn} onClick={() => void didIt()}>
             {copy.yesterdayPlayYes}
           </button>
-          <button type="button" className={ui.option} onClick={() => setAnswer('notYet')}>
+          <button type="button" className={ui.btn} onClick={() => setAnswer('notYet')}>
             {copy.yesterdayPlayNotYet}
           </button>
         </div>

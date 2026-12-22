@@ -94,6 +94,7 @@
         "line": "God loved me first, before I ever played a game."
       },
       "question": {
+        "answer": "b",
         "prompt": "When someone you care about is going through it, what does he say to do?",
         "options": [
           {
@@ -171,6 +172,7 @@
       "clipTitle": "Isaiah Thomas: the last pick",
       "story": "Isaiah Thomas was the very last pick of the 2011 NBA Draft. He became a two-time All-Star. A draft number is a label, not who you are.",
       "question": {
+        "answer": "b",
         "prompt": "People called Isaiah the last pick. What does God call you?",
         "options": [
           {
@@ -247,6 +249,7 @@
       "clipTitle": "Joe Mazzulla on what really matters",
       "story": "Asked by the press about basketball, Celtics coach Joe Mazzulla answers with perspective on what really matters. Thanks is a choice you can make on good days and bad ones.",
       "question": {
+        "answer": "b",
         "prompt": "What does being thankful do on a bad day?",
         "options": [
           {
@@ -324,6 +327,7 @@
       "clipTitle": "The truth about nerves",
       "story": "A short talk on performance anxiety in sport. Nerves before a big moment are normal. What matters is what you hold on to when they come.",
       "question": {
+        "answer": "b",
         "prompt": "When nerves hit before a big moment, what holds you steady?",
         "options": [
           {
@@ -400,6 +404,7 @@
       "clipTitle": "Michael Jordan: failure",
       "story": "In a famous ad, Michael Jordan says: \"I've missed more than 9000 shots in my career... I've failed over and over and over again in my life. And that is why I succeed.\"",
       "question": {
+        "answer": "b",
         "prompt": "What did Jordan say all those misses led to?",
         "options": [
           {
@@ -476,6 +481,7 @@
       "clipTitle": "Jeremy Lin: making peace",
       "story": "Jeremy Lin shares how he handled a conflict with a teammate. He didn't let it fester. He went to him and made peace, the way Jesus asks us to.",
       "question": {
+        "answer": "b",
         "prompt": "When something goes wrong with a teammate, what takes more courage?",
         "options": [
           {
@@ -630,6 +636,7 @@
       "clipTitle": "Why Curry smiled after missing two free throws",
       "story": "Game 7. Two misses in a row. He smiled on purpose, then kept shooting and finished with 50.",
       "question": {
+        "answer": "b",
         "prompt": "After the miss, what did he do next?",
         "options": [
           {
@@ -707,6 +714,7 @@
       "clipTitle": "Jeremy Lin: the bad game",
       "story": "Undrafted and cut more than once, Jeremy Lin packed his bags after a bad game and told his agent, \"just tell them to cut me.\" He kept going, and his biggest chance was still ahead.",
       "question": {
+        "answer": "b",
         "prompt": "After the worst game, what made the difference?",
         "options": [
           {
@@ -862,6 +870,7 @@
       "clipTitle": "Novak Djokovic: mental strength",
       "story": "Tennis great Novak Djokovic shares his biggest lesson about mental strength: you'll feel frustration, but you can bring your mind back to the present, fast.",
       "question": {
+        "answer": "b",
         "prompt": "After a mistake, where does he say to bring your mind?",
         "options": [
           {
@@ -939,6 +948,7 @@
       "clipTitle": "Steph Curry on Philippians 4:13",
       "story": "Steph tells Stephen Colbert how Philippians 4:13 first meant something to him in college, and why he still writes it on his shoes.",
       "question": {
+        "answer": "b",
         "prompt": "\"I can do all things\" means…",
         "options": [
           {
@@ -1087,6 +1097,7 @@
       "clipTitle": "Chris Pratt: nobody is perfect",
       "story": "In a speech to young people, actor Chris Pratt says nobody is perfect. You're imperfect and always will be, and God's grace is a gift for people exactly like that.",
       "question": {
+        "answer": "b",
         "prompt": "What does God give imperfect people?",
         "options": [
           {

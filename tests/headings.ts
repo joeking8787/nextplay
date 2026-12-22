@@ -9,7 +9,7 @@ const built: Record<string, string> = {
   '/journal/stones': 'PICK YOUR DRAFT STONES',
   '/day/:n/reset': 'Ball · Blow · Next',
   '/day/:n/done': "TODAY'S REP DONE",
-  '/days': 'Days',
+  '/days': phase1.name,
   '/videos': 'Videos',
   '/journal': 'Journal',
   '/sos': 'Reset',
