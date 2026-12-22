@@ -63,7 +63,7 @@ Date and week ("Thursday 18 Feb · Week 3: Stones"), greeting with his chosen na
 | 1 | Top bar | Back button (44 px circle, white) left. Right: pill `Needs internet` (`--surface`/`--primary-ink`, 12 px 600), only when offline or the clip isn't reviewed ("Clip coming soon") |
 | 2 | Kicker | `INSPIRED BY OTHERS · DAY 19 · 3 MIN` 13 px, 600, letter-spacing .08em, uppercase, `--muted` |
 | 3 | Title | Barlow Condensed 40 px, line-height 1, `--ink` |
-| 4 | Video tile | 16:9, radius 22, `--night-bg` with two faint court-line shapes (`#16385A`), centred 64 px `--night-accent` play circle with a 10 px glow ring; bottom-left label `YouTube · tap to play` |
+| 4 | Video tile | YouTube thumbnail filling the tile; 16:9 (Shorts: 9:16, up to 280 px wide, centred), radius 22, `--night-bg` with two faint court-line shapes (`#16385A`), centred 64 px `--night-accent` play circle with a 10 px glow ring; bottom-left label `YouTube · tap to play` on a `--night-bg` pill |
 | 5 | Clip title + story | Title 17 px 700; story 14 px/1.45 `--muted-2` |
 | 6 | Question card | White card, radius 18: prompt 15 px 600; two option buttons (44 px, radius 12); selected = 2 px `--primary` border on `--surface` |
 | 7 | Truth card | See Shared components: our line, BSB excerpt, `ref · BSB`, Keep card |

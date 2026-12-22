@@ -78,6 +78,7 @@ export const Clip = z.object({
   youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
   sourceTitle: z.string(),          // the video's title on YouTube, for parent review
   speaker: z.string(),
+  format: z.enum(['wide', 'short']).default('wide'), // 'short' = 9:16 YouTube Short
   startSeconds: z.number().int().min(0).default(0),
   endSeconds: z.number().int().positive().nullable().default(null),
   reviewed: z.boolean(),            // only true clips are embedded

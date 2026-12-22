@@ -17,6 +17,7 @@ const clip = (reviewed: boolean): Clip => ({
   youtubeId: 'abcdefghijk',
   sourceTitle: 't',
   speaker: 's',
+  format: 'wide',
   startSeconds: 0,
   endSeconds: null,
   reviewed,
@@ -49,6 +50,16 @@ describe('VideoTile', () => {
     const { container } = render(<VideoTile clip={clip(false)} title="x" />);
     expect(screen.getByText('Clip coming soon.')).toBeInTheDocument();
     expect(container.querySelector('iframe')).toBeNull();
+    expect(container.querySelector('img')).toBeNull();
+  });
+
+  it('shows the thumbnail first, and the court graphic if it fails to load', () => {
+    const { container } = render(<VideoTile clip={clip(true)} title="x" />);
+    const img = container.querySelector('img');
+    expect(img?.getAttribute('src')).toBe('https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg');
+    if (img) fireEvent.error(img);
+    expect(container.querySelector('img')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Play x' })).toBeInTheDocument();
   });
 
   it('loads youtube-nocookie only after a tap on a reviewed clip', () => {

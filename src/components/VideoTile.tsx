@@ -3,13 +3,15 @@ import { useState } from 'react';
 import { config } from '../content/load';
 import type { Clip } from '../content/schema';
 import { useOnline } from '../lib/useAsync';
-import { embedUrl } from '../lib/video';
+import { embedUrl, thumbnailUrl } from '../lib/video';
 import ui from './ui.module.css';
 
-/** Click-to-load facade: no third-party request until he taps play. */
+/** YouTube thumbnail first; the player opens in the same tile when he taps play. */
 export function VideoTile({ clip, title }: { clip: Clip; title: string }) {
   const online = useOnline();
   const [playing, setPlaying] = useState(false);
+  const [thumbFailed, setThumbFailed] = useState(false);
+  const tile = clip.format === 'short' ? `${ui.video} ${ui.videoShort}` : ui.video;
   const playable = clip.reviewed || !config.video.onlyReviewed;
 
   if (!playable || !online) {
@@ -23,7 +25,7 @@ export function VideoTile({ clip, title }: { clip: Clip; title: string }) {
   }
   if (playing) {
     return (
-      <div className={ui.video}>
+      <div className={tile}>
         <iframe
           src={embedUrl(clip)}
           title={title}
@@ -37,10 +39,19 @@ export function VideoTile({ clip, title }: { clip: Clip; title: string }) {
   return (
     <button
       type="button"
-      className={ui.video}
+      className={tile}
       onClick={() => setPlaying(true)}
       aria-label={`Play ${title}`}
     >
+      {!thumbFailed && (
+        <img
+          src={thumbnailUrl(clip)}
+          alt=""
+          className={ui.thumb}
+          referrerPolicy="no-referrer"
+          onError={() => setThumbFailed(true)}
+        />
+      )}
       <span className={ui.play} aria-hidden="true">
         ▶
       </span>

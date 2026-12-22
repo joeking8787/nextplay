@@ -126,19 +126,19 @@ All four totals (SPEC §1, Totals) are written only through `src/lib/totals.ts`,
 
 ## YouTube: privacy-enhanced, click-to-load
 
-`VideoTile` renders the designed tile with no network request. On tap:
+`VideoTile` shows the clip's YouTube thumbnail (`https://i.ytimg.com/vi/{youtubeId}/hqdefault.jpg`, no referrer) as soon as the page opens. If it can't load, the court graphic shows instead. Clips with `format: "short"` use a 9:16 tile. On tap:
 1. If `!navigator.onLine` → show "You're offline. The story still counts; watch it later."
 2. Else replace the tile with an `<iframe>`:
    `https://www.youtube-nocookie.com/embed/{youtubeId}?start={startSeconds}&end={endSeconds}&rel=0&modestbranding=1&playsinline=1&autoplay=1`
    with `title`, `allow="autoplay; encrypted-media; picture-in-picture"`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"`.
 3. Clips with `reviewed: false` never load; show the story text and "Clip coming soon".
 
-Do not fetch YouTube thumbnails (keeps the "no request before tap" rule).
+Thumbnails may load before a tap (parents' decision, December 2026). Never fetch one for an unreviewed clip.
 
 ## Content Security Policy (meta tag in `index.html`)
 
 ```
-default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline';
+default-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; style-src 'self' 'unsafe-inline';
 font-src 'self'; script-src 'self'; connect-src 'self';
 frame-src https://www.youtube-nocookie.com; media-src 'self' blob:;
 ```

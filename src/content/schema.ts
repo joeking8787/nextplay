@@ -15,6 +15,7 @@ export const Clip = z.strictObject({
   youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
   sourceTitle: z.string(),
   speaker: z.string(),
+  format: z.enum(['wide', 'short']).default('wide'),
   startSeconds: z.number().int().min(0).default(0),
   endSeconds: z.number().int().positive().nullable().default(null),
   reviewed: z.boolean(),

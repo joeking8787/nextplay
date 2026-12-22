@@ -46,7 +46,7 @@ function Inspiration({ day }: { day: InspirationDay }) {
   return (
     <main className={ui.page}>
       <Header day={day} pill={pill} />
-      <VideoTile clip={day.clip} title={day.clipTitle} />
+      <VideoTile key={day.clip.youtubeId} clip={day.clip} title={day.clipTitle} />
       <div>
         <p className={ui.cardText} style={{ fontSize: 17, fontWeight: 700 }}>
           {day.clipTitle}

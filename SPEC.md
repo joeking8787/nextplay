@@ -299,7 +299,7 @@ All Inspire day pages follow the **SMILE AT THE GIANT** mockup: same order, tone
 1. Top bar: back button · "Needs internet" pill (only shown when offline or when the clip is not yet reviewed, as "Clip coming soon")
 2. Kicker: `Inspired by Others · Day 5 · 3 min`
 3. Title (condensed caps): e.g. `SMILE AT THE GIANT`
-4. Video tile (16:9, dark court graphic, play button, "YouTube · tap to play"). Tap loads the privacy-enhanced player in place
+4. Video tile (YouTube thumbnail, or a dark court graphic if it can't load; 16:9, or 9:16 for Shorts; play button, "YouTube · tap to play"). Tap loads the privacy-enhanced player in place
 5. Clip title (bold) + one or two sentence story
 6. Question card: "After the miss, what did he do next?" with two tap answers
 7. Truth card (blue): a "Chosen" line, a short BSB excerpt of the verse in italics, and the reference with `· BSB`, with **Keep card**

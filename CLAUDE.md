@@ -11,7 +11,7 @@ Read `SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/DESIGN.md` 
 5. Faith is never tracked or scored: no verse streaks, no devotion counts, no "days in the Word".
 6. Private by default: there is no parent view of journal entries, moods, Reflect answers or whether a routine was done. Parents only change settings and see the car-ride card.
 7. No personal data in the repo, issues or PRs: no real names, journal text or health details. User data lives only in IndexedDB on the device.
-8. No analytics, ads, trackers or third-party scripts. The only third-party request allowed is the YouTube privacy-enhanced player (`https://www.youtube-nocookie.com/embed/...`), created **only after the user taps play**, and only for clips with `"reviewed": true`.
+8. No analytics, ads, trackers or third-party scripts. The only third-party requests allowed are YouTube thumbnails (`https://i.ytimg.com/vi/...`) and the YouTube privacy-enhanced player (`https://www.youtube-nocookie.com/embed/...`), and only for clips with `"reviewed": true`. Both may load before a tap (parents' decision, December 2026); the current design shows the thumbnail first and opens the player when he taps play.
 9. Offline-first: every screen except video playback works in Airplane mode.
 10. No single session over 10 minutes. **Reset now** opens the SOS screen in under 2 seconds from Today or Stones and asks nothing.
 11. **SOS resets are never logged or counted**: they don't touch Resets, Giants faced, the journal or any record that SOS was opened.

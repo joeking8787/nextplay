@@ -4,7 +4,7 @@ Claude Code builds the app; the parents own the content. Complete this checklist
 
 ## 1. Preview every clip (14)
 
-Each clip was found by its YouTube title only and has `"reviewed": false`, so the app will not embed it yet. For each one:
+Days 3, 7 and 25 are new Shorts found by title only. They have `"reviewed": false`, so the app will not embed them yet. The other 11 are marked reviewed. For each unreviewed clip:
 
 - [ ] Watch the whole video. Check language, music, ads in the content, and that it matches the day's story text.
 - [ ] Pick the best 1–3 minutes and set `startSeconds` / `endSeconds` (long talks are flagged with a `reviewNote`).
@@ -14,9 +14,9 @@ Each clip was found by its YouTube title only and has `"reviewed": false`, so th
 | Day | Speaker | YouTube title | Watch link |
 | --- | --- | --- | --- |
 | 1 | Jeremy Lin | [HD] Jeremy Lin - Identity | https://www.youtube.com/watch?v=2WDK6NCsxzo |
-| 3 | Stephen Curry | Stephen Curry Shares When He First Accepted Jesus Christ | https://www.youtube.com/watch?v=b53MPiPj73I |
+| 3 | Stephen Curry | Stephen Curry on Faith 🙏 \| “I Can Do All Things” | https://www.youtube.com/shorts/DoLDQ3WMMBY |
 | 5 | Patty Mills | Aussie Basketball Star Patty Mills as a Teen | https://www.youtube.com/watch?v=XjCD0R7Fv-c |
-| 7 | Stephen Curry | Testimony: Stories of Active Faith: Stephen Curry | https://www.youtube.com/watch?v=Vj40dzeVHdk |
+| 7 | Stephen Curry | Even Steph Curry Has Bad Days | https://www.youtube.com/shorts/ezEKYDzbwz4 |
 | 9 | Muggsy Bogues | How Muggsy Bogues Dominated the NBA at 5'3" | https://www.youtube.com/watch?v=d9e0qGoJAfQ |
 | 11 | Isaiah Thomas | Isaiah Thomas Knows What it's like being the last pick in the NBA Draft | https://www.youtube.com/watch?v=Ay8KK-d-u38 |
 | 13 | Muggsy Bogues | Muggsy Bogues - NBA on NBC Feature Story (1993) | https://www.youtube.com/watch?v=PDmMHqSG6Ts |
@@ -24,8 +24,8 @@ Each clip was found by its YouTube title only and has `"reviewed": false`, so th
 | 17 | Patty Mills | Teenage Patty Mills on Trans World Sport | https://www.youtube.com/watch?v=cvq49YUjP5M |
 | 19 | Stephen Curry | Why Curry Smiled After Missing Two Free Throws | https://www.youtube.com/watch?v=zaJ2j8KIqwM |
 | 21 | Muggsy Bogues | How Muggsy Bogues Survived Baltimore, Beat the Odds, and Made the NBA | https://www.youtube.com/watch?v=BZ0w_2_NS0U |
-| 23 | Stephen Curry | The Verse on Steph Curry's Shoes Changed His Entire Career | https://www.youtube.com/watch?v=QIZ_HhMMKns |
-| 25 | Jeremy Lin | 林書豪 Jeremy Lin Testimony at Brooklyn Tabernacle | https://www.youtube.com/watch?v=C32rNVvQe3M |
+| 23 | Stephen Curry | Stephen Curry Speaks About His Faith in Christ! ✝️ | https://www.youtube.com/shorts/tCc1_tDcRNc |
+| 25 | Steve Novak | Steve Novak Reveals How Close Jeremy Lin Came to Being Cut Before Linsanity | https://www.youtube.com/shorts/Jm_OBMUnd0k |
 | 27 | Stephen Curry & Sydney McLaughlin | Testimony Stephen Curry & Sydney Mclaughlin Faith in Jesus Christ | https://www.youtube.com/watch?v=fzdr7geblis |
 
 Some videos may be removed or have embedding turned off by their owners. If a clip won't play in the app, swap it.
