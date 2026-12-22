@@ -376,6 +376,7 @@
 }
 .video iframe {
   position: absolute;
+  z-index: 1; /* above the court lines, so they never cover the player or its taps */
   inset: 0;
   width: 100%;
   height: 100%;
