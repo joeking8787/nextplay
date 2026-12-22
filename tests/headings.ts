@@ -4,6 +4,7 @@ import phase1 from '../content/phase1.json' with { type: 'json' };
 import phase2 from '../content/phase2.json' with { type: 'json' };
 
 const built: Record<string, string> = {
+  '/install': moments.install.title,
   '/welcome': moments.welcome.title,
   '/day/:n': phase1.days[0]?.title ?? '',
   '/day/:n/stones': 'YOUR FIVE STONES',

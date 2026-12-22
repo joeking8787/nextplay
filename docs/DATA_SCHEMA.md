@@ -69,7 +69,7 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
 
 ### `content/moments.json`
 
-`chosenLines[]`, `controllables[]`, `lockIn` (`practice` / `game` / `test` step lists, `target` range, `imagery` scenes, `battleCard`), `reflect` (choices, target lines, breath prayer), `sos`, `roughDay` (feelings, `truthCards[]`, `helpline`), `carRide`, `welcomeBack`, `welcome` (first-launch copy: purpose, Chosen line, four `routine` steps, reset, privacy).
+`chosenLines[]`, `controllables[]`, `lockIn` (`practice` / `game` / `test` step lists, `target` range, `imagery` scenes, `battleCard`), `reflect` (choices, target lines, breath prayer), `sos`, `roughDay` (feelings, `truthCards[]`, `helpline`), `carRide`, `welcomeBack`, `install` (Home Screen steps per platform), `welcome` (first-launch copy: purpose, Chosen line, four `routine` steps, reset, privacy).
 
 ### Zod schema (`src/content/schema.ts`)
 
@@ -222,7 +222,7 @@ export const Stones = z.object({
 // Phase 1 superRefine also checks: every stoneId exists in stones.json; stoneMoment is 'intro' on Day 1, 'pick' on 7,
 // 'check' on 14 and 21, 'season' on 24, 'carry' on 28, and null elsewhere.
 
-// Moments: write schemas for chosenLines, controllables, lockIn, reflect, sos, roughDay (truthCards: VerseCard[]), carRide, welcomeBack, welcome
+// Moments: write schemas for chosenLines, controllables, lockIn, reflect, sos, roughDay (truthCards: VerseCard[]), carRide, welcomeBack, welcome, install
 // to match content/moments.json exactly.
 ```
 
@@ -258,6 +258,7 @@ db.version(2).stores({
 | `athleteName` | string | chosen by the athlete; stays on device |
 | `inspireTime` | string | `"6:45 am"`, only shown in the Shortcuts guide |
 | `parentPinHash` | string | `sha256(salt + pin)` |
+| `installAsked` | boolean | he answered the Home Screen prompt once (either way), so it isn't shown again |
 | `onboarded` | boolean | `true` |
 | `lastOpenedDate` | ISO date | used for "Welcome back" |
 | `welcomeBackShownFor` | ISO date | so it shows once per return |

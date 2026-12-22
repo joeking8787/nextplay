@@ -6,9 +6,10 @@ import { Field } from '../components/Form';
 import { Hero, Row } from '../components/Scene';
 import { ScheduleFields } from '../components/ScheduleFields';
 import ui from '../components/ui.module.css';
-import { config } from '../content/load';
+import { config, moments } from '../content/load';
 import { exportData, importData, resetApp } from '../lib/backup';
 import { todayKey } from '../lib/dates';
+import { canInstall } from '../lib/install';
 import { hashPin, isPin } from '../lib/pin';
 import { sceneFor } from '../lib/scenes';
 import { loadSettings, saveSetting } from '../lib/settings';
@@ -109,6 +110,14 @@ export function Settings() {
               sub="One question for the family"
               to="/huddle"
             />
+            {canInstall() && (
+              <Row
+                scene={sceneFor('install')}
+                title={moments.install.rowTitle}
+                sub={moments.install.rowSub}
+                to="/install"
+              />
+            )}
           </div>
 
           <section className={ui.card} aria-label="Parent PIN">

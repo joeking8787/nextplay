@@ -17,6 +17,8 @@ export interface SettingsValues {
   athleteName: string;
   inspireTime: string;
   parentPinHash: string;
+  /** He answered the Home Screen prompt once, either way: don't ask again. */
+  installAsked: boolean;
   onboarded: boolean;
   lastOpenedDate: DateKey;
   welcomeBackShownFor: DateKey;

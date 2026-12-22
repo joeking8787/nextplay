@@ -256,6 +256,7 @@ Reached from Reflect ("Rough one"), from SOS ("Still rough") and from a small "R
 ## 6. UX flow
 
 ```
+First launch in a phone browser → Install (Home Screen steps; Not now → never asked again)
 First launch → Welcome (what this is, private by default)
             → Parent setup (PIN, start date, training days, game day)  [can be skipped; defaults apply]
             → Athlete setup (pick a name for himself in the app, reminder time note)
@@ -301,6 +302,7 @@ Hash-based (see ARCHITECTURE).
 
 | Route | Screen |
 | --- | --- |
+| `#/install` | Put it on your Home Screen (before setup, phone browsers only) |
 | `#/welcome` | Welcome |
 | `#/setup/parent` | Parent setup |
 | `#/setup/athlete` | Athlete setup |

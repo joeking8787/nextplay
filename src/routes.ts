@@ -5,6 +5,7 @@ export interface RouteStub {
 }
 
 export const routeStubs: readonly RouteStub[] = [
+  { path: '/install', screen: 'Install' },
   { path: '/welcome', screen: 'Welcome' },
   { path: '/setup/parent', screen: 'Parent setup' },
   { path: '/setup/athlete', screen: 'Athlete setup' },

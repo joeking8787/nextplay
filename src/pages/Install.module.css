@@ -1,0 +1,44 @@
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-6);
+}
+.step {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-4);
+}
+.step::before {
+  content: counter(step);
+  flex: none;
+  align-self: flex-start;
+  min-width: 0.7em;
+  font-family: var(--np-font-display);
+  font-size: var(--np-size-display-xl);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--np-accent);
+}
+/* What to look for in the browser: drawn like the button itself */
+.look {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--np-radius-md);
+  background: var(--np-surface-2);
+  color: var(--np-text);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+}
+.actions > * {
+  flex: none;
+}

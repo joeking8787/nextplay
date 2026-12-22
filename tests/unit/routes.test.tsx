@@ -27,6 +27,7 @@ const samplePath = (path: string) =>
 describe('routes', () => {
   it('stubs every route in SPEC §6', () => {
     expect(routeStubs.map((r) => r.path)).toEqual([
+      '/install',
       '/welcome',
       '/setup/parent',
       '/setup/athlete',

@@ -12,6 +12,7 @@ import { config, moments, phase1, phase2, stones } from '../content/load';
 import { buildToday, type MomentCard, type TodayInput } from '../engine/today';
 import { db, type RoutineRow } from '../lib/db';
 import { todayKey } from '../lib/dates';
+import { shouldOfferInstall } from '../lib/install';
 import { chosenLineFor, dayKeyFor, getDay, shouldShowWelcomeBack } from '../lib/phase1';
 import { loadSettings, saveSetting, type Settings } from '../lib/settings';
 import { todaysLockIn } from '../lib/routines';
@@ -250,7 +251,8 @@ export function Today() {
   const [state] = useAsync(() => loadToday(date));
   const [extras] = useAsync(() => loadExtras(date));
   const [dismissed, setDismissed] = useState(false);
-  if (state && !state.settings.onboarded) return <Navigate to="/welcome" replace />;
+  if (state && !state.settings.onboarded)
+    return <Navigate to={shouldOfferInstall(state.settings) ? '/install' : '/welcome'} replace />;
 
   return (
     <>
@@ -336,6 +338,16 @@ function TodayBody({
         {cards.filter((c) => c.type !== 'yesterdayPlay').map(moment)}
       </section>
       {rows.length > 0 && <div className={ui.group}>{rows.map(moment)}</div>}
+      {shouldOfferInstall(settings) && (
+        <div className={ui.group}>
+          <Row
+            scene={sceneFor('install')}
+            title={moments.install.rowTitle}
+            sub={moments.install.rowSub}
+            to="/install"
+          />
+        </div>
+      )}
       <div className={ui.totals} aria-label="Totals">
         {!inSeason && (
           <div className={ui.total}>

@@ -97,6 +97,9 @@ Every other screen (Welcome, setup, Welcome back, Done, Stone screens, Play card
 
 ## The 21 screens
 
+### 0. Install (`#/install`)
+Opens by itself before Welcome when the app is first opened in a phone browser, never from the Home Screen icon or on a computer. It comes before setup because an iPhone Home Screen app has its own storage: anything set up in Safari would be left behind. `road` hero, "Put Next Play on your Home Screen". **Android with an install prompt:** one button, "Add to Home Screen", opens the phone's own dialog. **iPhone, and Android without a prompt:** numbered steps with the button to look for. **Inside another app (Instagram etc.):** "Copy link" to open in a real browser. If he already uses the app in Safari, a card explains Export and Import first. "Not now" is final: it isn't offered again on its own, but Settings keeps a row for it. Someone who set up before this screen existed sees one row on Today until they answer. All copy is `install` in `content/moments.json`.
+
 ### 1. Welcome (`#/welcome`)
 First launch only (and after a reset of the app). `summit` hero, title "Welcome to Next Play", line "A few minutes a day to face giants: on court, at school, anywhere." Then the Chosen line, before any routine. "How a day goes" is a line down the page through his day: Inspire (morning) → Lock in (before) → **You play** (a break in the line, marked with a ball: phone away) → Reflect (after). A card shows the one reset, "Ball it up · Blow it out · Next", and how to do it. Last, the privacy line. Primary "Get started" stays at the bottom of the screen. All copy is `welcome` in `content/moments.json`.
 

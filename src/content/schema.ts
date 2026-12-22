@@ -369,6 +369,7 @@ const SceneScreen = z.enum([
   'rough',
   'carRide',
   'journal',
+  'install',
   'welcome',
   'parentSetup',
   'athleteSetup',
@@ -474,6 +475,17 @@ const LockInKind = z.strictObject({
   controllables: z.array(text).optional(),
 });
 
+const InstallSteps = z
+  .array(
+    z.strictObject({
+      title: text,
+      line: text,
+      /** The button to look for in the browser. */
+      icon: z.enum(['share', 'addToHome', 'more']).optional(),
+    }),
+  )
+  .min(1);
+
 export const Moments = z.strictObject({
   translation: BSB,
   chosenLines: z
@@ -538,6 +550,27 @@ export const Moments = z.strictObject({
     privacyFooter: text,
   }),
   welcomeBack: z.strictObject({ title: text, body: text, footer: text }),
+  install: z.strictObject({
+    title: text,
+    line: text,
+    steps: z.strictObject({
+      ios: InstallSteps,
+      android: InstallSteps,
+      inApp: InstallSteps,
+      desktop: InstallSteps,
+    }),
+    backupTitle: text,
+    backupLine: text,
+    add: text,
+    notNow: text,
+    addedTitle: text,
+    addedLine: text,
+    stay: text,
+    copyLink: text,
+    copied: text,
+    rowTitle: text,
+    rowSub: text,
+  }),
   welcome: z.strictObject({
     title: text,
     purpose: text,

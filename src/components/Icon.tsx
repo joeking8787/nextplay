@@ -68,6 +68,19 @@ const PATHS = {
       <ellipse cx="16.5" cy="8.5" rx="4.5" ry="3.5" />
     </>
   ),
+  share: (
+    <>
+      <path d="M12 15V3M8 7l4-4 4 4" />
+      <path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2" />
+    </>
+  ),
+  addToHome: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <path d="M12 8.5v7M8.5 12h7" />
+    </>
+  ),
+  more: <path d="M12 5h.01M12 12h.01M12 19h.01" strokeWidth="3.5" />,
   journal: (
     <>
       <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />

@@ -28,6 +28,7 @@ test('loads in Airplane mode after one visit', async ({ page, context, browserNa
   page.on('requestfailed', (r) => failed.push(r.url()));
   for (const hash of [
     '#/',
+    '#/install',
     '#/day/1',
     '#/day/1?step=3',
     '#/day/1/stones',

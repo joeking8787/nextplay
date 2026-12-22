@@ -6,6 +6,7 @@ import { headingFor } from '../headings';
 import { todayKey } from '../../src/lib/dates';
 
 const paths: [string, string][] = [
+  ['#/install', 'Install'],
   ['#/welcome', 'Welcome'],
   ['#/setup/parent', 'Parent setup'],
   ['#/setup/athlete', 'Athlete setup'],

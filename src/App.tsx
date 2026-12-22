@@ -7,6 +7,7 @@ import { DayPage } from './pages/DayPage';
 import { Done } from './pages/Done';
 import { Drill } from './pages/Drill';
 import { Huddle } from './pages/Huddle';
+import { Install } from './pages/Install';
 import { Journal } from './pages/Journal';
 import { LockIn } from './pages/LockIn';
 import { AthleteSetup, ParentSetup, Welcome } from './pages/Onboarding';
@@ -43,6 +44,7 @@ const built: Record<string, ReactElement> = {
   '/stones': <Stones />,
   '/stones/drill': <Drill />,
   '/stones/play/:id': <PlayCard />,
+  '/install': <Install />,
   '/welcome': <Welcome />,
   '/setup/parent': <ParentSetup />,
   '/setup/athlete': <AthleteSetup />,

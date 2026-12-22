@@ -272,5 +272,78 @@
     "resetLine": "Squeeze a fistful of shorts and breathe in twice through your nose. Let go and blow out slowly through your mouth. Eyes up. Say \"Next\".",
     "privacy": "Everything stays on this phone. Nobody else can see your journal, moods or answers. Not even your parents.",
     "button": "Get started"
+  },
+  "install": {
+    "title": "Put Next Play on your Home Screen",
+    "line": "It opens in one tap and works with no internet.",
+    "steps": {
+      "ios": [
+        {
+          "title": "Tap Share",
+          "line": "It's at the edge of the screen. Can't see it? Tap the three dots first.",
+          "icon": "share"
+        },
+        {
+          "title": "Tap Add to Home Screen",
+          "line": "Scroll down the list to find it.",
+          "icon": "addToHome"
+        },
+        {
+          "title": "Tap Add",
+          "line": "If you see Open as Web App, leave it on."
+        },
+        {
+          "title": "Open it from the new icon",
+          "line": "Everything you write gets saved there, so set it up there too."
+        }
+      ],
+      "android": [
+        {
+          "title": "Open the browser menu",
+          "line": "Look for three dots or three lines, at the top or bottom.",
+          "icon": "more"
+        },
+        {
+          "title": "Tap Add to Home screen",
+          "line": "It might say Install app instead.",
+          "icon": "addToHome"
+        },
+        {
+          "title": "Tap Install or Add",
+          "line": "Your phone asks once to make sure."
+        },
+        {
+          "title": "Open it from the new icon",
+          "line": "Close this tab and go from there."
+        }
+      ],
+      "inApp": [
+        {
+          "title": "Copy the link",
+          "line": "This page is open inside another app, which can't add it."
+        },
+        {
+          "title": "Paste it into your browser",
+          "line": "Use Safari on an iPhone, or Chrome on Android. The next steps show up there."
+        }
+      ],
+      "desktop": [
+        {
+          "title": "Open this page on your phone",
+          "line": "Next Play is made for a phone. The steps show up there."
+        }
+      ]
+    },
+    "backupTitle": "Already using it here?",
+    "backupLine": "The Home Screen app starts empty. First go to Settings, then Backup, and tap Export. Then open the new icon and Import that file in its Settings.",
+    "add": "Add to Home Screen",
+    "notNow": "Not now",
+    "addedTitle": "It's on its way",
+    "addedLine": "Look for the Next Play icon on your phone and open it from there.",
+    "stay": "Keep going here",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "rowTitle": "Put it on your Home Screen",
+    "rowSub": "Opens in one tap, works with no internet"
   }
 }
