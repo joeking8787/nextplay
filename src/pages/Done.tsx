@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
+import { DoItLine } from '../components/TodaysPlay';
 import ui from '../components/ui.module.css';
 import { config, phase1 } from '../content/load';
 import { buildToday } from '../engine/today';
 import { db } from '../lib/db';
 import { todayKey } from '../lib/dates';
-import { dayKeyFor, lastOpenableDay } from '../lib/phase1';
-import { getAppState } from '../lib/schedule';
-import { gatherStone, getTotals, type Totals } from '../lib/totals';
+import { countsAsDone, dayKeyFor, getDay } from '../lib/phase1';
+import { markDayDone, getTotals, type Totals } from '../lib/totals';
 import { useSettings } from '../lib/useSettings';
 
 const MILESTONES = new Set([7, 14, 21, 28]);
@@ -18,18 +18,15 @@ export function Done() {
   const settings = useSettings();
   const [totals, setTotals] = useState<Totals>();
   const [upNext, setUpNext] = useState(false);
+  const day = getDay(n);
+  const week = phase1.weeks.find((w) => w.week === day?.week);
 
   useEffect(() => {
     if (!settings) return;
     const today = todayKey();
     void (async () => {
-      // Gathering is idempotent; a Day 1 preview before the start gathers nothing.
-      if (
-        getAppState(settings, today).state !== 'before' &&
-        n >= 1 &&
-        n <= lastOpenableDay(settings, today)
-      )
-        await gatherStone(dayKeyFor(n));
+      // The day page already marks it; this is idempotent.
+      if (countsAsDone(settings, n, today)) await markDayDone(dayKeyFor(n));
       setTotals(await getTotals());
       const plan = buildToday({ settings, now: new Date() });
       const lockedIn = await db.routines
@@ -50,14 +47,36 @@ export function Done() {
         {MILESTONES.has(n) && (
           <circle cx="60" cy="50" r="46" fill="none" stroke="var(--celebrate)" strokeWidth="4" />
         )}
-        <ellipse cx="60" cy="52" rx="34" ry="26" fill="var(--sage)" />
-        <ellipse cx="50" cy="44" rx="10" ry="5" fill="#fff" opacity=".35" />
+        <circle cx="60" cy="50" r="34" fill="var(--sage)" />
+        <path
+          d="M45 51l11 11 20-23"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
       <h1 className={ui.title}>{config.copy.dayDoneTitle}</h1>
+      {day && (
+        <section
+          className={ui.card}
+          style={{ width: '100%', textAlign: 'left' }}
+          aria-label="Today's play"
+        >
+          <p className={ui.cardLabel}>{config.copy.todaysPlayTitle}</p>
+          <DoItLine text={day.doIt} />
+        </section>
+      )}
+      {week && (
+        <p className={ui.muted} style={{ fontSize: 13 }}>
+          {week.stonesGoal}
+        </p>
+      )}
       <div className={ui.totals} style={{ width: '100%' }} aria-label="Totals">
         <div className={ui.total}>
-          <b>{totals?.stonesGathered ?? 0}</b>
-          <span>Stones gathered</span>
+          <b>{totals?.daysDone ?? 0}</b>
+          <span>Days done</span>
         </div>
         <div className={ui.total}>
           <b>{totals?.giants ?? 0}</b>

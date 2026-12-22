@@ -2,7 +2,7 @@
 
 Two kinds of data:
 1. **Content** (in the repo, `content/*.json`): public, reviewed by the parents, bundled at build time.
-2. **User data** (IndexedDB on the device only): settings, totals, progress, routines, journal, kept cards and his own plays. Never committed, never sent anywhere.
+2. **User data** (IndexedDB on the device only): settings, totals, progress, routines, journal, kept cards, his own plays and his Five Stones. Never committed, never sent anywhere.
 
 ## 1. Content
 
@@ -54,7 +54,11 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
 
 ### `content/phase1.json`
 
-28 days. Odd days `inspiration`, even days `scripture`. See the Zod schema below.
+28 days. The day type comes from each entry, not from odd/even: 11 `inspiration` days (1, 3, 5, 7, 9, 11, 15, 17, 21, 23, 27) and 17 `scripture` days (every even day, plus the Bible devotions on 13, 19 and 25). Devotion days carry `devotion: true`, `reading` (2-4 paragraphs) and `prayer`. Every day has `stoneId` (spotlight stone or `null`), `stoneMoment` (`intro | pick | check | season | carry | null`), `sayIt` (`{ text, verseRef? }`) and `doIt` (one action, max 140 characters). `habit` holds the Catch · Swap · Thank · Next steps; `weeks[]` adds `david` and `stonesGoal`. See the Zod schema below.
+
+### `content/stones.json` (new, 22 Dec 2026)
+
+`maxStones` (5), `minStones` (1), `anchorKinds` (labels for `feelings | circumstances | failing | others`), `intro` (title, lines, `pointer`, `anchorCard`, `rockCard`, button), `moments` (`pick`, `check14`, `check21`, `season`, `carry`, `seasonCheck`, `lockIn`), `custom` (limits and hints for his own stones) and `stones[]` (12). See `docs/STONES.md`.
 
 ### `content/phase2.json` (Season mode, active in v1)
 
@@ -101,19 +105,30 @@ export const VerseCard = z.object({
 
 export const Option = z.object({ id: z.string(), text: z.string() });
 
+export const SayIt = z.object({
+  text: z.string().min(1).max(100),
+  verseRef: z.string().optional()   // set = Scripture: text must be an exact substring of that ref's BSB text (content:check)
+});
+
+const StoneId = z.enum(['brave','thankful','joyful','neverQuit','humble','teamFirst','selfControl','honest','forgiving','workForGod','trustGod','respect']);
+
 const DayBase = z.object({
   day: z.number().int().min(1),
   week: z.number().int().min(1),
-  theme: z.enum(['chosen','giants','stones','battle']),
+  theme: z.enum(['chosen','giants','getup','battle']),
   kicker: z.string(),
   title: z.string().max(28),
   minutes: z.number().int().min(1).max(10),
-  reset: z.literal('ball-blow-next')
+  reset: z.literal('ball-blow-next'),
+  stoneId: StoneId.nullable(),
+  stoneMoment: z.enum(['intro','pick','check','season','carry']).nullable(),
+  sayIt: SayIt,
+  doIt: z.string().min(1).max(140)
 });
 
 export const InspirationDay = DayBase.extend({
   type: z.literal('inspiration'),
-  clip: Clip,
+  clip: Clip.nullable(),            // null or reviewed:false → "Clip coming soon"
   clipTitle: z.string(),
   story: z.string().max(220),
   question: z.object({ prompt: z.string(), options: z.array(Option).length(2) }),
@@ -126,20 +141,27 @@ export const ScriptureDay = DayBase.extend({
   verse: Verse,
   plainWords: z.string().max(160),
   prompt: z.string(),
-  quickTaps: z.array(z.string()).length(3)
-});
+  quickTaps: z.array(z.string()).length(3),
+  truth: VerseCard.optional(),      // Days 12, 13, 18, 19, 25, 28: a second verse under the plain words
+  devotion: z.boolean().optional(), // Bible devotion days (13, 19, 25): kicker adds "Devotion"
+  reading: z.array(z.string().min(1).max(320)).min(2).max(4).optional(), // our words; any quote inside is exact BSB
+  prayer: z.string().min(1).max(220).optional()
+}).refine(d => !d.devotion || (d.reading && d.prayer), 'a devotion day needs reading and prayer');
 
-export const Day = z.discriminatedUnion('type', [InspirationDay, ScriptureDay]);
+// ScriptureDay uses .refine(), so build the union with z.union (or move the refine into Phase1's superRefine)
+export const Day = z.union([InspirationDay, ScriptureDay]);
 
 export const Phase1 = z.object({
   id: z.literal('phase1'),
   name: z.string(),
   lengthDays: z.number().int().min(7).max(60),
   translation: BSB,
-  weeks: z.array(z.object({ week: z.number(), theme: z.string(), title: z.string(), bigIdea: z.string() })),
+  about: z.string(),
+  habit: z.object({ name: z.string(), steps: z.array(z.object({ id: z.enum(['catch','swap','thank','next']), label: z.string(), line: z.string() })).length(4) }),
+  weeks: z.array(z.object({ week: z.number(), theme: z.string(), title: z.string(), david: z.string(), bigIdea: z.string(), stonesGoal: z.string() })).length(4),
   days: z.array(Day)
 }).superRefine((p, ctx) => {
-  // exactly one entry per day 1..lengthDays; odd = inspiration, even = scripture
+  // exactly one entry per day 1..lengthDays (no odd/even type rule; the type is per day)
 });
 
 export const RestDay = z.object({
@@ -167,21 +189,52 @@ export const PlayCard = z.object({
   truth: z.string(), verseRef: z.string(),            // pointer only
   countsAs: z.enum(['goliath','giant']), usedFor: z.array(z.enum(['practice','game','test']))
 });
+export const Anchor = z.object({
+  kind: z.enum(['feelings','circumstances','failing','others']),
+  when: z.string(), insteadOf: z.string(), godsWay: z.string()
+});
+
+export const Stone = z.object({
+  id: StoneId,
+  name: z.string().max(16),
+  line: z.string().max(90),
+  truth: VerseCard,
+  david: z.object({ text: z.string(), ref: z.string() }),   // ref is a pointer only
+  anchors: z.array(Anchor).length(4)                         // one of each kind, in the order feelings, circumstances, failing, others
+});
+
+export const Stones = z.object({
+  id: z.literal('stones'),
+  translation: BSB,
+  maxStones: z.literal(5),
+  minStones: z.literal(1),
+  anchorKinds: z.record(z.string()),
+  intro: z.object({ title: z.string(), lines: z.array(z.string()), pointer: z.string(), anchorCard: VerseCard, rockCard: VerseCard, button: z.string() }),
+  moments: z.record(z.any()),       // write exact shapes for pick, check14, check21, season, carry, seasonCheck, lockIn to match the file
+  custom: z.object({ nameMax: z.number(), godsWayMax: z.number(), nameHint: z.string(), godsWayHint: z.string(), label: z.string() }),
+  stones: z.array(Stone).length(12)
+});
+// Phase 1 superRefine also checks: every stoneId exists in stones.json; stoneMoment is 'intro' on Day 1, 'pick' on 7,
+// 'check' on 14 and 21, 'season' on 24, 'carry' on 28, and null elsewhere.
+
 // Moments: write schemas for chosenLines, controllables, lockIn, reflect, sos, roughDay (truthCards: VerseCard[]), carRide, welcomeBack
 // to match content/moments.json exactly.
 ```
 
-## 2. User data (Dexie, database `nextplay`, version 1)
+## 2. User data (Dexie, database `nextplay`, version 2)
+
+Version 1 had every table below except `myStones`. Version 2 adds `myStones` with a plain `db.version(2).stores({...})` upgrade; no existing data changes.
 
 ```ts
-db.version(1).stores({
+db.version(2).stores({
   settings:   'key',                          // key-value
   totals:     'key',                          // 'giants' | 'goliath' | 'resets'  → { key, value }
-  progress:   'dayKey, firstOpenedAt',        // one row per opened Phase 1 day (= Stones gathered)
+  progress:   'dayKey, firstOpenedAt',        // one row per opened Phase 1 day (= Days done)
   routines:   '++id, date, moment, kind',     // Lock in and Reflect records
   journal:    '++id, dayKey, date, createdAt, type, lionBear',
   keptCards:  '++id, sourceId, keptAt',
   plays:      '++id, createdAt',              // his own play cards
+  myStones:   'slot',                         // his Five Stones, slots 1-5
   rotation:   'key'                           // rest-day / game-card / huddle indexes, "We talked" weeks
 });
 ```
@@ -204,6 +257,10 @@ db.version(1).stores({
 | `lastOpenedDate` | ISO date | used for "Welcome back" |
 | `welcomeBackShownFor` | ISO date | so it shows once per return |
 | `previewAll` | boolean | parent Preview: every Phase 1 day can be opened |
+| `starredStones` | StoneId[] | stones he starred before picking (Day 1-7) |
+| `stonesStatus` | `'none' \| 'draft' \| 'carried'` | `draft` after the first save, `carried` after Day 28's moment |
+| `yesterdayPlayShownFor` | ISO date | so the Yesterday's play card shows once a day |
+| `seasonStoneCheckMonth` | `YYYY-MM` | the month the Season stone check card was last shown |
 
 ### `totals`
 
@@ -213,7 +270,7 @@ db.version(1).stores({
 | `goliath` | Goliath reps (subset of giants) | `totals.addGiants(n, { goliath: true })` |
 | `resets` | Reset reps finished in sessions, Lock in and the drill | `totals.addReset()` |
 
-Stones gathered is the row count of `progress`. Totals only go up; there is no subtract, and SOS never writes.
+Days done is the row count of `progress`. Totals only go up; there is no subtract, and SOS never writes.
 
 ### `progress`
 
@@ -248,7 +305,7 @@ A Lock in or Reflect that wasn't done has no row. Nothing lists missed routines.
   id?: number,
   dayKey: 'p1-06' | 'rest-2027-03-03' | 'free',
   date: '2027-02-05',
-  type: 'scripture' | 'inspiration' | 'reflect' | 'rest' | 'free',
+  type: 'scripture' | 'inspiration' | 'reflect' | 'rest' | 'free' | 'thanks' | 'play' | 'stones',
   prompt: string,
   choice?: string,
   text?: string,              // max 2,000 chars
@@ -256,7 +313,20 @@ A Lock in or Reflect that wasn't done has no row. Nothing lists missed routines.
   createdAt: string, updatedAt: string
 }
 ```
-The rough day "Name it" choice is saved only if he taps Save, as a `free` entry.
+The rough day "Name it" choice is saved only if he taps Save, as a `free` entry. `thanks` = the Thank field on Today's play (only if typed). `play` = "Did it" on the Yesterday's play card (Not yet saves nothing). `stones` = a stone pick or change, written automatically with a plain summary in `text`.
+
+### `myStones` (his Five Stones)
+
+```ts
+{ slot: 1 | 2 | 3 | 4 | 5,
+  source: 'catalogue' | 'custom',
+  stoneId?: StoneId,                 // when source is 'catalogue'
+  name?: string,                     // when 'custom', max 24
+  godsWay?: string,                  // when 'custom', max 120
+  focus?: boolean,                   // the one he'll need most (Day 24); at most one row true
+  chosenAt: string, updatedAt: string }
+```
+At least 1 and at most 5 rows once he has picked. Deleting a stone removes its row; slots are renumbered. Nothing here is ever scored or counted.
 
 ### `keptCards`
 
@@ -275,6 +345,6 @@ The rough day "Name it" choice is saved only if he taps Save, as a `free` entry.
 ### Backup file
 
 ```json
-{ "app": "nextplay", "schema": 1, "exportedAt": "...", "settings": {}, "totals": [], "progress": [], "routines": [], "journal": [], "keptCards": [], "plays": [], "rotation": [] }
+{ "app": "nextplay", "schema": 2, "exportedAt": "...", "settings": {}, "totals": [], "progress": [], "routines": [], "journal": [], "keptCards": [], "plays": [], "myStones": [], "rotation": [] }
 ```
-Exclude `parentPinHash` from exports. Import replaces everything after a confirm step.
+Exclude `parentPinHash` from exports. Import replaces everything after a confirm step. Importing a `schema: 1` file works and leaves `myStones` empty.

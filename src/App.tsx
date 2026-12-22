@@ -10,6 +10,7 @@ import { Huddle } from './pages/Huddle';
 import { Journal } from './pages/Journal';
 import { LockIn } from './pages/LockIn';
 import { AthleteSetup, ParentSetup, Welcome } from './pages/Onboarding';
+import { MyStones } from './pages/MyStones';
 import { Placeholder } from './pages/Placeholder';
 import { PlayCard } from './pages/PlayCard';
 import { Reflect } from './pages/Reflect';
@@ -18,6 +19,8 @@ import { RestDay } from './pages/RestDay';
 import { Rough } from './pages/Rough';
 import { Settings } from './pages/Settings';
 import { Sos } from './pages/Sos';
+import { StoneDetail } from './pages/StoneDetail';
+import { StoneMoment } from './pages/StoneMoment';
 import { Stones } from './pages/Stones';
 import { Today } from './pages/Today';
 import { routeStubs } from './routes';
@@ -26,10 +29,13 @@ import { routeStubs } from './routes';
 const built: Record<string, ReactElement> = {
   '/': <Today />,
   '/day/:n': <DayPage />,
+  '/day/:n/stones': <StoneMoment />,
   '/day/:n/reset': <ResetRep />,
   '/day/:n/done': <Done />,
   '/days': <Days />,
   '/journal': <Journal />,
+  '/journal/stones': <MyStones />,
+  '/stones/stone/:id': <StoneDetail />,
   '/sos': <Sos />,
   '/rough': <Rough />,
   '/stones': <Stones />,

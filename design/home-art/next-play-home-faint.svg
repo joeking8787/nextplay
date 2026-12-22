@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Next Play home art, faint background version</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ECF4FA"/>
+      <stop offset="0.55" stop-color="#F1F7FD"/>
+      <stop offset="1" stop-color="#F2F8FE"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="330" cy="200" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4FAFF" stop-opacity="1"/>
+      <stop offset="0.22" stop-color="#F3F9FE" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#F4FAFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#F4FAFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F0F7FD"/>
+      <stop offset="0.45" stop-color="#F4FAFF"/>
+      <stop offset="1" stop-color="#EFF6FC"/>
+    </linearGradient>
+    <linearGradient id="sleeveL" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4FAFF"/>
+      <stop offset="1" stop-color="#EFF6FC"/>
+    </linearGradient>
+    <linearGradient id="sleeveR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4FAFF"/>
+      <stop offset="1" stop-color="#EFF6FC"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDF5FB"/>
+      <stop offset="1" stop-color="#EAF3F9"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8F1F8"/>
+      <stop offset="1" stop-color="#E2EDF5"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E0EBF3"/>
+      <stop offset="1" stop-color="#D6E3ED"/>
+    </linearGradient>
+    <linearGradient id="tunic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DDE9F1"/>
+      <stop offset="0.5" stop-color="#E2EDF5"/>
+      <stop offset="1" stop-color="#DBE7F0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky and light -->
+  <rect width="600" height="800" fill="url(#sky)"/>
+  <g fill="#F4FAFF" opacity="0.35">
+    <polygon points="330,200 120,0 200,0"/>
+    <polygon points="330,200 290,0 370,0"/>
+    <polygon points="330,200 460,0 540,0"/>
+    <polygon points="330,200 600,60 600,150"/>
+    <polygon points="330,200 0,70 0,160"/>
+  </g>
+  <circle cx="330" cy="200" r="330" fill="url(#glow)"/>
+
+  <!-- Clouds -->
+  <g fill="#F4FAFF" opacity="0.9">
+    <g transform="translate(70 120)">
+      <ellipse cx="0" cy="0" rx="34" ry="14"/><ellipse cx="24" cy="-8" rx="22" ry="15"/><ellipse cx="50" cy="0" rx="28" ry="12"/>
+    </g>
+    <g transform="translate(470 90)">
+      <ellipse cx="0" cy="0" rx="30" ry="12"/><ellipse cx="22" cy="-9" rx="20" ry="14"/><ellipse cx="46" cy="0" rx="26" ry="11"/>
+    </g>
+  </g>
+
+  <!-- Far hills -->
+  <path d="M0 520 C 110 480, 210 505, 300 495 S 500 470, 600 505 L600 800 L0 800 Z" fill="url(#hillBack)"/>
+  <!-- distant flock -->
+  <g fill="#F4FAFF">
+    <ellipse cx="82" cy="512" rx="7" ry="4.5"/><ellipse cx="100" cy="507" rx="6" ry="4"/>
+    <ellipse cx="520" cy="492" rx="7" ry="4.5"/><ellipse cx="540" cy="497" rx="6" ry="4"/>
+  </g>
+
+  <!-- ===== Jesus, arms wide, behind the boy ===== -->
+  <g id="jesus">
+    <!-- robe body -->
+    <path d="M280 252 C 284 238, 306 232, 330 232 C 354 232, 376 238, 380 252 C 384 340, 396 480, 412 640 L 248 640 C 264 480, 276 340, 280 252 Z" fill="url(#robe)" stroke="#ECF4FA" stroke-width="1.5"/>
+    <path d="M330 300 C 328 400, 328 520, 330 640" stroke="#EDF5FB" stroke-width="2" fill="none"/>
+    <path d="M304 330 C 296 440, 286 540, 278 640" stroke="#EEF6FC" stroke-width="2" fill="none"/>
+    <path d="M356 330 C 364 440, 374 540, 382 640" stroke="#EEF6FC" stroke-width="2" fill="none"/>
+    <!-- blue stole -->
+    <path d="M288 246 C 304 244, 322 250, 334 266 L 372 420 C 376 470, 380 530, 384 600 L 362 600 C 358 530, 352 470, 348 430 L 314 284 C 306 268, 296 258, 284 254 Z" fill="#CDDDE8"/>
+    <path d="M296 250 C 310 254, 320 262, 328 276 L 362 424 C 366 480, 370 540, 373 600" stroke="#D9E6EF" stroke-width="2" fill="none" opacity="0.55"/>
+    <!-- belt -->
+    <path d="M276 394 C 300 402, 360 402, 384 394" stroke="#E0EBF4" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+    <!-- left arm (viewer's left), wide sleeve -->
+    <path d="M300 240 C 266 236, 226 228, 192 222 L 180 262 C 204 270, 222 286, 234 306 C 256 300, 278 296, 296 300 Z" fill="url(#sleeveL)" stroke="#ECF4FA" stroke-width="1.5"/>
+    <path d="M180 262 C 204 270, 222 286, 234 306" stroke="#EAF2F9" stroke-width="1.5" fill="none"/>
+    <g transform="translate(176 240) rotate(-62)">
+      <path d="M-9 14 C -14 2, -13 -12, -8 -20 C -6 -24, -2 -23, -2 -18 L -1 -8 L 1 -22 C 2 -27, 7 -26, 7 -21 L 6 -8 L 9 -19 C 10 -23, 15 -22, 14 -17 L 12 -4 L 15 -12 C 17 -15, 21 -13, 20 -9 L 15 10 C 12 18, 0 20, -9 14 Z" fill="#DBE7F0"/>
+      <path d="M-9 4 C -16 0, -20 -6, -18 -9 C -16 -11, -12 -8, -9 -4" fill="#DBE7F0"/>
+    </g>
+
+    <!-- right arm (viewer's right), wide sleeve -->
+    <path d="M360 240 C 394 236, 434 228, 468 222 L 480 262 C 456 270, 438 286, 426 306 C 404 300, 382 296, 364 300 Z" fill="url(#sleeveR)" stroke="#ECF4FA" stroke-width="1.5"/>
+    <path d="M480 262 C 456 270, 438 286, 426 306" stroke="#EAF2F9" stroke-width="1.5" fill="none"/>
+    <g transform="translate(484 240) rotate(62) scale(-1 1)">
+      <path d="M-9 14 C -14 2, -13 -12, -8 -20 C -6 -24, -2 -23, -2 -18 L -1 -8 L 1 -22 C 2 -27, 7 -26, 7 -21 L 6 -8 L 9 -19 C 10 -23, 15 -22, 14 -17 L 12 -4 L 15 -12 C 17 -15, 21 -13, 20 -9 L 15 10 C 12 18, 0 20, -9 14 Z" fill="#DBE7F0"/>
+      <path d="M-9 4 C -16 0, -20 -6, -18 -9 C -16 -11, -12 -8, -9 -4" fill="#DBE7F0"/>
+    </g>
+
+    <!-- head, tilted gently down toward the boy -->
+    <g transform="rotate(-7 330 190)">
+      <path d="M296 184 C 292 150, 312 140, 330 140 C 348 140, 368 150, 364 184 C 368 206, 372 228, 364 244 C 358 250, 349 248, 347 240 L 313 240 C 311 248, 302 250, 296 244 C 288 228, 292 206, 296 184 Z" fill="#C8D9E5"/>
+      <rect x="321" y="214" width="18" height="22" rx="6" fill="#D7E5EE"/>
+      <ellipse cx="330" cy="190" rx="28" ry="33" fill="#DBE7F0"/>
+      <path d="M302 180 C 302 158, 316 150, 330 151 C 344 150, 358 158, 358 180 C 350 168, 340 163, 330 163 C 320 163, 310 168, 302 180 Z" fill="#C8D9E5"/>
+      <path d="M304 206 C 307 224, 318 233, 330 233 C 342 233, 353 224, 356 206 C 351 213, 346 214, 340 212 C 334 215, 326 215, 320 212 C 314 214, 309 213, 304 206 Z" fill="#C8D9E5"/>
+      <path d="M318 209 Q 330 224 342 209 Q 330 215 318 209 Z" fill="#CEDEE8"/><path d="M321 211 Q 330 215 339 211" stroke="#F0F7FD" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M312 188 Q 318 194 324 188" stroke="#C2D5E2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M336 188 Q 342 194 348 188" stroke="#C2D5E2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M312 180 Q 318 177 324 180" stroke="#C5D7E3" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M336 180 Q 342 177 348 180" stroke="#C5D7E3" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M330 192 Q 332 199 328 202" stroke="#D4E2EC" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="313" cy="200" rx="5" ry="3" fill="#E0EBF3" opacity="0.35"/>
+      <ellipse cx="347" cy="200" rx="5" ry="3" fill="#E0EBF3" opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- Middle hill: Jesus stands on the crest behind it -->
+  <path d="M0 600 C 140 565, 270 590, 400 578 S 560 565, 600 580 L600 800 L0 800 Z" fill="url(#hillMid)"/>
+
+  <!-- Front hill -->
+  <path d="M0 680 C 120 645, 250 652, 370 662 S 540 680, 600 668 L600 800 L0 800 Z" fill="url(#hillFront)"/>
+
+  <!-- ===== Shepherd boy ===== -->
+  <g id="boy">
+    <!-- legs -->
+    <path d="M262 628 L 260 668" stroke="#DDE9F1" stroke-width="11" stroke-linecap="round"/>
+    <path d="M288 628 L 292 668" stroke="#DDE9F1" stroke-width="11" stroke-linecap="round"/>
+    <!-- sandals -->
+    <path d="M250 672 C 252 664, 266 664, 268 672 Z" fill="#CADBE6"/>
+    <path d="M284 672 C 286 664, 300 664, 302 672 Z" fill="#CADBE6"/>
+    <path d="M254 664 L 266 660 M 288 664 L 300 660" stroke="#CADBE6" stroke-width="2"/>
+
+    <!-- arms open low, toward the sheep (echoing Jesus) -->
+    <path d="M258 520 C 242 538, 230 552, 222 566" stroke="#DDE9F1" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <circle cx="220" cy="569" r="7" fill="#DDE9F1"/>
+    <path d="M294 520 C 312 536, 324 548, 334 560" stroke="#DDE9F1" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <circle cx="337" cy="563" r="7" fill="#DDE9F1"/>
+
+    <!-- tunic -->
+    <path d="M258 500 C 252 540, 246 590, 242 636 C 262 642, 290 642, 310 636 C 306 590, 300 540, 294 500 Z" fill="url(#tunic)"/>
+    <path d="M252 636 L 300 636" stroke="#D8E5EE" stroke-width="2" opacity="0.6"/>
+    <path d="M256 600 C 262 612, 290 612, 298 600" stroke="#D8E5EE" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <!-- short sleeves -->
+    <path d="M258 500 C 248 510, 244 522, 242 530 L 256 538 L 262 512 Z" fill="#DEEAF2"/>
+    <path d="M294 500 C 304 510, 310 520, 312 528 L 298 538 L 292 512 Z" fill="#DEEAF2"/>
+    <!-- neckline -->
+    <path d="M266 500 Q 276 510 286 500" stroke="#D8E5EE" stroke-width="2" fill="none"/>
+    <!-- belt -->
+    <path d="M250 556 C 266 562, 288 562, 304 556" stroke="#CADBE6" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+    <!-- the sling, tucked at his hip -->
+    <g id="sling">
+      <path d="M256 559 C 246 574, 240 592, 236 606" stroke="#CDDDE8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M262 561 C 258 578, 250 594, 244 608" stroke="#CDDDE8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="240" cy="612" rx="9" ry="6" fill="#D0DFE9" transform="rotate(-20 240 612)"/>
+      <ellipse cx="240" cy="611" rx="5" ry="3" fill="#D5E3EC" transform="rotate(-20 240 611)"/>
+      <circle cx="256" cy="561" r="3" fill="#CDDDE8"/>
+      <path d="M256 561 C 252 556, 250 552, 254 550" stroke="#CDDDE8" stroke-width="2" fill="none"/>
+    </g>
+
+    <!-- neck -->
+    <rect x="270" y="486" width="12" height="18" rx="4" fill="#D9E6EF"/>
+    <!-- head, tilted down toward the sheep -->
+    <g transform="rotate(10 276 468)">
+      <ellipse cx="276" cy="470" rx="23" ry="25" fill="#DDE9F1"/>
+      <ellipse cx="253" cy="474" rx="4" ry="6" fill="#D9E6EF"/>
+      <ellipse cx="299" cy="474" rx="4" ry="6" fill="#D9E6EF"/>
+      <!-- curly hair -->
+      <g fill="#C2D5E2">
+        <circle cx="258" cy="458" r="9"/><circle cx="268" cy="449" r="10"/><circle cx="281" cy="447" r="10"/>
+        <circle cx="293" cy="453" r="9"/><circle cx="299" cy="463" r="7"/><circle cx="254" cy="467" r="6"/>
+      </g>
+      <!-- smiling eyes, looking down -->
+      <path d="M264 472 Q 268 477 272 472" stroke="#C0D3E0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M281 472 Q 285 477 289 472" stroke="#C0D3E0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <!-- big smile -->
+      <path d="M268 483 Q 277 492 286 483 Z" fill="#CADBE6" stroke="#C0D3E0" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M270 484 L 284 484" stroke="#F4FAFF" stroke-width="2"/>
+      <ellipse cx="262" cy="481" rx="4.5" ry="2.6" fill="#DEE9F2" opacity="0.45"/>
+      <ellipse cx="292" cy="481" rx="4.5" ry="2.6" fill="#DEE9F2" opacity="0.45"/>
+    </g>
+  </g>
+
+  <!-- ===== Sheep, looking up at the boy ===== -->
+  <g id="sheep" transform="translate(-14 -4)">
+    <!-- legs -->
+    <g stroke="#CBDBE7" stroke-width="5" stroke-linecap="round">
+      <path d="M352 662 L 352 680"/><path d="M366 664 L 366 682"/>
+      <path d="M394 664 L 394 682"/><path d="M406 662 L 406 680"/>
+    </g>
+    <!-- fleece -->
+    <g fill="#F4FAFF" stroke="#ECF4FA" stroke-width="1.5">
+      <circle cx="356" cy="646" r="14"/><circle cx="374" cy="636" r="15"/><circle cx="394" cy="638" r="15"/>
+      <circle cx="410" cy="650" r="13"/><circle cx="398" cy="660" r="14"/><circle cx="374" cy="662" r="14"/>
+      <circle cx="356" cy="660" r="11"/>
+    </g>
+    <ellipse cx="382" cy="650" rx="28" ry="16" fill="#F4FAFF"/>
+    <!-- head tilted up toward the boy -->
+    <g transform="rotate(-22 344 630)">
+      <ellipse cx="333" cy="628" rx="10" ry="5" fill="#CBDBE7" transform="rotate(-25 333 628)"/>
+      <ellipse cx="356" cy="626" rx="10" ry="5" fill="#CBDBE7" transform="rotate(25 356 626)"/>
+      <ellipse cx="344" cy="634" rx="13" ry="15" fill="#CBDBE7"/>
+      <g fill="#F4FAFF" stroke="#ECF4FA" stroke-width="1"><circle cx="337" cy="619" r="6"/><circle cx="345" cy="616" r="6.5"/><circle cx="352" cy="620" r="5.5"/></g>
+      <path d="M337 632 Q 340 629 343 632" stroke="#F4FAFF" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M346 632 Q 349 629 352 632" stroke="#F4FAFF" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M340 642 Q 344 646 348 642" stroke="#F4FAFF" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Grass and flowers in front -->
+  <g stroke="#D6E3ED" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M60 700 l -4 -12 M60 700 l 0 -14 M60 700 l 5 -11"/>
+    <path d="M190 690 l -4 -11 M190 690 l 0 -13 M190 690 l 5 -10"/>
+    <path d="M460 700 l -4 -12 M460 700 l 0 -14 M460 700 l 5 -11"/>
+    <path d="M545 690 l -4 -11 M545 690 l 0 -13 M545 690 l 5 -10"/>
+  </g>
+  <g fill="#F4FAFF">
+    <circle cx="110" cy="720" r="3"/><circle cx="150" cy="740" r="2.5"/><circle cx="430" cy="730" r="3"/>
+    <circle cx="500" cy="752" r="2.5"/><circle cx="80" cy="760" r="2.5"/><circle cx="330" cy="745" r="2.5"/>
+  </g>
+  <g fill="#E6F0F7">
+    <circle cx="115" cy="718" r="1.6"/><circle cx="435" cy="728" r="1.6"/><circle cx="335" cy="743" r="1.4"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1NWJiMjZkMC00ZjYyLTRmY2QtYmY4Yi01MGVmMmNjMjRjMzcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNt4Sv5L30zPCTiqwuH0veIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyZTBhN2I5OC0yMzUzLTQxY2EtOTMxOC1hZWU5YzE1MTQ3NzRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoNa0xKXOGNkGIr6nXIWUZNwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQIHvBc5N1V3+bqZcsPIZkJH7mPc5xAAaASruenVi5TikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaInVxIJDnXzwEM5iJ9lKYg0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKlu6uptvEuMGD/AqgpVqKPmFTUvzAjpewigqfXUWMnoZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTbGZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU1YmIyNmQwLTRmNjItNGZjZC1iZjhiLTUwZWYyY2MyNGMzNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjkyMWI3MWEyLTViYTUtNGRjYS1hYmEzLTRlNGZjMzczMjc3ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBAge8Fzk3VXf5uplyw8hmQkfuY9znEABoBKu56dWLlOKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggBlpg6C1r2Jina5MIMTZTQ4ZmLa7nEEI4hYZLadk2aLeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg4PN4WJgsnxDGhgmkzbD2ti23an25YDt/kDAzCe7cxOh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDkYmkcVCPIZ/24AmOa+Qv9FMPm/bsI9IXVuyZeB8RyGRFbCKbD4g2YoHV+paaVyizBe3GjzqttG+i2SHbrthAM=</c2pa:manifest></metadata></svg>

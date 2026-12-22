@@ -1,6 +1,7 @@
-// Dexie database `nextplay`, version 1 (docs/DATA_SCHEMA.md §2).
+// Dexie database `nextplay`, version 2 (docs/DATA_SCHEMA.md §2).
 // User data lives only here, on the device.
 import Dexie, { type Table } from 'dexie';
+import type { StoneId } from '../content/schema.ts';
 import type { DateKey, Weekday } from './dates.ts';
 
 export type TotalKey = 'giants' | 'goliath' | 'resets';
@@ -20,6 +21,11 @@ export interface SettingsValues {
   lastOpenedDate: DateKey;
   welcomeBackShownFor: DateKey;
   previewAll: boolean;
+  starredStones: StoneId[];
+  stonesStatus: 'none' | 'draft' | 'carried';
+  yesterdayPlayShownFor: DateKey;
+  /** YYYY-MM of the last Season stone check he opened. */
+  seasonStoneCheckMonth: string;
 }
 export type SettingKey = keyof SettingsValues;
 
@@ -54,7 +60,7 @@ export interface JournalRow {
   id?: number;
   dayKey: string;
   date: DateKey;
-  type: 'scripture' | 'inspiration' | 'reflect' | 'rest' | 'free';
+  type: 'scripture' | 'inspiration' | 'reflect' | 'rest' | 'free' | 'thanks' | 'play' | 'stones';
   prompt: string;
   choice?: string;
   text?: string;
@@ -80,6 +86,17 @@ export interface PlayRow {
   countsAs: 'giant' | 'goliath';
   createdAt: string;
 }
+/** One of his Five Stones. Never scored or counted. */
+export interface MyStoneRow {
+  slot: number; // 1-5
+  source: 'catalogue' | 'custom';
+  stoneId?: StoneId;
+  name?: string;
+  godsWay?: string;
+  focus?: boolean;
+  chosenAt: string;
+  updatedAt: string;
+}
 export interface RotationRow {
   key: string;
   value: unknown;
@@ -93,6 +110,7 @@ export class NextPlayDB extends Dexie {
   journal!: Table<JournalRow, number>;
   keptCards!: Table<KeptCardRow, number>;
   plays!: Table<PlayRow, number>;
+  myStones!: Table<MyStoneRow, number>;
   rotation!: Table<RotationRow, string>;
 
   constructor(name = 'nextplay') {
@@ -107,6 +125,7 @@ export class NextPlayDB extends Dexie {
       plays: '++id, createdAt',
       rotation: 'key',
     });
+    this.version(2).stores({ myStones: 'slot' });
   }
 }
 

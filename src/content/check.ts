@@ -1,13 +1,14 @@
 // Validation used by `npm run content:check` (scripts/content-check.ts) and the unit tests.
 import type { z } from 'zod';
 
-import { Config, Moments, Phase1, Phase2 } from './schema.ts';
+import { Config, Moments, Phase1, Phase2, Stones } from './schema.ts';
 
 export interface RawContent {
   config: unknown;
   phase1: unknown;
   phase2: unknown;
   moments: unknown;
+  stones: unknown;
 }
 
 export interface CheckResult {
@@ -15,7 +16,20 @@ export interface CheckResult {
   warnings: string[];
 }
 
-const schemas = { config: Config, phase1: Phase1, phase2: Phase2, moments: Moments } as const;
+const schemas = {
+  config: Config,
+  phase1: Phase1,
+  phase2: Phase2,
+  moments: Moments,
+  stones: Stones,
+} as const;
+
+interface LooseDay {
+  day?: number;
+  clip?: { reviewed?: boolean } | null;
+  sayIt?: { text?: string; verseRef?: string };
+  stoneId?: string | null;
+}
 
 // Walk any JSON value and collect every (ref, text) pair: Verse {ref, text} and
 // VerseCard {verseRef, verseText}. Chosen-line `refs` and play-card `verseRef`
@@ -63,9 +77,20 @@ export function checkContent(raw: RawContent): CheckResult {
     }
   }
 
-  // Unreviewed clips render as "Clip coming soon".
-  const days = (raw.phase1 as { days?: { day?: number; clip?: { reviewed?: boolean } }[] })?.days;
-  for (const d of days ?? []) {
+  const days = (raw.phase1 as { days?: LooseDay[] })?.days ?? [];
+  const stoneIds = new Set((raw.stones as { stones?: { id?: string }[] })?.stones?.map((s) => s.id));
+  for (const d of days) {
+    // A Say it line with a verseRef is Scripture: exact words from that verse in phase1.json.
+    const ref = d.sayIt?.verseRef;
+    if (ref) {
+      const verse = passages.find((p) => p.ref === ref && p.where.startsWith('phase1.json'));
+      if (!verse) errors.push(`phase1.json: day ${d.day} sayIt: no verse text for ${ref}`);
+      else if (!verse.text.includes(d.sayIt?.text ?? ''))
+        errors.push(`phase1.json: day ${d.day} sayIt is not an exact substring of ${ref}`);
+    }
+    if (d.stoneId && !stoneIds.has(d.stoneId))
+      errors.push(`phase1.json: day ${d.day} stoneId "${d.stoneId}" is not in stones.json`);
+    // Unreviewed clips render as "Clip coming soon".
     if (d.clip && d.clip.reviewed !== true) warnings.push(`phase1.json: day ${d.day} clip not reviewed`);
   }
 

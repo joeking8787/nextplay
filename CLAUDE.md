@@ -1,6 +1,6 @@
 # CLAUDE.md: NEXT PLAY
 
-Read `SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/DESIGN.md` and `docs/MILESTONES.md` before changing code. Visual references are in `design/` (exports of the 21 mockup screens). `SPEC.md` wins if anything disagrees.
+Read `SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/DESIGN.md`, `docs/STONES.md` and `docs/MILESTONES.md` before changing code. Visual references are in `design/` (exports of the 21 mockup screens; screens 22-25 are specified in `docs/DESIGN.md` only). `SPEC.md` wins if anything disagrees.
 
 ## Product rules (do not break without a decision from the parents)
 
@@ -17,12 +17,14 @@ Read `SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/DESIGN.md` 
 11. **SOS resets are never logged or counted**: they don't touch Resets, Giants faced, the journal or any record that SOS was opened.
 12. The rough day routine shows no numbers, targets or totals. "I'll go find Mum or Dad" sends nothing and notifies no one.
 13. Never link faith to results (no "trust God and you'll win"; a loss is never framed as weak faith).
-14. Core language: Chosen, Giants, Goliath, Stones, Lion & bear, Slingshot, Inspire · Lock in · Reflect, Huddle. The reset is exactly **"Ball it up · Blow it out · Next"** (short form "Ball · Blow · Next"): squeeze a fistful of shorts with a double breath in through the nose; let go and blow out slowly through the mouth (at least twice as long as the breath in); eyes up and say "Next". Never call it a quick puff; the squeeze is never a punch.
+14. Core language: Chosen, Giants, Goliath, Stones (his Five Stones), Choose God's way, Today's play, Lion & bear, Slingshot, Inspire · Lock in · Reflect, Huddle, Days done. "Stones" never means days opened. The reset is exactly **"Ball it up · Blow it out · Next"** (short form "Ball · Blow · Next"): squeeze a fistful of shorts with a double breath in through the nose; let go and blow out slowly through the mouth (at least twice as long as the breath in); eyes up and say "Next". Never call it a quick puff; the squeeze is never a punch.
 15. **Scripture is the Berean Standard Bible (BSB) only**, copied exactly from `content/*.json`. Never retype, paraphrase or "fix" verse text in code, and never add another translation. Every verse shows its reference and `· BSB`. Excerpts must be exact substrings (see SPEC §7, Scripture text).
 16. Lock in and Reflect are before and after only. Nothing in the app is used during a practice or game.
 17. Plain, concrete language for a 13-year-old boy; one instruction per screen; no poster slogans; no meme slang unless the content file says so.
 18. Use only the Sky Blue tokens in `docs/DESIGN.md`. No red anywhere, including errors. Text contrast at least 4.5:1. Honour `prefers-reduced-motion`. Touch targets at least 44 px.
-19. Content lives in `content/*.json` and is validated at build time. Never hard-code dates, verses, questions or clip IDs in components.
+19. Content lives in `content/*.json` and is validated at build time. Never hard-code dates, verses, questions, stones or clip IDs in components.
+20. **Stones anchor; they never score.** Never count, tick, rate, streak or chart his stones or his plays, never show "did you live your stones", and never suggest his stones make him chosen or help him win. Changing a stone is never framed as failing. His own stones and his Thank lines are private journal data.
+21. **Today's play is an invitation, not a task list.** Do it has no checkbox on the day page; the Yesterday's play card shows once a day, offers Did it · Not yet, and Not yet saves nothing and never says "missed".
 
 ## Engineering rules
 

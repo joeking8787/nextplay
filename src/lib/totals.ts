@@ -6,7 +6,7 @@ export interface Totals {
   giants: number;
   goliath: number;
   resets: number;
-  stonesGathered: number;
+  daysDone: number;
 }
 
 function assertCount(n: number): void {
@@ -37,8 +37,8 @@ export async function addReset(database: NextPlayDB = db): Promise<void> {
   await database.transaction('rw', database.totals, () => bump(database, 'resets', 1));
 }
 
-/** First open of a Phase 1 day gathers its stone. Opening it again changes nothing. */
-export async function gatherStone(
+/** First open of a Phase 1 day counts it in Days done. Opening it again changes nothing. */
+export async function markDayDone(
   dayKey: string,
   now: Date = new Date(),
   database: NextPlayDB = db,
@@ -57,6 +57,6 @@ export async function getTotals(database: NextPlayDB = db): Promise<Totals> {
     giants: v('giants'),
     goliath: v('goliath'),
     resets: v('resets'),
-    stonesGathered: await database.progress.count(),
+    daysDone: await database.progress.count(),
   };
 }

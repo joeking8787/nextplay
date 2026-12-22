@@ -27,6 +27,19 @@ export function lastOpenableDay(
   return s.phase1Length;
 }
 
+/** Opening a day counts it in Days done, but not the Day 1 preview or a parent's Preview. */
+export function countsAsDone(s: ScheduleSettings, n: number, today: DateKey): boolean {
+  return (
+    getAppState(s, today).state !== 'before' &&
+    n >= 1 &&
+    n <= lastOpenableDay({ ...s, previewAll: false }, today)
+  );
+}
+
+/** After the day page: the stone moment if the day has one, else the reset rep. */
+export const afterDay = (day: Day): string =>
+  `/day/${day.day}/${day.stoneMoment ? 'stones' : 'reset'}`;
+
 /** One Chosen line per calendar day, rotating through moments.chosenLines. */
 export function chosenLineFor(
   s: ScheduleSettings,

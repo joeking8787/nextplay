@@ -28,4 +28,6 @@ Export the screens from the "Next Play app screens" design canvas with **Share â
 | `20-car-ride.png` | Parent car-ride card |
 | `21-huddle.png` | Sunday Huddle |
 
+Screens 22-25 (Stones intro, Stone detail, My Stones editor, Stone check) and the Today's play card were added on 22 Dec 2026 and are not in the mockup. Their written spec is in `docs/DESIGN.md`. The mockup's Done screen still says "Stone gathered" and its Today screen "stones gathered"; the spec now says "Today's rep done" and "days done".
+
 The mockups use "[Name]" as a placeholder. Never export or commit a version with a real name in it.

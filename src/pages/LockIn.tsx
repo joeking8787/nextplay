@@ -1,4 +1,4 @@
-// Lock in (SPEC §7): one controllable → target → play card → (game: imagery, battle card) → reset.
+// Lock in (SPEC §7): one controllable → (take a stone) → target → play card → (game: imagery, battle card) → reset.
 import { useCallback, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 
@@ -6,9 +6,11 @@ import { BackButton } from '../components/Chrome';
 import { TruthCard } from '../components/Cards';
 import { Chips, Stepper } from '../components/Form';
 import ui from '../components/ui.module.css';
-import { config, moments } from '../content/load';
+import { config, moments, stones } from '../content/load';
 import { BreathRing, ResetSteps } from '../engine/steps/BreathRing';
 import { todayKey } from '../lib/dates';
+import { getMyStones, viewOf } from '../lib/stones';
+import { useAsync } from '../lib/useAsync';
 import { saveLockIn, type LockInKind } from '../lib/routines';
 
 const KINDS: LockInKind[] = ['practice', 'game', 'test'];
@@ -43,6 +45,8 @@ export function LockIn() {
     ),
   );
   const [tipoff, setTipoff] = useState('');
+  const [mine] = useAsync(() => getMyStones());
+  const [stoneId, setStoneId] = useState<string>(); // never saved
   const [active, setActive] = useState(0);
   const onStep = useCallback((i: number) => setActive(i), []);
   if (!valid) return <Navigate to="/" replace />;
@@ -51,6 +55,7 @@ export function LockIn() {
   const steps = spec.steps;
   const has = (s: string) => (steps as readonly string[]).includes(s);
   let n = 0;
+  const myStones = (mine ?? []).map(viewOf);
   const finish = async () => {
     await saveLockIn({
       date: todayKey(),
@@ -110,6 +115,24 @@ export function LockIn() {
           </button>
         )}
       </Step>
+
+      {has('takeStone') && myStones.length > 0 && (
+        <section className={ui.card} aria-label={stones.moments.lockIn.title}>
+          <h2 className={ui.cardLabel}>{stones.moments.lockIn.title} · optional</h2>
+          <p className={ui.cardText}>{stones.moments.lockIn.prompt}</p>
+          <Chips
+            label={stones.moments.lockIn.prompt}
+            options={myStones.map((v) => ({ value: v.id, label: v.name }))}
+            value={stoneId}
+            onChange={(id) => setStoneId(id === stoneId ? undefined : id)}
+          />
+          {stoneId && (
+            <p className={ui.cardText}>
+              God's way: {myStones.find((v) => v.id === stoneId)?.godsWay}
+            </p>
+          )}
+        </section>
+      )}
 
       {has('target') && (
         <Step n={++n} title="Goliath-rep target">

@@ -1,0 +1,258 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tile {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  overflow: hidden;
+}
+.focus {
+  border-color: var(--sage);
+}
+.body {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px 4px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.name {
+  font: 700 22px/1 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.line {
+  font-size: 13px;
+  color: var(--muted-2);
+}
+.icon {
+  flex: none;
+  color: var(--sky-300);
+}
+.his {
+  color: var(--sage);
+}
+.star {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 20px;
+  cursor: pointer;
+}
+.toggle {
+  flex: none;
+  min-width: 64px;
+  min-height: 44px;
+  margin: 8px 8px 8px 0;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--primary);
+  font: 600 14px var(--font-ui);
+  cursor: pointer;
+}
+.toggle[aria-pressed='true'] {
+  background: var(--primary);
+  color: #fff;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.slot {
+  width: 100%;
+  min-height: 76px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  font: 700 13px/1.05 var(--font-display);
+  overflow-wrap: anywhere;
+}
+button.slot {
+  cursor: pointer;
+}
+.empty {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+.slotFocus {
+  border-color: var(--sage);
+}
+.spotlight {
+  background: var(--surface);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+}
+.spotlightLink {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+}
+.spotlightLink > span:first-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.spotlightKicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-ink);
+}
+.anchor {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.anchor p {
+  margin: 0;
+}
+.anchorKind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.anchorWhen {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.anchorInstead {
+  font-size: 14px;
+  color: var(--muted);
+}
+.anchorGods {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.play {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.play p {
+  margin: 0;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rowLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.catch {
+  font-size: 13px;
+  color: var(--muted);
+}
+.say {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.doIt {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  gap: 10px;
+}
+.doIt svg {
+  flex: none;
+  margin-top: 1px;
+}
+.reading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 34em;
+}
+.reading p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.sectionLabel {
+  margin: 0;
+  font: 700 12px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.prayer {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--ink);
+}

@@ -6,7 +6,7 @@ import phase1 from '../../content/phase1.json' with { type: 'json' };
 
 const getDay = (n: number) => phase1.days.find((d) => d.day === n);
 
-test('Day 1: day page → Next play → reset rep → stone gathered → Today, no YouTube request', async ({
+test('Day 1: day page → Next play → reset rep → Today’s rep done → Today, no YouTube request', async ({
   page,
 }) => {
   const youtube: string[] = [];
@@ -23,9 +23,11 @@ test('Day 1: day page → Next play → reset rep → stone gathered → Today, 
   if (day.truth) await expect(page.getByText(`${day.truth.verseRef} · BSB`)).toBeVisible();
 
   await page.getByRole('link', { name: 'Next play' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'YOUR FIVE STONES' })).toBeVisible();
+  await page.getByRole('link', { name: 'Got it' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Ball · Blow · Next' })).toBeVisible();
   await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'STONE GATHERED' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: "TODAY'S REP DONE" })).toBeVisible();
   await page.getByRole('link', { name: 'Back to Today' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
   expect(youtube).toEqual([]);

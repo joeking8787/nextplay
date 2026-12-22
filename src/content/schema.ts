@@ -54,20 +54,52 @@ export const IdVerseCard = z
 
 export const Option = z.strictObject({ id: text, text: text });
 
+export const StoneId = z.enum([
+  'brave',
+  'thankful',
+  'joyful',
+  'neverQuit',
+  'humble',
+  'teamFirst',
+  'selfControl',
+  'honest',
+  'forgiving',
+  'workForGod',
+  'trustGod',
+  'respect',
+]);
+
+/** With `verseRef` the text is Scripture: content:check requires an exact substring. */
+export const SayIt = z.strictObject({ text: text.max(100), verseRef: text.optional() });
+
+export const StoneMoment = z.enum(['intro', 'pick', 'check', 'season', 'carry']);
+const STONE_MOMENT_DAYS: Record<number, z.infer<typeof StoneMoment>> = {
+  1: 'intro',
+  7: 'pick',
+  14: 'check',
+  21: 'check',
+  24: 'season',
+  28: 'carry',
+};
+
 const dayBase = {
   day: z.number().int().min(1),
   week: z.number().int().min(1),
-  theme: z.enum(['chosen', 'giants', 'stones', 'battle']),
+  theme: z.enum(['chosen', 'giants', 'getup', 'battle']),
   kicker: text,
   title: text.max(28),
   minutes: z.number().int().min(1).max(10),
   reset: z.literal('ball-blow-next'),
+  stoneId: StoneId.nullable(),
+  stoneMoment: StoneMoment.nullable(),
+  sayIt: SayIt,
+  doIt: text.max(140),
 };
 
 export const InspirationDay = z.strictObject({
   ...dayBase,
   type: z.literal('inspiration'),
-  clip: Clip,
+  clip: Clip.nullable(), // null or reviewed: false → "Clip coming soon"
   clipTitle: text,
   story: text.max(220),
   question: z.strictObject({ prompt: text, options: z.array(Option).length(2) }),
@@ -82,6 +114,10 @@ export const ScriptureDay = z.strictObject({
   plainWords: text.max(160),
   prompt: text,
   quickTaps: z.array(text).length(3),
+  truth: VerseCard.optional(),
+  devotion: z.boolean().optional(),
+  reading: z.array(text.max(320)).min(2).max(4).optional(),
+  prayer: text.max(220).optional(),
 });
 
 export const Day = z.discriminatedUnion('type', [InspirationDay, ScriptureDay]);
@@ -93,9 +129,30 @@ export const Phase1 = z
     lengthDays: z.number().int().min(7).max(60),
     translation: BSB,
     about: z.string().optional(),
-    weeks: z.array(
-      z.strictObject({ week: z.number().int(), theme: text, title: text, bigIdea: text }),
-    ),
+    habit: z.strictObject({
+      name: text,
+      steps: z
+        .array(
+          z.strictObject({
+            id: z.enum(['catch', 'swap', 'thank', 'next']),
+            label: text,
+            line: text,
+          }),
+        )
+        .length(4),
+    }),
+    weeks: z
+      .array(
+        z.strictObject({
+          week: z.number().int(),
+          theme: text,
+          title: text,
+          david: text,
+          bigIdea: text,
+          stonesGoal: text,
+        }),
+      )
+      .length(4),
     days: z.array(Day),
   })
   .superRefine((p, ctx) => {
@@ -108,12 +165,19 @@ export const Phase1 = z
       if (d.day > p.lengthDays) {
         ctx.addIssue({ code: 'custom', path: ['days', i, 'day'], message: `day ${d.day} > lengthDays` });
       }
-      const expected = d.day % 2 === 1 ? 'inspiration' : 'scripture';
-      if (d.type !== expected) {
+      const moment = STONE_MOMENT_DAYS[d.day] ?? null;
+      if (d.stoneMoment !== moment) {
         ctx.addIssue({
           code: 'custom',
-          path: ['days', i, 'type'],
-          message: `day ${d.day} must be ${expected} (odd = inspiration, even = scripture)`,
+          path: ['days', i, 'stoneMoment'],
+          message: `day ${d.day} stoneMoment must be ${moment}`,
+        });
+      }
+      if (d.type === 'scripture' && d.devotion && !(d.reading && d.prayer)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['days', i, 'devotion'],
+          message: `day ${d.day}: a devotion day needs reading and prayer`,
         });
       }
     });
@@ -121,6 +185,83 @@ export const Phase1 = z
       if (!seen.has(n)) ctx.addIssue({ code: 'custom', path: ['days'], message: `missing day ${n}` });
     }
   });
+
+const ANCHOR_KINDS = ['feelings', 'circumstances', 'failing', 'others'] as const;
+
+export const Anchor = z.strictObject({
+  kind: z.enum(ANCHOR_KINDS),
+  when: text,
+  insteadOf: text,
+  godsWay: text,
+});
+
+export const Stone = z.strictObject({
+  id: StoneId,
+  name: text.max(16),
+  line: text.max(90),
+  truth: VerseCard,
+  david: z.strictObject({ text: text, ref: text /* pointer only */ }),
+  anchors: z
+    .array(Anchor)
+    .refine((a) => a.map((x) => x.kind).join() === ANCHOR_KINDS.join(), {
+      message: `needs exactly one anchor of each kind, in the order ${ANCHOR_KINDS.join(', ')}`,
+    }),
+});
+
+const stoneCheckCopy = { title: text, prompt: text, keep: text, change: text };
+
+export const Stones = z.strictObject({
+  id: z.literal('stones'),
+  translation: BSB,
+  about: z.string().optional(),
+  maxStones: z.literal(5),
+  minStones: z.literal(1),
+  anchorKinds: z.record(z.enum(ANCHOR_KINDS), text),
+  intro: z.strictObject({
+    title: text,
+    lines: z.array(text).min(1),
+    pointer: text,
+    anchorCard: VerseCard,
+    rockCard: VerseCard,
+    button: text,
+  }),
+  moments: z.strictObject({
+    pick: z.strictObject({
+      day: z.literal(7),
+      title: text,
+      lines: z.array(text).min(1),
+      saved: text,
+      button: text,
+    }),
+    check14: z.strictObject({ day: z.literal(14), ...stoneCheckCopy }),
+    check21: z.strictObject({ day: z.literal(21), ...stoneCheckCopy }),
+    season: z.strictObject({
+      day: z.literal(24),
+      title: text,
+      lines: z.array(text).min(1),
+      button: text,
+    }),
+    carry: z.strictObject({
+      day: z.literal(28),
+      title: text,
+      lines: z.array(text).min(1),
+      button: text,
+    }),
+    seasonCheck: z.strictObject({ when: z.literal('firstRestDayOfMonth'), ...stoneCheckCopy }),
+    lockIn: z.strictObject({ title: text, prompt: text, optional: z.literal(true) }),
+  }),
+  custom: z.strictObject({
+    nameMax: z.number().int().positive(),
+    godsWayMax: z.number().int().positive(),
+    nameHint: text,
+    godsWayHint: text,
+    label: text,
+  }),
+  stones: z
+    .array(Stone)
+    .length(12)
+    .refine((s) => new Set(s.map((x) => x.id)).size === s.length, 'duplicate stone id'),
+});
 
 export const RestDay = z.strictObject({
   id: text,
@@ -235,7 +376,17 @@ const LockInKind = z.strictObject({
   kicker: text,
   minutes: z.number().int().min(1).max(10),
   playCard: text,
-  steps: z.array(z.enum(['controllable', 'target', 'playCard', 'imagery', 'battleCard', 'reset'])),
+  steps: z.array(
+    z.enum([
+      'controllable',
+      'takeStone',
+      'target',
+      'playCard',
+      'imagery',
+      'battleCard',
+      'reset',
+    ]),
+  ),
   controllables: z.array(text).optional(),
 });
 
@@ -260,6 +411,7 @@ export const Moments = z.strictObject({
       scenes: z.array(z.strictObject({ id: text, title: text, script: text })).min(1),
     }),
     battleCard: VerseCard,
+    stepNotes: z.record(z.string(), z.string()).optional(),
   }),
   reflect: z.strictObject({
     practice: z.strictObject({ kicker: text, minutes: z.number().int().min(1).max(10) }),
@@ -304,6 +456,9 @@ export type InspirationDay = z.infer<typeof InspirationDay>;
 export type ScriptureDay = z.infer<typeof ScriptureDay>;
 export type Day = z.infer<typeof Day>;
 export type Phase1 = z.infer<typeof Phase1>;
+export type StoneId = z.infer<typeof StoneId>;
+export type Stone = z.infer<typeof Stone>;
+export type Stones = z.infer<typeof Stones>;
 export type RestDay = z.infer<typeof RestDay>;
 export type Phase2 = z.infer<typeof Phase2>;
 export type PlayCard = z.infer<typeof PlayCard>;

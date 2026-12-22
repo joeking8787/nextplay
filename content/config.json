@@ -1,6 +1,6 @@
 {
   "appName": "NEXT PLAY",
-  "contentVersion": "2026-12-21",
+  "contentVersion": "2026-12-22",
   "anchors": {
     "preseasonStart": "2027-02-01",
     "gradingStart": "2027-02-28"
@@ -59,17 +59,31 @@
   },
   "copy": {
     "welcomeBack": "Welcome back. Next play.",
-    "dayDone": "Stone gathered. Next play.",
+    "dayDone": "Today's rep is done. Next play.",
     "offlineClip": "You're offline. The story still counts; watch it later.",
     "clipComingSoon": "Clip coming soon.",
     "journalPrivacy": "Saved. Only you can see this.",
-    "dayDoneTitle": "STONE GATHERED",
+    "dayDoneTitle": "TODAY'S REP DONE",
     "dayDoneLine": "That's today's rep. You're chosen, whatever happens at training.",
     "journalHeader": "Private. Only you can read this.",
     "settingsPrivacy": "Settings can't open his journal or moods. By design.",
     "roughDayLink": "Rough day? There's a routine for that.",
     "reminderNote": "The app can't send reminders. Set an iPhone Shortcut to open Next Play at this time.",
-    "ownWordsLabel": "My words"
+    "ownWordsLabel": "My words",
+    "todaysPlayTitle": "TODAY'S PLAY",
+    "catchLine": "Catch the lie. Then say it out loud:",
+    "sayItLabel": "Say it",
+    "thankLabel": "Thank",
+    "thankPlaceholder": "I'm thankful for…",
+    "doItLabel": "Do it",
+    "yesterdayPlayPrompt": "Yesterday's play: did you do it?",
+    "yesterdayPlayYes": "Did it",
+    "yesterdayPlayNotYet": "Not yet",
+    "yesterdayPlayNotYetLine": "That's OK. Today's a new one.",
+    "stoneSpotlightLabel": "Today's stone",
+    "myStoneBadge": "One of your stones",
+    "draftLabel": "Draft",
+    "stonesEditHint": "Change your stones any time in Journal."
   },
   "playCards": [
     {

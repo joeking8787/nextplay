@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
 import { BottomBar } from '../components/Chrome';
+import { MyStoneTiles } from '../components/Stones';
 import ui from '../components/ui.module.css';
-import { config } from '../content/load';
+import { config, stones } from '../content/load';
 import { verseLabel } from '../content/scripture';
 import { listKept } from '../lib/journal';
 import { addPlay, listPlays } from '../lib/plays';
+import { getStonesState } from '../lib/stones';
 import { getTotals } from '../lib/totals';
 import { useAsync } from '../lib/useAsync';
 
@@ -14,6 +16,7 @@ const load = async () => ({
   totals: await getTotals(),
   plays: await listPlays(),
   kept: await listKept(),
+  stones: await getStonesState(),
 });
 
 export function Stones() {
@@ -24,6 +27,29 @@ export function Stones() {
       <main className={`${ui.page} ${ui.pageTabs}`}>
         <h1 className={ui.title}>My stones</h1>
         <p className={ui.muted}>David picked five smooth stones. These are yours.</p>
+
+        <div className={ui.topBar}>
+          <h2 className={ui.cardLabel}>My 5 Stones</h2>
+          {!!data?.stones.mine.length && (
+            <Link to="/journal/stones" className={ui.link}>
+              Change
+            </Link>
+          )}
+        </div>
+        {data && data.stones.mine.length > 0 && (
+          <>
+            <MyStoneTiles state={data.stones} />
+            <p className={ui.muted}>{config.copy.stonesEditHint}</p>
+          </>
+        )}
+        {data?.stones.mine.length === 0 && (
+          <section className={ui.card} aria-label="My 5 Stones">
+            <p className={ui.cardText}>You'll pick your stones on Day {stones.moments.pick.day}</p>
+            <Link to="/day/1/stones?look" className={ui.link}>
+              Look at the stones
+            </Link>
+          </section>
+        )}
 
         <section
           className={ui.card}
