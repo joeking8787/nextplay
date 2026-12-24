@@ -753,6 +753,15 @@ a.row:active {
   flex-direction: column;
   gap: 6px;
 }
+.sessionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) var(--np-tap);
+  align-items: center;
+  gap: 8px;
+}
+.sessionRow .link {
+  justify-content: center;
+}
 .input {
   min-height: 48px;
   border-radius: var(--np-radius-md);

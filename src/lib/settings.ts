@@ -2,9 +2,13 @@
 import { config, phase1 } from '../content/load.ts';
 import type { Config } from '../content/schema.ts';
 import { db, type NextPlayDB, type SettingKey, type SettingsValues } from './db.ts';
-import { defaultPhase1Start, type ScheduleSettings } from './schedule.ts';
+import type { Weekday } from './dates.ts';
+import { defaultPhase1Start, type ScheduleSettings, type TeamSession } from './schedule.ts';
 
 export type Settings = ScheduleSettings & Partial<Omit<SettingsValues, keyof ScheduleSettings>>;
+
+const weekly = (kind: TeamSession['kind'], days: readonly Weekday[]): TeamSession[] =>
+  days.map((day) => ({ id: `${kind}-${day}`, kind, day }));
 
 /** Defaults from content/config.json (phase1Start = gradingStart − lengthDays unless set). */
 export function defaultSettings(
@@ -17,8 +21,7 @@ export function defaultSettings(
     preseasonStart: cfg.anchors.preseasonStart,
     gradingStart: cfg.anchors.gradingStart,
     phase1Length,
-    trainingDays: [...d.trainingDays],
-    gameDay: d.gameDay,
+    sessions: [...weekly('practice', d.trainingDays), ...weekly('game', [d.gameDay])],
     defaultTipoff: d.defaultTipoff,
     postGameUnlockHours: d.postGameUnlockHours,
     huddleDay: d.huddleDay,
@@ -35,7 +38,16 @@ export function mergeSettings(
   const out: Record<string, unknown> = { ...defaults };
   for (const row of saved)
     if (row.value !== undefined && row.value !== null) out[row.key] = row.value;
-  return out as unknown as Settings;
+  const s = out as unknown as Settings;
+  // A phone or backup from before `sessions`: build the week from the days it saved.
+  if (!saved.some((r) => r.key === 'sessions' && r.value)) {
+    const usual = (kind: TeamSession['kind']) => defaults.sessions.filter((t) => t.kind === kind);
+    s.sessions = [
+      ...(s.trainingDays ? weekly('practice', s.trainingDays) : usual('practice')),
+      ...(s.gameDay ? weekly('game', [s.gameDay]) : usual('game')),
+    ];
+  }
+  return s;
 }
 
 export async function loadSettings(database: NextPlayDB = db): Promise<Settings> {
@@ -48,4 +60,22 @@ export async function saveSetting<K extends SettingKey>(
   database: NextPlayDB = db,
 ): Promise<void> {
   await database.settings.put({ key, value });
+}
+
+/** Changes the week's practices and games. In one transaction, so quick taps never lose one. */
+export async function updateSessions(
+  change: (sessions: TeamSession[]) => TeamSession[],
+  database: NextPlayDB = db,
+): Promise<void> {
+  await database.transaction('rw', database.settings, async () => {
+    const { sessions } = await loadSettings(database);
+    await saveSetting('sessions', change(sessions), database);
+  });
+}
+
+/** A new session, on the same day as the last one of its kind. */
+export function addSession(sessions: TeamSession[], kind: TeamSession['kind']): TeamSession[] {
+  const day = sessions.filter((t) => t.kind === kind).pop()?.day ?? 'sat';
+  const id = `${kind}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  return [...sessions, { id, kind, day }];
 }

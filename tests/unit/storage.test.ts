@@ -1,7 +1,14 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { NextPlayDB } from '../../src/lib/db';
-import { defaultSettings, loadSettings, mergeSettings, saveSetting } from '../../src/lib/settings';
+import {
+  defaultSettings,
+  loadSettings,
+  addSession,
+  mergeSettings,
+  updateSessions,
+  saveSetting,
+} from '../../src/lib/settings';
 import * as totals from '../../src/lib/totals';
 
 let db: NextPlayDB;
@@ -44,7 +51,28 @@ describe('settings', () => {
     expect(s.gradingStart).toBe('2027-02-28');
   });
   it('ignores null values', () => {
-    expect(mergeSettings(defaultSettings(), [{ key: 'gameDay', value: null }]).gameDay).toBe('sun');
+    const s = mergeSettings(defaultSettings(), [{ key: 'gameDay', value: null }]);
+    expect(s.sessions).toEqual(defaultSettings().sessions);
+  });
+  it('builds the week from the days an older version saved', async () => {
+    await saveSetting('trainingDays', ['mon', 'wed'], db);
+    await saveSetting('gameDay', 'fri', db);
+    const week = async () => (await loadSettings(db)).sessions.map((t) => `${t.kind} ${t.day}`);
+    expect(await week()).toEqual(['practice mon', 'practice wed', 'game fri']);
+    // Quick taps: neither add is lost, and the old days no longer count.
+    await Promise.all([
+      updateSessions((all) => addSession(all, 'game'), db),
+      updateSessions((all) => addSession(all, 'practice'), db),
+    ]);
+    expect(await week()).toEqual([
+      'practice mon',
+      'practice wed',
+      'game fri',
+      'game fri',
+      'practice wed',
+    ]);
+    await updateSessions(() => [], db);
+    expect(await week()).toEqual([]);
   });
 });
 

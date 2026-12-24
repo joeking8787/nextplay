@@ -5,6 +5,7 @@ import { db, type JournalRow, type NextPlayDB, type RoutineRow } from './db.ts';
 import { addEntry } from './journal.ts';
 import { addGiants, addReset } from './totals.ts';
 import type { DateKey } from './dates.ts';
+import { routineFor, type TeamSession } from './schedule.ts';
 
 export type LockInKind = 'practice' | 'game' | 'test';
 
@@ -12,16 +13,22 @@ export async function routinesFor(date: DateKey, database: NextPlayDB = db): Pro
   return database.routines.where('date').equals(date).toArray();
 }
 
+/** The Lock in saved for one of the day's practices or games. */
 export async function todaysLockIn(
   date: DateKey,
+  kind: TeamSession['kind'],
+  sessionId?: string,
   database: NextPlayDB = db,
 ): Promise<RoutineRow | undefined> {
-  return (await routinesFor(date, database)).filter((r) => r.moment === 'lockIn').pop();
+  return routineFor(await routinesFor(date, database), 'lockIn', kind, sessionId);
 }
 
 /** Saves the Lock in and counts its finished reset rep. */
 export async function saveLockIn(
-  r: Pick<RoutineRow, 'date' | 'kind' | 'controllable' | 'target' | 'playCardId' | 'tipoff'>,
+  r: Pick<
+    RoutineRow,
+    'date' | 'kind' | 'sessionId' | 'controllable' | 'target' | 'playCardId' | 'tipoff'
+  >,
   database: NextPlayDB = db,
 ): Promise<void> {
   await database.routines.add({ ...r, moment: 'lockIn', createdAt: new Date().toISOString() });
@@ -32,7 +39,14 @@ export async function saveLockIn(
 export async function saveReflect(
   r: Pick<
     RoutineRow,
-    'date' | 'kind' | 'howDidItGo' | 'didIt' | 'repsLogged' | 'target' | 'controllable'
+    | 'date'
+    | 'kind'
+    | 'sessionId'
+    | 'howDidItGo'
+    | 'didIt'
+    | 'repsLogged'
+    | 'target'
+    | 'controllable'
   > & {
     bestRep?: string;
   },

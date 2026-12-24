@@ -57,9 +57,11 @@ describe('routes', () => {
 
   it.each(routeStubs)('renders $path', async ({ path, screen: name }) => {
     renderAt(samplePath(path));
+    // findBy fails if it never shows. "/" may already have moved on to Install by the next line,
+    // so don't also ask that the heading is still on the page.
     expect(
       await screen.findByRole('heading', { level: 1, name: headingFor(path, name) }),
-    ).toBeInTheDocument();
+    ).toBeTruthy();
   });
 
   it('redirects /reset to SOS', () => {

@@ -1,6 +1,6 @@
 // Lock in (SPEC §7): one controllable → (take a stone) → target → play card → (game: imagery, battle card) → reset.
 import { useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router';
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { TruthCard } from '../components/Cards';
 import { Chips, Stepper } from '../components/Form';
@@ -32,6 +32,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 
 export function LockIn() {
   const kind = useParams().kind as LockInKind;
+  const sessionId = useSearchParams()[0].get('session') ?? undefined;
   const navigate = useNavigate();
   const valid = KINDS.includes(kind);
   const spec = valid ? li[kind] : li.practice;
@@ -55,6 +56,8 @@ export function LockIn() {
   const settings = useSettings();
   if (!valid) return <Navigate to="/" replace />;
 
+  const usualTipoff =
+    settings?.sessions.find((t) => t.id === sessionId)?.time ?? settings?.defaultTipoff;
   const card = cards[cardIx % cards.length];
   const steps = spec.steps;
   const has = (s: string) => (steps as readonly string[]).includes(s);
@@ -64,6 +67,7 @@ export function LockIn() {
     await saveLockIn({
       date: todayKey(),
       kind,
+      sessionId,
       controllable: (writing ? own.trim() : controllable) || undefined,
       target: has('target') ? target : undefined,
       playCardId: card?.id,
@@ -88,7 +92,7 @@ export function LockIn() {
             <input
               type="time"
               aria-label="Tip-off time"
-              value={tipoff || (settings?.defaultTipoff ?? '')}
+              value={tipoff || (usualTipoff ?? '')}
               onChange={(e) => setTipoff(e.target.value)}
             />
           </label>

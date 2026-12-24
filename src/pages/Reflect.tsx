@@ -1,13 +1,13 @@
 // Reflect (SPEC §7): how did it go → controllable → reps vs target → best rep → breath prayer.
 import { useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router';
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { Chips, Stepper } from '../components/Form';
 import { Icon } from '../components/Icon';
 import { Hero, Row } from '../components/Scene';
 import ui from '../components/ui.module.css';
 import { moments } from '../content/load';
-import { todayKey } from '../lib/dates';
+import { formatClock, todayKey } from '../lib/dates';
 import { saveReflect, targetLine, todaysLockIn } from '../lib/routines';
 import { sceneFor } from '../lib/scenes';
 import { isReflectUnlocked, reflectUnlocksAt } from '../lib/schedule';
@@ -21,9 +21,10 @@ const DID = { Yes: 'yes', Some: 'some', 'Not today': 'notToday' } as const;
 
 export function Reflect() {
   const kind = useParams().kind as 'practice' | 'game';
+  const sessionId = useSearchParams()[0].get('session') ?? undefined;
   const navigate = useNavigate();
   const date = todayKey();
-  const [loaded] = useAsync(async () => ({ row: await todaysLockIn(date) }));
+  const [loaded] = useAsync(async () => ({ row: await todaysLockIn(date, kind, sessionId) }));
   const lockIn = loaded?.row;
   const settings = useSettings();
   const [did, setDid] = useState<keyof typeof DID>();
@@ -33,9 +34,10 @@ export function Reflect() {
   if (kind !== 'practice' && kind !== 'game') return <Navigate to="/" replace />;
   // Game Reflect stays locked until tip-off + 2 h (SPEC §3): he can see it, not fill it in.
   if (kind === 'game' && (!settings || !loaded)) return null;
+  const tipoff = lockIn?.tipoff ?? settings?.sessions.find((t) => t.id === sessionId)?.time;
   const opensAt =
-    kind === 'game' && settings && !isReflectUnlocked(settings, lockIn?.tipoff, date, new Date())
-      ? reflectUnlocksAt(settings, lockIn?.tipoff, date)
+    kind === 'game' && settings && !isReflectUnlocked(settings, tipoff, date, new Date())
+      ? reflectUnlocksAt(settings, tipoff, date)
       : undefined;
   const spec = rf[kind];
   const target = lockIn?.target ?? moments.lockIn.target.default;
@@ -44,6 +46,7 @@ export function Reflect() {
     await saveReflect({
       date,
       kind,
+      sessionId,
       // A rough one opens the rough day routine and is never written down (rule 12).
       howDidItGo: how && how !== 'Rough one' ? HOW[how] : undefined,
       didIt: did ? DID[did] : undefined,
@@ -66,12 +69,7 @@ export function Reflect() {
       {opensAt && (
         <div className={`${ui.soft} ${ui.note}`} style={{ flexDirection: 'row' }}>
           <Icon name="lock" />
-          <p className={ui.cardText}>
-            {rf.lockedNote.replace(
-              '{time}',
-              opensAt.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }),
-            )}
-          </p>
+          <p className={ui.cardText}>{rf.lockedNote.replace('{time}', formatClock(opensAt))}</p>
         </div>
       )}
       <fieldset className={ui.fieldset} disabled={!!opensAt}>

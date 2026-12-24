@@ -1,18 +1,30 @@
 // Today engine: a calendar date → the ordered moment cards for Today (SPEC §2).
 // Pure: no storage, no clock except the `now` passed in.
-import { toDateKey, type DateKey } from '../lib/dates.ts';
+import type { RoutineRow } from '../lib/db.ts';
+import { atLocalTime, formatClock, parseHHMM, toDateKey, type DateKey } from '../lib/dates.ts';
 import {
   getAppState,
   getDayType,
   isFirstRestDayOfMonth,
   isHuddleTime,
   reflectUnlocksAt,
+  routineFor,
+  sessionsOn,
   type AppStateName,
   type DayType,
   type ScheduleSettings,
+  type TeamSession,
 } from '../lib/schedule.ts';
 
-export type RoutineKind = 'practice' | 'game';
+export type RoutineKind = TeamSession['kind'];
+
+/** Which practice or game a Lock in or Reflect belongs to. */
+interface SessionCard {
+  kind: RoutineKind;
+  sessionId: string;
+  /** Only when the day has more than one: its time, or "Game 2". */
+  label?: string;
+}
 
 export type MomentCard =
   | { type: 'chosen' }
@@ -23,8 +35,8 @@ export type MomentCard =
   | { type: 'inspire'; variant: 'replay' }
   | { type: 'inspire'; variant: 'short' }
   | { type: 'inspire'; variant: 'restScripture' }
-  | { type: 'lockIn'; kind: RoutineKind }
-  | { type: 'reflect'; kind: RoutineKind; unlocksAt?: Date; unlocked: boolean }
+  | ({ type: 'lockIn' } & SessionCard)
+  | ({ type: 'reflect'; unlocksAt?: Date; unlocked: boolean } & SessionCard)
   | { type: 'huddle' };
 
 export interface TodayPlan {
@@ -38,8 +50,8 @@ export interface TodayPlan {
 export interface TodayInput {
   settings: ScheduleSettings;
   now: Date;
-  /** Tip-off entered in today's game Lock in, if any. */
-  tipoff?: string;
+  /** Today's saved Lock ins and Reflects: a game Lock in can hold its own tip-off. */
+  routines?: readonly RoutineRow[];
   /** "We talked" already tapped for this week's Huddle. */
   huddleTalked?: boolean;
   /** First open today, and he opened yesterday's day page. */
@@ -51,7 +63,7 @@ export interface TodayInput {
 export function buildToday({
   settings,
   now,
-  tipoff,
+  routines = [],
   huddleTalked,
   yesterdayPlay,
   stoneCheckDue,
@@ -78,22 +90,39 @@ export function buildToday({
   }
 
   // Lock in and Reflect only once the app has started (never in the countdown).
-  if (state === 'before') {
-    // countdown only
-  } else if (dayType === 'training') {
-    cards.push(
-      { type: 'lockIn', kind: 'practice' },
-      { type: 'reflect', kind: 'practice', unlocked: true },
-    );
-  } else if (dayType === 'game') {
-    const unlocksAt = reflectUnlocksAt(settings, tipoff, date);
-    cards.push(
-      { type: 'lockIn', kind: 'game' },
-      { type: 'reflect', kind: 'game', unlocksAt, unlocked: now.getTime() >= unlocksAt.getTime() },
-    );
+  if (state !== 'before') {
+    const sessions = sessionsOn(settings, date);
+    for (const session of sessions) {
+      const { kind, id: sessionId } = session;
+      const tipoff = routineFor(routines, 'lockIn', kind, sessionId)?.tipoff ?? session.time;
+      const label = sessionLabel(session, sessions, tipoff, date);
+      const base = { kind, sessionId, ...(label ? { label } : {}) };
+      cards.push({ type: 'lockIn', ...base });
+      if (kind === 'practice') {
+        cards.push({ type: 'reflect', ...base, unlocked: true });
+      } else {
+        const unlocksAt = reflectUnlocksAt(settings, tipoff, date);
+        const unlocked = now.getTime() >= unlocksAt.getTime();
+        cards.push({ type: 'reflect', ...base, unlocksAt, unlocked });
+      }
+    }
   }
 
   if (isHuddleTime(settings, now) && !huddleTalked) cards.push({ type: 'huddle' });
 
   return { date, state, dayType, dayNumber, cards };
+}
+
+/** Tells the day's sessions apart. One session needs no label. */
+function sessionLabel(
+  session: TeamSession,
+  sessions: TeamSession[],
+  time: string | undefined,
+  date: DateKey,
+): string | undefined {
+  if (sessions.length < 2) return undefined;
+  if (time) return formatClock(atLocalTime(date, parseHHMM(time)));
+  const same = sessions.filter((t) => t.kind === session.kind);
+  if (same.length < 2) return undefined;
+  return `${session.kind === 'game' ? 'Game' : 'Practice'} ${same.indexOf(session) + 1}`;
 }

@@ -51,8 +51,8 @@ describe('Today engine (SPEC §2 day-type table)', () => {
     expect(p.cards).toEqual([
       { type: 'chosen' },
       { type: 'inspire', variant: 'phase1Day', dayNumber: 3 },
-      { type: 'lockIn', kind: 'practice' },
-      { type: 'reflect', kind: 'practice', unlocked: true },
+      { type: 'lockIn', kind: 'practice', sessionId: 'practice-tue' },
+      { type: 'reflect', kind: 'practice', sessionId: 'practice-tue', unlocked: true },
     ]);
   });
 
@@ -116,7 +116,13 @@ describe('Today engine (SPEC §2 day-type table)', () => {
     ]);
     expect((evening.cards[3] as Extract<MomentCard, { type: 'reflect' }>).unlocked).toBe(true);
 
-    const early = buildToday({ settings: s, now: at('2027-02-28', 15), tipoff: '12:30' });
+    const early = buildToday({
+      settings: s,
+      now: at('2027-02-28', 15),
+      routines: [
+        { date: '2027-02-28', moment: 'lockIn', kind: 'game', tipoff: '12:30', createdAt: '' },
+      ],
+    });
     expect((early.cards[3] as Extract<MomentCard, { type: 'reflect' }>).unlocked).toBe(true);
   });
 });
