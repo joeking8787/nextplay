@@ -50,9 +50,11 @@ describe('M6 Season mode', () => {
 
   it('game Reflect is locked at tip-off + 1 h 59 min and open at + 2 h', () => {
     const reflect = (hm: string, tipoff?: string) =>
-      buildToday({ settings: s, now: at('2027-02-28', hm), tipoff }).cards.find(
-        (c) => c.type === 'reflect',
-      );
+      buildToday({
+        settings: s,
+        now: at('2027-02-28', hm),
+        routines: [{ date: '2027-02-28', moment: 'lockIn', kind: 'game', tipoff, createdAt: '' }],
+      }).cards.find((c) => c.type === 'reflect');
     expect(reflect('19:59')).toMatchObject({ unlocked: false });
     expect(reflect('20:00')).toMatchObject({ unlocked: true });
     expect(reflect('17:29', '15:30')).toMatchObject({ unlocked: false });

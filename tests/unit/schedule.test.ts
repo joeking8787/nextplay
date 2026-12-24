@@ -3,6 +3,7 @@ import { addDays } from '../../src/lib/dates';
 import {
   getAppState,
   getDayType,
+  sessionsOn,
   isHuddleTime,
   isReflectUnlocked,
   isWelcomeBack,
@@ -82,9 +83,37 @@ describe('getDayType', () => {
     expect(getDayType(s, '2027-03-07')).toBe('game');
   });
   it('follows the parents\u2019 training days', () => {
-    const mwf = { ...s, trainingDays: ['mon', 'wed', 'fri'] as ScheduleSettings['trainingDays'] };
+    const mwf: ScheduleSettings = {
+      ...s,
+      sessions: (['mon', 'wed', 'fri'] as const).map((day) => ({ id: day, kind: 'practice', day })),
+    };
     expect(getDayType(mwf, '2027-02-03')).toBe('training');
     expect(getDayType(mwf, '2027-02-02')).toBe('rest');
+  });
+});
+
+describe('sessionsOn', () => {
+  const week: ScheduleSettings = {
+    ...s,
+    sessions: [
+      { id: 'g2', kind: 'game', day: 'sat', time: '15:00' },
+      { id: 'g-usual', kind: 'game', day: 'sat' }, // default tip-off, 18:00
+      { id: 'g1', kind: 'game', day: 'sat', time: '09:00' },
+      { id: 'p1', kind: 'practice', day: 'sat', time: '12:00' },
+      { id: 'g3', kind: 'game', day: 'wed' },
+    ],
+  };
+  const ids = (key: string) => sessionsOn(week, key).map((t) => t.id);
+  it('holds any number of practices and games on a day, earliest first', () => {
+    expect(ids('2027-03-06')).toEqual(['g1', 'p1', 'g2', 'g-usual']);
+    expect(getDayType(week, '2027-03-06')).toBe('game');
+    expect(getDayType(week, '2027-03-03')).toBe('game');
+    expect(getDayType(week, '2027-03-07')).toBe('rest');
+  });
+  it('shows only the practices before the Season starts', () => {
+    expect(ids('2027-02-06')).toEqual(['p1']);
+    expect(getDayType(week, '2027-02-06')).toBe('training');
+    expect(ids('2027-01-30')).toEqual([]); // before preseason
   });
 });
 

@@ -104,7 +104,7 @@ Rules for the engine:
 | `rest` | Inspire only (today's numbered day) | A "Hear God Speak" page (reuses the Phase 1 scripture template) |
 | `huddle` | Sunday evening overlay, from Day 7 | Sunday evening overlay |
 
-`training` days are the configured `trainingDays` on or after `preseasonStart`. Before `preseasonStart`, every Phase 1 day is a rest day (Inspire only).
+`training` days are the days with a practice in `sessions`, on or after `preseasonStart`. A day with several practices or games shows a Lock in and a Reflect for each, in time order, and each game Reflect unlocks from its own tip-off. A day with both is a `game` day. Before `preseasonStart`, every Phase 1 day is a rest day (Inspire only).
 
 ## 3. Phases
 
@@ -187,9 +187,8 @@ Nothing is hard-coded. `content/config.json` supplies defaults; the parent Setti
 | `phase1Start` | `gradingStart − lengthDays` = 2027-01-31 | Any date. Changing it recalculates everything |
 | `preseasonStart` | 2027-02-01 | Lock in and Reflect start showing on training days from this date |
 | `gradingStart` | 2027-02-28 | Phase 2 Day 1 |
-| `trainingDays` | `["tue","thu","sat"]` (placeholder) | Parents set the real 3 days |
-| `gameDay` | `"sun"` | |
-| `defaultTipoff` | `"18:00"` | Used when no tip-off time is entered; Reflect unlocks 2 hours later |
+| `sessions` | Practices Tue, Thu, Sat; game Sun (placeholder, from `trainingDays` and `gameDay` in config) | The usual week: any number of practices and games, several on one day if needed, each with a day and an optional time |
+| `defaultTipoff` | `"18:00"` | Used for a game with no time of its own; Reflect unlocks 2 hours later |
 | `huddleFrom` | `"17:00"` | Sunday Huddle overlay appears after this time |
 | `timezone` | Device local time | All dates are calendar dates (`YYYY-MM-DD`), never UTC timestamps |
 
@@ -205,8 +204,8 @@ else if todayKey < gradingStart   → state "gap"     (Phase 1 complete; any day
 else                              → state "phase2"  (Season mode; day type by weekday)
 
 dayType(todayKey):
-  if weekday == gameDay and state == "phase2"                        → "game"
-  if weekday in trainingDays and todayKey >= preseasonStart          → "training"
+  if any game session on weekday and state == "phase2"               → "game"
+  if any practice session on weekday and todayKey >= preseasonStart  → "training"
   else                                                               → "rest"
 huddle overlay: weekday == "sun" and local time >= huddleFrom and (state == "phase2" or dayNumber >= 7)
 ```

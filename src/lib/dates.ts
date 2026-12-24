@@ -69,3 +69,8 @@ export function atLocalTime(key: DateKey, minutes: number): Date {
   const [y, m, d] = parts(key);
   return new Date(y, m - 1, d, 0, minutes);
 }
+
+/** "6:00 pm" */
+export function formatClock(d: Date): string {
+  return d.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
+}

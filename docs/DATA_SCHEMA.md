@@ -251,8 +251,8 @@ db.version(2).stores({
 | `phase1Start` | ISO date | `"2027-01-31"` |
 | `preseasonStart` | ISO date | `"2027-02-01"` |
 | `gradingStart` | ISO date | `"2027-02-28"` |
-| `trainingDays` | weekday[] | `["tue","thu","sat"]` |
-| `gameDay` | weekday | `"sun"` |
+| `sessions` | `{ id, kind: 'practice' \| 'game', day, time? }[]` | the usual week, no limit; `[{ "id": "game-sun", "kind": "game", "day": "sun", "time": "15:00" }]` |
+| `trainingDays`, `gameDay` | weekday[], weekday | older versions only: read to build `sessions` until it is saved |
 | `defaultTipoff` | HH:MM | `"18:00"` |
 | `huddleFrom` | HH:MM | `"17:00"` |
 | `athleteName` | string | chosen by the athlete; stays on device |
@@ -292,6 +292,7 @@ Days done is the row count of `progress`. Totals only go up; there is no subtrac
   date: '2027-02-02',                    // local calendar date
   moment: 'lockIn' | 'reflect',
   kind: 'practice' | 'game' | 'test',
+  sessionId?: string,                    // which of the day's practices or games (sessions[].id)
   controllable?: string,                 // one, from the list or his own words
   target?: number,                       // 1–5
   playCardId?: string,

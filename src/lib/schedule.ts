@@ -14,13 +14,21 @@ import {
 export type AppStateName = 'before' | 'phase1' | 'gap' | 'phase2';
 export type DayType = 'training' | 'game' | 'rest';
 
+/** One practice or game in the usual week. A day can hold any number of them. */
+export interface TeamSession {
+  id: string;
+  kind: 'practice' | 'game';
+  day: Weekday;
+  /** Start or tip-off, HH:MM. Without one, a game uses `defaultTipoff`. */
+  time?: string;
+}
+
 export interface ScheduleSettings {
   phase1Start: DateKey;
   preseasonStart: DateKey;
   gradingStart: DateKey;
   phase1Length: number;
-  trainingDays: Weekday[];
-  gameDay: Weekday;
+  sessions: TeamSession[];
   defaultTipoff: string; // HH:MM
   postGameUnlockHours: number;
   huddleDay: Weekday;
@@ -52,11 +60,45 @@ export function getAppState(s: ScheduleSettings, key: DateKey): AppState {
   return { ...base, state: 'phase2', daysUntilStart };
 }
 
-export function getDayType(s: ScheduleSettings, key: DateKey): DayType {
+/** Every practice (from preseason) and game (Season only) on this date, earliest first. */
+export function sessionsOn(s: ScheduleSettings, key: DateKey): TeamSession[] {
   const wd = weekday(key);
-  if (wd === s.gameDay && getAppState(s, key).state === 'phase2') return 'game';
-  if (s.trainingDays.includes(wd) && key >= s.preseasonStart) return 'training';
-  return 'rest';
+  const inSeason = getAppState(s, key).state === 'phase2';
+  // A practice with no time sorts first; ties keep the parents' order.
+  const start = (t: TeamSession) =>
+    parseHHMM(t.time ?? (t.kind === 'game' ? s.defaultTipoff : '00:00'));
+  return s.sessions
+    .filter((t) => t.day === wd && (t.kind === 'game' ? inSeason : key >= s.preseasonStart))
+    .sort((a, b) => start(a) - start(b));
+}
+
+/** A day with any game is a game day, even if it also has practice. */
+export function getDayType(s: ScheduleSettings, key: DateKey): DayType {
+  const sessions = sessionsOn(s, key);
+  if (sessions.some((t) => t.kind === 'game')) return 'game';
+  return sessions.length > 0 ? 'training' : 'rest';
+}
+
+/**
+ * The newest of a day's Lock in or Reflect records for one session. Records saved before
+ * sessions had ids match on kind alone.
+ */
+export function routineFor<
+  R extends { moment: 'lockIn' | 'reflect'; kind: string; sessionId?: string },
+>(
+  rows: readonly R[],
+  moment: R['moment'],
+  kind: TeamSession['kind'],
+  sessionId: string | undefined,
+): R | undefined {
+  return rows
+    .filter(
+      (r) =>
+        r.moment === moment &&
+        r.kind === kind &&
+        (!sessionId || !r.sessionId || r.sessionId === sessionId),
+    )
+    .pop();
 }
 
 /** Season only: no earlier Season rest day in the same month. */

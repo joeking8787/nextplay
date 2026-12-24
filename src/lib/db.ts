@@ -3,6 +3,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { StoneId } from '../content/schema.ts';
 import type { DateKey, Weekday } from './dates.ts';
+import type { TeamSession } from './schedule.ts';
 
 export type TotalKey = 'giants' | 'goliath' | 'resets';
 
@@ -10,6 +11,8 @@ export interface SettingsValues {
   phase1Start: DateKey;
   preseasonStart: DateKey;
   gradingStart: DateKey;
+  sessions: TeamSession[];
+  /** Before `sessions`: read only until the parents change the week. */
   trainingDays: Weekday[];
   gameDay: Weekday;
   defaultTipoff: string;
@@ -49,6 +52,8 @@ export interface RoutineRow {
   date: DateKey;
   moment: 'lockIn' | 'reflect';
   kind: 'practice' | 'game' | 'test';
+  /** Which of the day's practices or games (TeamSession id). */
+  sessionId?: string;
   controllable?: string;
   target?: number;
   playCardId?: string;

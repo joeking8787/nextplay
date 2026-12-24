@@ -11,11 +11,11 @@ import { VideoLinkCard } from '../components/VideoTile';
 import { config, moments, phase1, phase2, stones } from '../content/load';
 import { buildToday, type MomentCard, type TodayInput } from '../engine/today';
 import { db, type RoutineRow } from '../lib/db';
-import { todayKey } from '../lib/dates';
+import { formatClock, todayKey } from '../lib/dates';
 import { shouldOfferInstall } from '../lib/install';
 import { chosenLineFor, dayKeyFor, getDay, shouldShowWelcomeBack } from '../lib/phase1';
 import { loadSettings, saveSetting, type Settings } from '../lib/settings';
-import { todaysLockIn } from '../lib/routines';
+import { routinesFor } from '../lib/routines';
 import {
   huddleTalkedThisWeek,
   restPageFor,
@@ -25,7 +25,7 @@ import {
   type ShortInspirePick,
 } from '../lib/season';
 import { sceneFor, weekBanner, type SceneImage } from '../lib/scenes';
-import { getAppState } from '../lib/schedule';
+import { getAppState, routineFor } from '../lib/schedule';
 import { getMyStones } from '../lib/stones';
 import { getTotals, type Totals } from '../lib/totals';
 import { formatDay, useAsync } from '../lib/useAsync';
@@ -112,9 +112,6 @@ function RestCard({ date, pick }: { date: string; pick?: RestPick }) {
 /** Lock in, Reflect and Huddle are rows in one group; everything else is its own card. */
 const isRow = (c: MomentCard) => c.type === 'lockIn' || c.type === 'reflect' || c.type === 'huddle';
 
-const clock = (d?: Date) =>
-  d?.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }) ?? '';
-
 function Moment({
   card,
   routines,
@@ -150,17 +147,23 @@ function Moment({
     case 'lockIn':
     case 'reflect': {
       const lockIn = card.type === 'lockIn';
-      const done = routines.some((r) => r.moment === card.type);
+      const done = !!routineFor(routines, card.type, card.kind, card.sessionId);
       const locked = card.type === 'reflect' && !card.unlocked;
       const spec = lockIn ? moments.lockIn[card.kind] : moments.reflect[card.kind];
+      const when =
+        locked && card.unlocksAt
+          ? `Opens at ${formatClock(card.unlocksAt)}`
+          : `${spec.kicker} · ${spec.minutes} min`;
       return (
         <Row
           scene={sceneFor(card.type)}
           title={lockIn ? 'Lock in' : 'Reflect'}
-          sub={
-            locked ? `Opens at ${clock(card.unlocksAt)}` : `${spec.kicker} · ${spec.minutes} min`
+          sub={card.label ? `${card.label} · ${when}` : when}
+          to={
+            done
+              ? undefined
+              : `/${lockIn ? 'lockin' : 'reflect'}/${card.kind}?session=${encodeURIComponent(card.sessionId)}`
           }
-          to={done ? undefined : `/${lockIn ? 'lockin' : 'reflect'}/${card.kind}`}
           end={done ? 'done' : locked ? 'lock' : 'chevron'}
           endLabel={locked && !done ? 'Still locked' : undefined}
         />
@@ -203,7 +206,7 @@ async function loadExtras(
   date: string,
 ): Promise<{ totals: Totals; routines: RoutineRow[]; season?: SeasonExtras }> {
   const totals = await getTotals();
-  const routines = await db.routines.where('date').equals(date).toArray();
+  const routines = await routinesFor(date);
   const settings = await loadSettings();
   const plan = buildToday({ settings, now: new Date() });
   if (plan.state !== 'phase2') return { totals, routines };
@@ -232,7 +235,7 @@ async function loadToday(date: string): Promise<TodayState> {
   );
   if (welcomeBack) await saveSetting('welcomeBackShownFor', date);
   await saveSetting('lastOpenedDate', date);
-  const tipoff = (await todaysLockIn(date))?.tipoff;
+  const routines = await routinesFor(date);
   const huddleTalked = await huddleTalkedThisWeek(settings, date);
   const { dayNumber } = getAppState(settings, date);
   const yesterdayPlay =
@@ -242,7 +245,7 @@ async function loadToday(date: string): Promise<TodayState> {
   return {
     settings,
     welcomeBack,
-    inputs: { tipoff, huddleTalked, yesterdayPlay, stoneCheckDue },
+    inputs: { routines, huddleTalked, yesterdayPlay, stoneCheckDue },
   };
 }
 
@@ -297,7 +300,13 @@ function TodayBody({
   const cards = rest.filter((c) => !isRow(c));
   const rows = rest.filter(isRow);
   const moment = (card: MomentCard) => (
-    <Moment key={card.type} card={card} routines={routines} date={plan.date} season={season} />
+    <Moment
+      key={'sessionId' in card ? `${card.type}-${card.sessionId}` : card.type}
+      card={card}
+      routines={routines}
+      date={plan.date}
+      season={season}
+    />
   );
   const { daysUntilStart } = getAppState(settings, plan.date);
   const [rough = '', routine] = (config.copy.roughDayLink ?? '').split(/(?<=\?) /);
