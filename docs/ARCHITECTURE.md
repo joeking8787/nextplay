@@ -28,8 +28,8 @@ Why not plain HTML/JS: the app has state (settings, totals, journal, kept cards,
 
 The app has **one routine engine with three moments**: Inspire, Lock in and Reflect (SPEC §2). Build it once and reuse it in Phase 1 and Season mode.
 
-- `src/lib/schedule.ts` decides the **state** (`before | phase1 | gap | phase2`) and the **day type** (`training | game | rest`, plus the `huddle` overlay) for a calendar date.
-- `src/engine/today.ts` turns state + day type + settings + progress into the ordered list of **moment cards** for Today, for example `[chosen, inspire(day 19), lockIn(practice), reflect(practice)]`, or in Season mode `[chosen, shortInspire, lockIn(game), reflect(game, unlocksAt), huddle]`. It is a pure function and fully unit-tested.
+- `src/lib/schedule.ts` decides the **state** (`preseason | season`) and the **day type** (`training | game | rest`, plus the `huddle` overlay) for a calendar date.
+- `src/engine/today.ts` turns state + day type + settings + progress into the ordered list of **moment cards** for Today, for example `[chosen, lockIn(practice), reflect(practice), book(day 19)]`, or in Season mode `[chosen, shortInspire, lockIn(game), reflect(game, unlocksAt), huddle, book]`. It is a pure function and fully unit-tested.
 - `src/engine/steps/` holds the building blocks: `ChosenStep`, `DayPageStep`, `PickControllableStep`, `TargetStep`, `PlayCardStep`, `ImageryStep`, `BattleCardStep`, `HowDidItGoStep`, `DidIDoItStep`, `LogRepsStep`, `OneLineStep`, `BreathPrayerStep`, `ResetRepStep`.
 - `src/engine/routines.ts` lists which steps each moment uses for each kind, read from `content/moments.json` (`lockIn.practice.steps`, `lockIn.game.steps`, `lockIn.test.steps`). Season mode does not get its own engine.
 - Every moment can be skipped. A moment not done by the end of the day disappears; nothing records it as missed.
@@ -123,7 +123,7 @@ It **warns** on:
 
 ## Schedule logic
 
-Implement exactly as in SPEC §4. `getAppState(settings, todayKey)` returns `{ state, dayNumber, phase1Length, daysUntilStart }` and `getDayType(settings, todayKey)` returns `training | game | rest`. `isHuddleTime(settings, now)` and `reflectUnlocksAt(settings, tipoff, todayKey)` handle the time-of-day rules. Unit tests must cover: the day before start, Day 1, Day 28, the gap, grading day, a training day before and after `preseasonStart`, a Sunday before and after Phase 1 Day 7 (Huddle), game Reflect locked and unlocked around tip-off + 2 h, a start date changed to the past/future, month boundaries and DST.
+Implement exactly as in SPEC §4. `getAppState(settings, todayKey)` returns `preseason | season` and `getDayType(settings, todayKey)` returns `training | game | rest`. `isHuddleTime(settings, now)` and `reflectUnlocksAt(settings, tipoff, todayKey)` handle the time-of-day rules. Unit tests must cover: the day before and on grading day, a training day before and after `preseasonStart`, Sunday before and after `huddleFrom` (Huddle), game Reflect locked and unlocked around tip-off + 2 h, the book's place never changing a habit card, month boundaries and DST.
 
 ## Totals
 

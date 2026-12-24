@@ -1,8 +1,8 @@
 // Settings = content/config.json defaults, overridden by what parents saved in IndexedDB.
-import { config, phase1 } from '../content/load.ts';
+import { config } from '../content/load.ts';
 import type { Config } from '../content/schema.ts';
 import { db, type NextPlayDB, type SettingKey, type SettingsValues } from './db.ts';
-import { todayKey, type DateKey, type Weekday } from './dates.ts';
+import type { Weekday } from './dates.ts';
 import type { ScheduleSettings, TeamSession } from './schedule.ts';
 
 export type Settings = ScheduleSettings & Partial<Omit<SettingsValues, keyof ScheduleSettings>>;
@@ -10,24 +10,17 @@ export type Settings = ScheduleSettings & Partial<Omit<SettingsValues, keyof Sch
 const weekly = (kind: TeamSession['kind'], days: readonly Weekday[]): TeamSession[] =>
   days.map((day) => ({ id: `${kind}-${day}`, kind, day }));
 
-/** Defaults from content/config.json. Until Day 1 is saved (`startPhase1`), it is today. */
-export function defaultSettings(
-  cfg: Config = config,
-  phase1Length: number = phase1.lengthDays,
-  today: DateKey = todayKey(),
-): ScheduleSettings {
+/** Defaults from content/config.json. */
+export function defaultSettings(cfg: Config = config): ScheduleSettings {
   const d = cfg.defaults;
   return {
-    phase1Start: d.phase1Start ?? today,
     preseasonStart: cfg.anchors.preseasonStart,
     gradingStart: cfg.anchors.gradingStart,
-    phase1Length,
     sessions: [...weekly('practice', d.trainingDays), ...weekly('game', [d.gameDay])],
     defaultTipoff: d.defaultTipoff,
     postGameUnlockHours: d.postGameUnlockHours,
     huddleDay: d.huddleDay,
     huddleFrom: d.huddleFrom,
-    huddleFromPhase1Day: d.huddleFromPhase1Day,
   };
 }
 
@@ -61,15 +54,6 @@ export async function saveSetting<K extends SettingKey>(
   database: NextPlayDB = db,
 ): Promise<void> {
   await database.settings.put({ key, value });
-}
-
-/** His first open of Today is Day 1. Does nothing once Day 1 is saved. */
-export async function startPhase1(today: DateKey, database: NextPlayDB = db): Promise<void> {
-  await database.transaction('rw', database.settings, async () => {
-    if (await database.settings.get('phase1Start')) return;
-    const { phase1Start } = defaultSettings(undefined, undefined, today);
-    await saveSetting('phase1Start', phase1Start, database);
-  });
 }
 
 /** Changes the week's practices and games. In one transaction, so quick taps never lose one. */

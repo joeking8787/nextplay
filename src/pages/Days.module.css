@@ -34,10 +34,6 @@
   border-color: var(--np-accent);
   color: var(--np-on-accent);
 }
-.locked .num,
-.locked .title {
-  color: var(--np-text-2);
-}
 .title {
   font-family: var(--np-font-display);
   font-size: var(--np-size-title);

@@ -1,13 +1,11 @@
 {
   "appName": "NEXT PLAY",
-  "contentVersion": "2026-12-22",
+  "contentVersion": "2026-12-24",
   "anchors": {
     "preseasonStart": "2027-02-01",
     "gradingStart": "2027-02-28"
   },
   "defaults": {
-    "phase1StartStrategy": "firstOpen",
-    "phase1Start": null,
     "trainingDays": [
       "tue",
       "thu",
@@ -19,7 +17,6 @@
     "postGameUnlockHours": 2,
     "huddleDay": "sun",
     "huddleFrom": "17:00",
-    "huddleFromPhase1Day": 7,
     "welcomeBackAfterDays": 3
   },
   "resetCue": {
@@ -86,9 +83,8 @@
     "stonesEditHint": "Change your stones any time in Journal.",
     "questionYes": "That's it. {answer}.",
     "questionOther": "Here's the one to hold on to: {answer}.",
-    "daysNextOpen": "Day {day} opens {date}. A new day opens each morning, and every open day stays here.",
-    "daysAllOpen": "All 28 days stay here to revisit.",
-    "stonesLookAhead": "Look ahead"
+    "daysAnyOrder": "Read them in any order. Go back or skip ahead whenever you like.",
+    "bookAllRead": "You've read all 28. Open any day again."
   },
   "playCards": [
     {

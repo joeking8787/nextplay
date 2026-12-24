@@ -32,7 +32,6 @@ const at = (y: number, m: number, d: number, h = 9) => {
 beforeEach(async () => {
   await resetApp();
   await saveSetting('onboarded', true);
-  await saveSetting('phase1Start', '2027-01-31');
 });
 afterEach(() => vi.useRealTimers());
 
@@ -186,22 +185,17 @@ describe('Reflect', () => {
 });
 
 describe('screens', () => {
-  it('Days lists every day by title and says when the next one opens', async () => {
-    at(2027, 2, 1); // Day 2
+  it('Days opens every day, in any order', async () => {
     open('/days');
-    expect(await screen.findByText('Day 2 of 28')).toBeInTheDocument();
-    expect(screen.getByText(/^Day 3 opens Tuesday 2 Feb/)).toBeInTheDocument();
+    expect(await screen.findByText('0 of 28 done')).toBeInTheDocument();
     for (const d of phase1.days) expect(screen.getByText(d.title)).toBeInTheDocument();
     const days = screen.getAllByRole('link').map((a) => a.getAttribute('href') ?? '');
-    expect(days.filter((h) => h.startsWith('/day/'))).toEqual(['/day/1', '/day/2']);
+    expect(days.filter((h) => h.startsWith('/day/'))).toEqual(
+      phase1.days.map((d) => `/day/${d.day}`),
+    );
   });
 
-  it('Journal says Look ahead until Day 7, then Pick my stones', async () => {
-    at(2027, 2, 5); // Day 6
-    const before = open('/journal');
-    expect(await screen.findByRole('link', { name: 'Look ahead' })).toBeInTheDocument();
-    before.unmount();
-    at(2027, 2, 6);
+  it('Journal lets him pick his stones any time', async () => {
     open('/journal');
     expect(await screen.findByRole('link', { name: 'Pick my stones' })).toBeInTheDocument();
   });

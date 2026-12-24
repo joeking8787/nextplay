@@ -24,7 +24,7 @@ import { addDays } from '../../src/lib/dates';
 import { Huddle } from '../../src/pages/Huddle';
 
 const at = (d: string, hm = '09:00') => new Date(`${d}T${hm}:00`);
-const s = { ...defaultSettings(), phase1Start: '2027-01-31' };
+const s = defaultSettings();
 const refOf = (p: Awaited<ReturnType<typeof restPageFor>>) =>
   p.kind === 'kept' ? p.card.verseRef : p.day.verse.ref;
 
@@ -32,11 +32,11 @@ describe('M6 Season mode', () => {
   beforeEach(() => resetApp());
 
   it('switches to Season mode on 28 Feb 2027 with no action', () => {
-    expect(buildToday({ settings: s, now: at('2027-02-27') }).state).toBe('phase1'); // Day 28
+    expect(buildToday({ settings: s, now: at('2027-02-27') }).state).toBe('preseason');
     const p = buildToday({ settings: s, now: at('2027-02-28') });
-    expect(p.state).toBe('phase2');
+    expect(p.state).toBe('season');
     expect(p.dayType).toBe('game');
-    expect(p.cards.map((c) => c.type)).toEqual(['chosen', 'inspire', 'lockIn', 'reflect']);
+    expect(p.cards.map((c) => c.type)).toEqual(['chosen', 'inspire', 'lockIn', 'reflect', 'book']);
     expect(seasonWeek(s, '2027-02-28')).toBe(1);
     expect(seasonWeek(s, '2027-03-07')).toBe(2);
   });
@@ -45,7 +45,11 @@ describe('M6 Season mode', () => {
     const tue = buildToday({ settings: s, now: at('2027-03-02') });
     expect(tue.cards[1]).toEqual({ type: 'inspire', variant: 'short' });
     const mon = buildToday({ settings: s, now: at('2027-03-01') });
-    expect(mon.cards).toEqual([{ type: 'chosen' }, { type: 'inspire', variant: 'restScripture' }]);
+    expect(mon.cards).toEqual([
+      { type: 'chosen' },
+      { type: 'inspire', variant: 'restScripture' },
+      { type: 'book' },
+    ]);
   });
 
   it('game Reflect is locked at tip-off + 1 h 59 min and open at + 2 h', () => {
@@ -93,10 +97,10 @@ describe('M6 Season mode', () => {
     expect((await shortInspireFor('2027-03-06')).kind).toBe('kept');
   });
 
-  it('Huddle asks one question a week, from Phase 1 Day 7 and from gradingStart', () => {
+  it('Huddle asks one question a week, before the season and from gradingStart', () => {
     const q = phase2.huddleQuestions;
-    expect(huddleQuestion(s, '2027-02-07')).toBe(q[0]); // first Sunday from Day 7
-    expect(huddleQuestion(s, '2027-02-14')).toBe(q[1]);
+    const before = q.map((_, i) => huddleQuestion(s, addDays('2026-08-02', i * 7)));
+    expect(new Set(before)).toEqual(new Set(q));
     expect(huddleQuestion(s, '2027-02-28')).toBe(q[0]); // Season week 1
     expect(huddleQuestion(s, '2027-03-07')).toBe(q[1]);
     expect(huddleQuestion(s, '2027-03-09')).toBe(q[1]); // same week's question on Tuesday
@@ -153,9 +157,9 @@ describe('M6 Season mode', () => {
     expect(await getTotals()).toEqual(before);
     expect(await listKept()).toHaveLength(1);
     expect(await db.plays.count()).toBe(1);
-    expect(buildToday({ settings: next, now: at('2028-02-26') }).state).toBe('gap');
+    expect(buildToday({ settings: next, now: at('2028-02-26') }).state).toBe('preseason');
     const day1 = buildToday({ settings: next, now: at('2028-02-27') });
-    expect(day1).toMatchObject({ state: 'phase2', dayType: 'game' });
+    expect(day1).toMatchObject({ state: 'season', dayType: 'game' });
     expect(seasonWeek(next, '2028-02-27')).toBe(1);
     expect(huddleQuestion(next, '2028-02-27')).toBe(phase2.huddleQuestions[0]);
   });

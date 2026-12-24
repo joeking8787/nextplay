@@ -239,8 +239,8 @@
   },
   "welcomeBack": {
     "title": "WELCOME BACK. NEXT PLAY.",
-    "body": "Nothing to catch up on. Today is Day {day}, and it starts right here.",
-    "footer": "The days you were away are still in Days whenever you want them."
+    "body": "Nothing to catch up on. Your book is open at Day {day}, or pick any day you like.",
+    "footer": "All 28 days are in Days whenever you want them."
   },
   "welcome": {
     "title": "Welcome to Next Play",

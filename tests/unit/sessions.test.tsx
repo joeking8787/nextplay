@@ -24,7 +24,6 @@ const links = () => screen.getAllByRole('link').map((a) => a.getAttribute('href'
 beforeEach(async () => {
   await resetApp();
   await saveSetting('onboarded', true);
-  await saveSetting('phase1Start', '2027-01-31');
   await saveSetting('installAsked', true);
 });
 afterEach(() => vi.useRealTimers());

@@ -105,7 +105,7 @@ export function ScheduleFields({
     key: K,
     value: Parameters<typeof saveSetting<K>>[1],
   ) => void saveSetting(key, value).then(onSaved);
-  const date = (key: 'phase1Start' | 'preseasonStart' | 'gradingStart', label: string) => (
+  const date = (key: 'preseasonStart' | 'gradingStart', label: string) => (
     <Field label={label}>
       <input
         type="date"
@@ -117,7 +117,6 @@ export function ScheduleFields({
   );
   return (
     <>
-      {full && date('phase1Start', 'Day 1 of Phase 1')}
       {full && date('preseasonStart', 'Preseason training starts')}
       {full && date('gradingStart', 'Season (grading) starts')}
       {full && (

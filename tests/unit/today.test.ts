@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildToday, type MomentCard } from '../../src/engine/today';
 import { defaultSettings } from '../../src/lib/settings';
 
-const s = { ...defaultSettings(), phase1Start: '2027-01-31' };
+const s = defaultSettings();
 const at = (key: string, hh = 9, mm = 0): Date => {
   const [y, m, d] = key.split('-').map(Number) as [number, number, number];
   return new Date(y, m - 1, d, hh, mm);
@@ -20,62 +20,42 @@ describe('Today engine (SPEC §2 day-type table)', () => {
     }
   });
 
-  it('before start: countdown with Day 1 preview, no routines', () => {
-    const p = buildToday({ settings: s, now: at('2027-01-26') }); // a Tuesday
-    expect(p.state).toBe('before');
-    expect(p.cards).toEqual([
-      { type: 'chosen' },
-      { type: 'countdown', daysUntilStart: 5, previewDay: 1 },
-    ]);
-  });
-
-  it('Phase 1 rest: Inspire only (numbered day)', () => {
-    const p = buildToday({ settings: s, now: at('2027-02-03') }); // Wed, Day 4
+  it('before preseason: only the book, even on a practice weekday', () => {
+    const p = buildToday({ settings: s, now: at('2027-01-26'), bookDay: 5 }); // a Tuesday
     expect(p.dayType).toBe('rest');
-    expect(p.cards).toEqual([
-      { type: 'chosen' },
-      { type: 'inspire', variant: 'phase1Day', dayNumber: 4 },
-    ]);
+    expect(p.cards).toEqual([{ type: 'chosen' }, { type: 'book', dayNumber: 5 }]);
   });
 
-  it('Phase 1 training before preseasonStart is rest (Inspire only)', () => {
-    const early = { ...s, phase1Start: '2027-01-10' };
-    expect(types(buildToday({ settings: early, now: at('2027-01-26') }).cards)).toEqual([
-      'chosen',
-      'inspire:phase1Day',
-    ]);
-  });
-
-  it('Phase 1 training: Inspire + Lock in + Reflect (practice)', () => {
-    const p = buildToday({ settings: s, now: at('2027-02-02') }); // Tue, Day 3
+  it('preseason training: Lock in + Reflect (practice), then the book', () => {
+    const p = buildToday({ settings: s, now: at('2027-02-02'), bookDay: 3 });
     expect(p.cards).toEqual([
       { type: 'chosen' },
-      { type: 'inspire', variant: 'phase1Day', dayNumber: 3 },
       { type: 'lockIn', kind: 'practice', sessionId: 'practice-tue' },
       { type: 'reflect', kind: 'practice', sessionId: 'practice-tue', unlocked: true },
+      { type: 'book', dayNumber: 3 },
     ]);
   });
 
-  it('Phase 1 has no game days, and Huddle from Day 7 on Sunday evening', () => {
+  it('no game before the season, and Huddle every Sunday evening', () => {
     expect(types(buildToday({ settings: s, now: at('2027-01-31', 19) }).cards)).toEqual([
       'chosen',
-      'inspire:phase1Day',
-    ]);
-    expect(types(buildToday({ settings: s, now: at('2027-02-07', 19) }).cards)).toEqual([
-      'chosen',
-      'inspire:phase1Day',
       'huddle',
+      'book',
     ]);
   });
 
-  it('gap: replay Inspire, routines on training days', () => {
-    const early = { ...s, phase1Start: '2027-01-24' };
-    expect(types(buildToday({ settings: early, now: at('2027-02-23') }).cards)).toEqual([
-      'chosen',
-      'inspire:replay',
-      'lockIn:practice',
-      'reflect:practice',
-    ]);
+  it('the two streams are independent: his place in the book changes no habit', () => {
+    for (let i = 0; i < 60; i++) {
+      const now = new Date(2027, 0, 20 + i, 19);
+      const habits = (bookDay?: number) =>
+        buildToday({ settings: s, now, bookDay }).cards.filter((c) => c.type !== 'book');
+      expect(habits(1)).toEqual(habits(20));
+      expect(habits()).toEqual(habits(20));
+      expect(buildToday({ settings: s, now, bookDay: 9 }).cards.at(-1)).toEqual({
+        type: 'book',
+        dayNumber: 9,
+      });
+    }
   });
 
   it('Season training: short Inspire + Lock in + Reflect', () => {
@@ -84,6 +64,7 @@ describe('Today engine (SPEC §2 day-type table)', () => {
       'inspire:short',
       'lockIn:practice',
       'reflect:practice',
+      'book',
     ]);
   });
 
@@ -91,6 +72,7 @@ describe('Today engine (SPEC §2 day-type table)', () => {
     expect(types(buildToday({ settings: s, now: at('2027-03-03') }).cards)).toEqual([
       'chosen',
       'inspire:restScripture',
+      'book',
     ]);
   });
 
@@ -101,6 +83,7 @@ describe('Today engine (SPEC §2 day-type table)', () => {
       'inspire:short',
       'lockIn:game',
       'reflect:game',
+      'book',
     ]);
     const reflect = morning.cards[3] as Extract<MomentCard, { type: 'reflect' }>;
     expect(reflect.unlocked).toBe(false);
@@ -113,6 +96,7 @@ describe('Today engine (SPEC §2 day-type table)', () => {
       'lockIn:game',
       'reflect:game',
       'huddle',
+      'book',
     ]);
     expect((evening.cards[3] as Extract<MomentCard, { type: 'reflect' }>).unlocked).toBe(true);
 

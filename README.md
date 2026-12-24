@@ -41,12 +41,11 @@ This folder is everything Claude Code needs to build **NEXT PLAY**, a private, o
 
 | Event | Date |
 | --- | --- |
-| Phase 1 "Building Your Slingshot" Day 1 (default) | The day he first opens the app |
+| The 28-day book, "Building Your Slingshot" | Any time, any order: no dates |
 | Pre-season training starts (3x weekly): Lock in and Reflect appear on training days | Monday 1 February 2027 |
-| Phase 1 Day 28 | 27 days after Day 1 |
 | Grading games start = Season mode Day 1 | Sunday 28 February 2027 |
 
-To start on a different day, change Day 1 in Settings. Everything recalculates.
+The practice and game reminders on Today follow these dates. The book never does.
 
 ## Bible text
 

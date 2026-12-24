@@ -407,8 +407,6 @@ export const Config = z.strictObject({
   contentVersion: isoDate,
   anchors: z.strictObject({ preseasonStart: isoDate, gradingStart: isoDate }),
   defaults: z.strictObject({
-    phase1StartStrategy: z.literal('firstOpen'),
-    phase1Start: isoDate.nullable(),
     trainingDays: z.array(weekday),
     trainingDaysNote: z.string().optional(),
     gameDay: weekday,
@@ -416,7 +414,6 @@ export const Config = z.strictObject({
     postGameUnlockHours: z.number().min(0),
     huddleDay: weekday,
     huddleFrom: hhmm,
-    huddleFromPhase1Day: z.number().int().min(1),
     welcomeBackAfterDays: z.number().int().min(1),
   }),
   resetCue: z.strictObject({

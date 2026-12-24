@@ -8,7 +8,6 @@ import type { TeamSession } from './schedule.ts';
 export type TotalKey = 'giants' | 'goliath' | 'resets';
 
 export interface SettingsValues {
-  phase1Start: DateKey;
   preseasonStart: DateKey;
   gradingStart: DateKey;
   sessions: TeamSession[];
@@ -25,7 +24,6 @@ export interface SettingsValues {
   onboarded: boolean;
   lastOpenedDate: DateKey;
   welcomeBackShownFor: DateKey;
-  previewAll: boolean;
   starredStones: StoneId[];
   stonesStatus: 'none' | 'draft' | 'carried';
   yesterdayPlayShownFor: DateKey;
@@ -44,6 +42,7 @@ export interface TotalRow {
 }
 export interface ProgressRow {
   dayKey: string;
+  /** When he first read the day through to Today's play. */
   firstOpenedAt: string;
   completedResetAt?: string;
 }

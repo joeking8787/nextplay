@@ -57,7 +57,9 @@ export function Stones() {
                 </li>
               ))}
             </ol>
-            <p className={ui.cardText}>You'll pick your stones on Day {stones.moments.pick.day}</p>
+            <p className={ui.cardText}>
+              Pick them in Journal any time, or on Day {stones.moments.pick.day} of the book
+            </p>
             <Link to="/day/1/stones?look" className={ui.link}>
               Look at the stones
             </Link>

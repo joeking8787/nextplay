@@ -16,32 +16,15 @@ import { config } from '../content/load';
 import type { Day, InspirationDay, ScriptureDay } from '../content/schema';
 import { todayKey } from '../lib/dates';
 import { saveDayAnswer } from '../lib/journal';
-import {
-  afterDay,
-  countsAsDone,
-  dayKeyFor,
-  daySteps,
-  dayStepTotal,
-  getDay,
-  lastOpenableDay,
-  type DayStep,
-} from '../lib/phase1';
+import { afterDay, dayKeyFor, daySteps, dayStepTotal, getDay, type DayStep } from '../lib/phase1';
 import { sceneFor, weekBanner } from '../lib/scenes';
 import { sceneForClip } from '../lib/videos';
 import { markDayDone } from '../lib/totals';
-import { useSettings } from '../lib/useSettings';
 
 export function DayPage() {
   const n = Number(useParams().n);
   const day = getDay(n);
-  const settings = useSettings();
-  useEffect(() => {
-    if (settings && day && countsAsDone(settings, day.day, todayKey()))
-      void markDayDone(dayKeyFor(day.day));
-  }, [settings, day]);
   if (!day) return <Navigate to="/days" replace />;
-  if (!settings) return null; // never flash a day that is still locked
-  if (n > lastOpenableDay(settings, todayKey())) return <Navigate to="/days" replace />;
   return day.type === 'inspiration' ? (
     <Inspiration key={n} day={day} />
   ) : (
@@ -67,6 +50,11 @@ function DaySteps({ day, render }: { day: Day; render: (step: DayStep) => ReactN
     document.documentElement.scrollTop = 0;
     main.current?.querySelector('h1')?.focus({ preventScroll: true });
   }, [at]);
+  // Reaching Today's play is reading the day. Looking ahead at its first page isn't.
+  const read = at === steps.length;
+  useEffect(() => {
+    if (read) void markDayDone(dayKeyFor(day.day));
+  }, [read, day]);
   const go = (to: number) => setParams({ step: String(to) }, { replace: true });
   const devotion = day.type === 'scripture' && day.devotion;
   return (

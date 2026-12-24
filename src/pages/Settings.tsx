@@ -87,16 +87,6 @@ export function Settings() {
       {settings && !locked && (
         <>
           <ScheduleFields settings={settings} onSaved={reload} />
-          <Field label="Preview any day">
-            <button
-              type="button"
-              className={ui.option}
-              aria-pressed={!!settings.previewAll}
-              onClick={() => void saveSetting('previewAll', !settings.previewAll).then(reload)}
-            >
-              {settings.previewAll ? 'Preview on: every day opens' : 'Preview off'}
-            </button>
-          </Field>
           <div className={ui.group}>
             <Row
               scene={sceneFor('carRide')}
