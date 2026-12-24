@@ -21,6 +21,10 @@ export interface SettingsValues {
   parentPinHash: string;
   /** He answered the Home Screen prompt once, either way: don't ask again. */
   installAsked: boolean;
+  /** He answered the reminders row once, either way. */
+  remindersAsked: boolean;
+  /** What the sender was last told, while reminders are on. This phone only: never in a backup. */
+  remindersSent: string;
   onboarded: boolean;
   lastOpenedDate: DateKey;
   welcomeBackShownFor: DateKey;

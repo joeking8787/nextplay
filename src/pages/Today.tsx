@@ -14,6 +14,7 @@ import { db, type RoutineRow } from '../lib/db';
 import { addDays, formatClock, todayKey } from '../lib/dates';
 import { shouldOfferInstall } from '../lib/install';
 import { chosenLineFor, getDay, nextInBook, readOn, shouldShowWelcomeBack } from '../lib/phase1';
+import { shouldOfferReminders } from '../lib/push';
 import { loadSettings, saveSetting, type Settings } from '../lib/settings';
 import { routinesFor } from '../lib/routines';
 import {
@@ -342,6 +343,16 @@ function TodayBody({
           Pick any day
         </Link>
       </section>
+      {shouldOfferReminders(settings) && (
+        <div className={ui.group}>
+          <Row
+            scene={sceneFor('lockIn')}
+            title={moments.reminders.rowTitle}
+            sub={moments.reminders.rowSub}
+            to="/reminders"
+          />
+        </div>
+      )}
       {shouldOfferInstall(settings) && (
         <div className={ui.group}>
           <Row

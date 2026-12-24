@@ -19,6 +19,14 @@
     "huddleFrom": "17:00",
     "welcomeBackAfterDays": 3
   },
+  "reminders": {
+    "senderUrl": null,
+    "beforeMinutes": 60,
+    "practiceMinutes": 120,
+    "untimedAt": "07:30",
+    "quietFrom": "21:30",
+    "quietUntil": "06:00"
+  },
   "resetCue": {
     "name": "Ball it up · Blow it out · Next",
     "short": "Ball · Blow · Next",
@@ -65,7 +73,7 @@
     "journalHeader": "Private. Only you can read this.",
     "settingsPrivacy": "Settings can't open his journal or moods. By design.",
     "roughDayLink": "Rough day? There's a routine for that.",
-    "reminderNote": "The app can't send reminders. Set an iPhone Shortcut to open Next Play at this time.",
+    "reminderNote": "The app can't send reminders yet. Set an iPhone Shortcut to open Next Play at this time.",
     "ownWordsLabel": "My words",
     "todaysPlayTitle": "TODAY'S PLAY",
     "catchLine": "Catch the lie. Then say it out loud:",

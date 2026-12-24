@@ -51,6 +51,7 @@ describe('routes', () => {
       '/journal',
       '/journal/stones',
       '/settings',
+      '/reminders',
       '/settings/car-ride',
     ]);
   });

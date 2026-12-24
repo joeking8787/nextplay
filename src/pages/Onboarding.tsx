@@ -9,6 +9,7 @@ import { ScheduleFields } from '../components/ScheduleFields';
 import ui from '../components/ui.module.css';
 import { config, moments } from '../content/load';
 import { hashPin, isPin } from '../lib/pin';
+import { canRemind } from '../lib/push';
 import { sceneFor } from '../lib/scenes';
 import { loadSettings, saveSetting } from '../lib/settings';
 import { useAsync } from '../lib/useAsync';
@@ -115,7 +116,9 @@ export function AthleteSetup() {
           onChange={(e) => setTime(e.target.value)}
         />
       </Field>
-      <p className={ui.muted}>{config.copy.reminderNote}</p>
+      <p className={ui.muted}>
+        {canRemind() ? moments.reminders.setupNote : config.copy.reminderNote}
+      </p>
       <button type="button" className={ui.btnPrimary} onClick={() => void done()}>
         Let's go
       </button>

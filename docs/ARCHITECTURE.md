@@ -158,4 +158,4 @@ Database name `nextplay`, version 2 (version 2 adds `myStones`; see `docs/DATA_S
 
 ## Reminders
 
-No push in v1. Athlete setup shows how to add an iPhone Shortcuts personal automation ("Time of day → Open URL" with the app URL). Do not implement Web Push or any notification to parents.
+Opt-in web push, sent by a small Cloudflare Worker (`sender/`, `wrangler.jsonc`). `src/lib/reminders.ts` decides what is due and is shared by the app's tests and the sender; `src/lib/push.ts` handles permission and keeps the sender's copy of the week up to date; `public/push.js` shows the notification from the service worker. See `docs/REMINDERS.md`. No notification ever goes to parents.

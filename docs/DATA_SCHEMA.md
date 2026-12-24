@@ -39,6 +39,7 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
     "huddleFrom": "17:00",
     "welcomeBackAfterDays": 3
   },
+  "reminders": { "senderUrl": null, "beforeMinutes": 60, "practiceMinutes": 120, "untimedAt": "07:30", "quietFrom": "21:30", "quietUntil": "06:00" },
   "resetCue": { "id": "ball-blow-next", "name": "Ball it up · Blow it out · Next", "short": "Ball · Blow · Next", "seconds": 30, "steps": ["(ball, blow, next; see file)"], "fistsCue": "Fists? Ball it up.", "coachingPoints": ["..."] },
   "copy": { "welcomeBack": "Welcome back. Next play.", "...": "..." },
   "playCards": ["(Goliath, Next shot, Stuck question; see file)"],
@@ -252,7 +253,9 @@ db.version(2).stores({
 | `defaultTipoff` | HH:MM | `"18:00"` |
 | `huddleFrom` | HH:MM | `"17:00"` |
 | `athleteName` | string | chosen by the athlete; stays on device |
-| `inspireTime` | string | `"6:45 am"`, only shown in the Shortcuts guide |
+| `inspireTime` | HH:MM | `"06:45"`; morning reminder, empty for none |
+| `remindersAsked` | boolean | he answered the reminders row once, so Today stops offering it |
+| `remindersSent` | string | what the sender was last told, while reminders are on; never exported or imported |
 | `parentPinHash` | string | `sha256(salt + pin)` |
 | `installAsked` | boolean | he answered the Home Screen prompt once (either way), so it isn't shown again |
 | `onboarded` | boolean | `true` |

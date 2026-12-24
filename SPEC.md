@@ -223,6 +223,10 @@ huddle overlay: weekday == "sun" and local time >= huddleFrom
 - After 3+ days away, Home shows "Welcome back. Next play." once.
 - A Lock in or Reflect that wasn't done simply disappears at the end of the day. It is never listed as missed.
 
+### Reminders
+
+If he turns them on, his phone gets push reminders before and after practices and games, on Sunday for the Huddle, and in the morning about his stones if he picks a time. They follow the habits stream only, never the book. Timing, wording and what the sender may know are in `docs/REMINDERS.md`.
+
 ## 5. Hard moments and parents
 
 ### SOS reset (one tap, no logging)
@@ -308,6 +312,7 @@ Hash-based (see ARCHITECTURE).
 | `#/setup/parent` | Parent setup |
 | `#/setup/athlete` | Athlete setup |
 | `#/` | Today (Phase 1 or Season mode; Welcome back shows here once) |
+| `#/reminders` | Turn push reminders on or off, and the morning time |
 | `#/day/:n` | Phase 1 day page (inspiration or scripture) |
 | `#/day/:n/stones` | Stone moment for that day (intro, pick, check, season or carry) |
 | `#/day/:n/reset` | Reset rep at the end of a session |
@@ -408,4 +413,4 @@ If `clip` is `null`, or `reviewed` is false, the video tile shows "Clip coming s
 
 ## 8. Out of scope for v1
 
-Accounts, cloud sync, push notifications (use an iPhone Shortcuts automation instead), parent dashboards, social features (including sending messages or summaries to parents), analytics, Apple Watch, voice notes (planned for v2), and anything used **during** games or practices (Lock in and Reflect are before and after only).
+Accounts, cloud sync, notifications to parents, parent dashboards, social features (including sending messages or summaries to parents), analytics, Apple Watch, voice notes (planned for v2), and anything used **during** games or practices (Lock in and Reflect are before and after only).

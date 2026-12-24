@@ -402,6 +402,9 @@ export const Scenes = z.strictObject({
   videoPositions: z.array(objectPosition).min(1),
 });
 
+/** What a notification says. Short, so a phone shows it whole. */
+const ReminderMessage = z.strictObject({ title: text.max(40), body: text.max(110) });
+
 export const Config = z.strictObject({
   appName: text,
   contentVersion: isoDate,
@@ -415,6 +418,18 @@ export const Config = z.strictObject({
     huddleDay: weekday,
     huddleFrom: hhmm,
     welcomeBackAfterDays: z.number().int().min(1),
+  }),
+  /** Push reminders. `senderUrl` is the sender's address (docs/REMINDERS.md); null = not set up. */
+  reminders: z.strictObject({
+    senderUrl: z
+      .string()
+      .regex(/^https:\/\/[a-z0-9.-]+$/)
+      .nullable(),
+    beforeMinutes: z.number().int().min(0),
+    practiceMinutes: z.number().int().min(0),
+    untimedAt: hhmm,
+    quietFrom: hhmm,
+    quietUntil: hhmm,
   }),
   resetCue: z.strictObject({
     id: z.literal('ball-blow-next'),
@@ -547,6 +562,36 @@ export const Moments = z.strictObject({
     privacyFooter: text,
   }),
   welcomeBack: z.strictObject({ title: text, body: text, footer: text }),
+  reminders: z.strictObject({
+    messages: z.strictObject({
+      morning: z.array(ReminderMessage).min(1),
+      practice: ReminderMessage,
+      practiceUntimed: ReminderMessage,
+      game: ReminderMessage,
+      reflect: ReminderMessage,
+      huddle: ReminderMessage,
+    }),
+    welcome: ReminderMessage,
+    page: z.strictObject({
+      title: text,
+      line: text,
+      morningLabel: text,
+      morningNote: text,
+      privacy: text,
+      turnOn: text,
+      turnOff: text,
+      notNow: text,
+      turnedOn: text,
+      turnedOff: text,
+      blocked: text,
+      failed: text,
+      unavailable: text,
+    }),
+    rowTitle: text,
+    rowSub: text,
+    settingsSub: text,
+    setupNote: text,
+  }),
   install: z.strictObject({
     title: text,
     line: text,
