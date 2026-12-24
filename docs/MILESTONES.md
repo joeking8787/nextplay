@@ -1,6 +1,6 @@
 # Milestones
 
-Each milestone is one pull request covering all its items; the item IDs (M2-1, M2-2, …) are checklist entries inside it. Turn each milestone into a GitHub issue with the milestone ID as a prefix. **Target: M1–M5 shipped before the Phase 1 start date (default Sunday 31 January 2027)**, because Lock in and Reflect start on Monday 1 February. M6 (Season mode) must ship before Sunday 28 February 2027. For an earlier pilot, ship M1–M3 and set an earlier start date.
+Each milestone is one pull request covering all its items; the item IDs (M2-1, M2-2, …) are checklist entries inside it. Turn each milestone into a GitHub issue with the milestone ID as a prefix. **Target: M1–M5 shipped before the Phase 1 start date (now the day he first opens the app)**, because Lock in and Reflect start on Monday 1 February. M6 (Season mode) must ship before Sunday 28 February 2027. For an earlier pilot, ship M1–M3 and set an earlier start date.
 
 ## M1: Scaffold and deploy
 

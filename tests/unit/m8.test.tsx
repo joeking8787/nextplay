@@ -32,6 +32,7 @@ const at = (y: number, m: number, d: number, h = 9) => {
 beforeEach(async () => {
   await resetApp();
   await saveSetting('onboarded', true);
+  await saveSetting('phase1Start', '2027-01-31');
 });
 afterEach(() => vi.useRealTimers());
 

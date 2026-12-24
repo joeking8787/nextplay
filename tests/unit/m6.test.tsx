@@ -24,7 +24,7 @@ import { addDays } from '../../src/lib/dates';
 import { Huddle } from '../../src/pages/Huddle';
 
 const at = (d: string, hm = '09:00') => new Date(`${d}T${hm}:00`);
-const s = defaultSettings();
+const s = { ...defaultSettings(), phase1Start: '2027-01-31' };
 const refOf = (p: Awaited<ReturnType<typeof restPageFor>>) =>
   p.kind === 'kept' ? p.card.verseRef : p.day.verse.ref;
 

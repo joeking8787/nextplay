@@ -10,7 +10,7 @@ import { defaultSettings, loadSettings, saveSetting } from '../../src/lib/settin
 import { getTotals } from '../../src/lib/totals';
 
 const at = (d: string, h = 9) => new Date(`${d}T${String(h).padStart(2, '0')}:00:00`);
-const kinds = (d: string, s = defaultSettings()) =>
+const kinds = (d: string, s = { ...defaultSettings(), phase1Start: '2027-01-31' }) =>
   buildToday({ settings: s, now: at(d) }).cards.map((c) => c.type);
 
 describe('M5 Lock in and Reflect', () => {

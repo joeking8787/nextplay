@@ -407,7 +407,7 @@ export const Config = z.strictObject({
   contentVersion: isoDate,
   anchors: z.strictObject({ preseasonStart: isoDate, gradingStart: isoDate }),
   defaults: z.strictObject({
-    phase1StartStrategy: z.literal('gradingStartMinusLength'),
+    phase1StartStrategy: z.literal('firstOpen'),
     phase1Start: isoDate.nullable(),
     trainingDays: z.array(weekday),
     trainingDaysNote: z.string().optional(),

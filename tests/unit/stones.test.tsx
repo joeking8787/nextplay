@@ -22,7 +22,7 @@ import {
 } from '../../src/lib/stones';
 import { getTotals } from '../../src/lib/totals';
 
-const s = defaultSettings(); // Day 1 = 31 Jan 2027, Season = 28 Feb 2027
+const s = { ...defaultSettings(), phase1Start: '2027-01-31' }; // Day 1 = 31 Jan 2027, Season = 28 Feb 2027
 const pick = (stoneId: 'brave' | 'thankful' | 'joyful' | 'respect' | 'honest'): StonePick => ({
   source: 'catalogue',
   stoneId,
@@ -46,6 +46,7 @@ const onDay = (n: number) => {
 beforeEach(async () => {
   await resetApp();
   await saveSetting('onboarded', true);
+  await saveSetting('phase1Start', '2027-01-31');
 });
 afterEach(() => vi.useRealTimers());
 

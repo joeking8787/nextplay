@@ -6,7 +6,7 @@
     "gradingStart": "2027-02-28"
   },
   "defaults": {
-    "phase1StartStrategy": "gradingStartMinusLength",
+    "phase1StartStrategy": "firstOpen",
     "phase1Start": null,
     "trainingDays": [
       "tue",

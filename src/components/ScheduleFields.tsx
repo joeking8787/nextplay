@@ -117,7 +117,7 @@ export function ScheduleFields({
   );
   return (
     <>
-      {date('phase1Start', 'Day 1 of Phase 1')}
+      {full && date('phase1Start', 'Day 1 of Phase 1')}
       {full && date('preseasonStart', 'Preseason training starts')}
       {full && date('gradingStart', 'Season (grading) starts')}
       {full && (

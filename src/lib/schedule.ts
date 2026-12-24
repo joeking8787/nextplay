@@ -45,11 +45,6 @@ export interface AppState {
   daysUntilStart: number;
 }
 
-/** Default Phase 1 start: gradingStart − phase1Length. */
-export function defaultPhase1Start(gradingStart: DateKey, phase1Length: number): DateKey {
-  return addDays(gradingStart, -phase1Length);
-}
-
 export function getAppState(s: ScheduleSettings, key: DateKey): AppState {
   const dayNumber = daysBetween(s.phase1Start, key) + 1;
   const base = { dayNumber, phase1Length: s.phase1Length };

@@ -31,7 +31,7 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
   "contentVersion": "2026-12-21",
   "anchors": { "preseasonStart": "2027-02-01", "gradingStart": "2027-02-28" },
   "defaults": {
-    "phase1StartStrategy": "gradingStartMinusLength",
+    "phase1StartStrategy": "firstOpen",
     "phase1Start": null,
     "trainingDays": ["tue", "thu", "sat"],
     "gameDay": "sun",
@@ -53,7 +53,7 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
 
 `scenes` says which image each screen, week banner and clip uses. `content:check` fails when a file is missing from `public/scenes/`.
 
-`phase1Start: null` with strategy `gradingStartMinusLength` means default start = `gradingStart − phase1.lengthDays` (2027-01-31 for 28 days).
+`phase1Start: null` with strategy `firstOpen` means Day 1 is the day he first opens Today after setup. That date is saved to `settings.phase1Start` then.
 
 ### `content/phase1.json`
 

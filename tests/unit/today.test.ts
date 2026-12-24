@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildToday, type MomentCard } from '../../src/engine/today';
 import { defaultSettings } from '../../src/lib/settings';
 
-const s = defaultSettings();
+const s = { ...defaultSettings(), phase1Start: '2027-01-31' };
 const at = (key: string, hh = 9, mm = 0): Date => {
   const [y, m, d] = key.split('-').map(Number) as [number, number, number];
   return new Date(y, m - 1, d, hh, mm);

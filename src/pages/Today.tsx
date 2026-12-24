@@ -14,7 +14,7 @@ import { db, type RoutineRow } from '../lib/db';
 import { formatClock, todayKey } from '../lib/dates';
 import { shouldOfferInstall } from '../lib/install';
 import { chosenLineFor, dayKeyFor, getDay, shouldShowWelcomeBack } from '../lib/phase1';
-import { loadSettings, saveSetting, type Settings } from '../lib/settings';
+import { loadSettings, saveSetting, startPhase1, type Settings } from '../lib/settings';
 import { routinesFor } from '../lib/routines';
 import {
   huddleTalkedThisWeek,
@@ -226,8 +226,10 @@ interface TodayState {
   inputs?: Omit<TodayInput, 'settings' | 'now'>;
 }
 async function loadToday(date: string): Promise<TodayState> {
+  const saved = await loadSettings();
+  if (!saved.onboarded) return { settings: saved, welcomeBack: false };
+  await startPhase1(date);
   const settings = await loadSettings();
-  if (!settings.onboarded) return { settings, welcomeBack: false };
   const welcomeBack = shouldShowWelcomeBack(
     settings.lastOpenedDate,
     settings.welcomeBackShownFor,

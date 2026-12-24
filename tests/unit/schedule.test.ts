@@ -12,15 +12,15 @@ import {
 } from '../../src/lib/schedule';
 import { defaultSettings } from '../../src/lib/settings';
 
-const s: ScheduleSettings = defaultSettings();
+const s: ScheduleSettings = { ...defaultSettings(), phase1Start: '2027-01-31' };
 const at = (key: string, hh: number, mm = 0): Date => {
   const [y, m, d] = key.split('-').map(Number) as [number, number, number];
   return new Date(y, m - 1, d, hh, mm);
 };
 
 describe('defaults', () => {
-  it('starts Phase 1 at gradingStart − lengthDays', () => {
-    expect(s.phase1Start).toBe('2027-01-31');
+  it('starts Phase 1 today', () => {
+    expect(defaultSettings(undefined, undefined, '2026-12-24').phase1Start).toBe('2026-12-24');
     expect(s.phase1Length).toBe(28);
     expect(s.preseasonStart).toBe('2027-02-01');
     expect(s.gradingStart).toBe('2027-02-28');

@@ -184,7 +184,7 @@ Nothing is hard-coded. `content/config.json` supplies defaults; the parent Setti
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| `phase1Start` | `gradingStart − lengthDays` = 2027-01-31 | Any date. Changing it recalculates everything |
+| `phase1Start` | The day he first opens Today after setup | Saved on that first open. Parents can change it in Settings; that recalculates everything |
 | `preseasonStart` | 2027-02-01 | Lock in and Reflect start showing on training days from this date |
 | `gradingStart` | 2027-02-28 | Phase 2 Day 1 |
 | `sessions` | Practices Tue, Thu, Sat; game Sun (placeholder, from `trainingDays` and `gameDay` in config) | The usual week: any number of practices and games, several on one day if needed, each with a day and an optional time |
@@ -198,7 +198,7 @@ Nothing is hard-coded. `content/config.json` supplies defaults; the parent Setti
 todayKey   = local calendar date, "YYYY-MM-DD"
 dayNumber  = daysBetween(phase1Start, todayKey) + 1      // date-only arithmetic
 
-if todayKey < phase1Start         → state "before"  (countdown; Day 1 preview allowed)
+if todayKey < phase1Start         → state "before"  (only if parents set a later start; countdown; Day 1 preview allowed)
 else if dayNumber <= lengthDays   → state "phase1"  (today's session = day dayNumber)
 else if todayKey < gradingStart   → state "gap"     (Phase 1 complete; any day can be replayed)
 else                              → state "phase2"  (Season mode; day type by weekday)
@@ -257,7 +257,7 @@ Reached from Reflect ("Rough one"), from SOS ("Still rough") and from a small "R
 ```
 First launch in a phone browser → Install (Home Screen steps; Not now → never asked again)
 First launch → Welcome (what this is, private by default)
-            → Parent setup (PIN, start date, training days, game day)  [can be skipped; defaults apply]
+            → Parent setup (PIN, training days, game day)  [can be skipped; defaults apply]
             → Athlete setup (pick a name for himself in the app, reminder time note)
             → Today
 

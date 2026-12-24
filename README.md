@@ -35,18 +35,18 @@ This folder is everything Claude Code needs to build **NEXT PLAY**, a private, o
 4. Export the 21 screens from the "Next Play app screens" design canvas (**Share → Export → PNG**) into `design/` and commit them. Claude Code uses them as visual references. See `design/README.md` for file names.
 5. Open Claude Code on the repo and paste the contents of `PROMPT_FOR_CLAUDE_CODE.md`.
 6. Review each pull request against `docs/MILESTONES.md`, then merge.
-7. Before the start date, work through `docs/CONTENT_REVIEW.md` (check each clip day's story against its clip, and read the three Bible devotions).
+7. Before he first opens the app, work through `docs/CONTENT_REVIEW.md` (check each clip day's story against its clip, and read the three Bible devotions).
 
 ## Key dates (defaults, all configurable in the app)
 
 | Event | Date |
 | --- | --- |
-| Phase 1 "Building Your Slingshot" Day 1 (default) | Sunday 31 January 2027 |
+| Phase 1 "Building Your Slingshot" Day 1 (default) | The day he first opens the app |
 | Pre-season training starts (3x weekly): Lock in and Reflect appear on training days | Monday 1 February 2027 |
-| Phase 1 Day 28 | Saturday 27 February 2027 |
+| Phase 1 Day 28 | 27 days after Day 1 |
 | Grading games start = Season mode Day 1 | Sunday 28 February 2027 |
 
-To run an early pilot, set an earlier start date in Settings. Everything recalculates.
+To start on a different day, change Day 1 in Settings. Everything recalculates.
 
 ## Bible text
 
