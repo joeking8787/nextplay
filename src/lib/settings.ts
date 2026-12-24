@@ -1,32 +1,26 @@
 // Settings = content/config.json defaults, overridden by what parents saved in IndexedDB.
-import { config, phase1 } from '../content/load.ts';
+import { config } from '../content/load.ts';
 import type { Config } from '../content/schema.ts';
 import { db, type NextPlayDB, type SettingKey, type SettingsValues } from './db.ts';
 import type { Weekday } from './dates.ts';
-import { defaultPhase1Start, type ScheduleSettings, type TeamSession } from './schedule.ts';
+import type { ScheduleSettings, TeamSession } from './schedule.ts';
 
 export type Settings = ScheduleSettings & Partial<Omit<SettingsValues, keyof ScheduleSettings>>;
 
 const weekly = (kind: TeamSession['kind'], days: readonly Weekday[]): TeamSession[] =>
   days.map((day) => ({ id: `${kind}-${day}`, kind, day }));
 
-/** Defaults from content/config.json (phase1Start = gradingStart − lengthDays unless set). */
-export function defaultSettings(
-  cfg: Config = config,
-  phase1Length: number = phase1.lengthDays,
-): ScheduleSettings {
+/** Defaults from content/config.json. */
+export function defaultSettings(cfg: Config = config): ScheduleSettings {
   const d = cfg.defaults;
   return {
-    phase1Start: d.phase1Start ?? defaultPhase1Start(cfg.anchors.gradingStart, phase1Length),
     preseasonStart: cfg.anchors.preseasonStart,
     gradingStart: cfg.anchors.gradingStart,
-    phase1Length,
     sessions: [...weekly('practice', d.trainingDays), ...weekly('game', [d.gameDay])],
     defaultTipoff: d.defaultTipoff,
     postGameUnlockHours: d.postGameUnlockHours,
     huddleDay: d.huddleDay,
     huddleFrom: d.huddleFrom,
-    huddleFromPhase1Day: d.huddleFromPhase1Day,
   };
 }
 

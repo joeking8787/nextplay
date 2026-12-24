@@ -22,7 +22,7 @@ import {
 } from '../../src/lib/stones';
 import { getTotals } from '../../src/lib/totals';
 
-const s = defaultSettings(); // Day 1 = 31 Jan 2027, Season = 28 Feb 2027
+const s = defaultSettings(); // Season = 28 Feb 2027
 const pick = (stoneId: 'brave' | 'thankful' | 'joyful' | 'respect' | 'honest'): StonePick => ({
   source: 'catalogue',
   stoneId,
@@ -42,6 +42,8 @@ const onDay = (n: number) => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(2027, 0, 30 + n, 9));
 };
+
+const noon = (n: number) => new Date(2027, 0, 30 + n, 12).toISOString();
 
 beforeEach(async () => {
   await resetApp();
@@ -118,23 +120,25 @@ describe('Today cards', () => {
   const types = (d: string, extra = {}) =>
     buildToday({ settings: s, now: new Date(`${d}T09:00:00`), ...extra }).cards.map((c) => c.type);
 
-  it("shows yesterday's play after Chosen, from Day 2 of Phase 1 only", () => {
-    const y = { yesterdayPlay: true };
-    expect(types('2027-01-31', y)).not.toContain('yesterdayPlay');
-    expect(types('2027-02-01', y).slice(0, 3)).toEqual(['chosen', 'yesterdayPlay', 'inspire']);
-    expect(types('2027-03-01', y)).not.toContain('yesterdayPlay');
+  it("shows yesterday's play straight after Chosen, in or out of season", () => {
+    expect(types('2027-02-01', { yesterdayPlay: 9 }).slice(0, 2)).toEqual([
+      'chosen',
+      'yesterdayPlay',
+    ]);
+    expect(types('2027-03-01', { yesterdayPlay: 9 })).toContain('yesterdayPlay');
+    expect(types('2027-02-01')).not.toContain('yesterdayPlay');
   });
 
   it('offers a stone check on the first Season rest day of a month', () => {
     const due = { stoneCheckDue: true };
-    expect(types('2027-03-01', due)).toEqual(['chosen', 'stoneCheck', 'inspire']);
+    expect(types('2027-03-01', due)).toEqual(['chosen', 'stoneCheck', 'inspire', 'book']);
     expect(types('2027-03-01')).not.toContain('stoneCheck');
     expect(types('2027-03-03', due)).not.toContain('stoneCheck');
-    expect(isFirstRestDayOfMonth(s, '2027-02-08')).toBe(false); // Phase 1
+    expect(isFirstRestDayOfMonth(s, '2027-02-08')).toBe(false); // before the season
   });
 
   it("Yesterday's play shows once; Not yet saves nothing, Did it saves one play entry", async () => {
-    await db.progress.add({ dayKey: 'p1-01', firstOpenedAt: '' });
+    await db.progress.add({ dayKey: 'p1-01', firstOpenedAt: noon(1) });
     onDay(2);
     const first = open('/');
     fireEvent.click(await button('Not yet'));
@@ -147,11 +151,11 @@ describe('Today cards', () => {
     first.unmount();
 
     const again = open('/');
-    await screen.findByText(/Day 2 of 28/);
+    await screen.findByText('1 of 28 done');
     expect(screen.queryByRole('button', { name: 'Not yet' })).toBeNull();
     again.unmount();
 
-    await db.progress.add({ dayKey: 'p1-02', firstOpenedAt: '' });
+    await db.progress.add({ dayKey: 'p1-02', firstOpenedAt: noon(2) });
     const before = await getTotals();
     onDay(3);
     open('/');
@@ -194,13 +198,15 @@ describe('day pages', () => {
     await waitFor(async () => expect(await texts()).toEqual(['my coach']));
   });
 
-  it('a parent preview does not count as Days done', async () => {
-    onDay(2);
-    await saveSetting('previewAll', true);
-    open('/day/20');
+  it('looking ahead does not count; reading to Today\u2019s play does', async () => {
+    const look = open('/day/20');
     await h1('STRENGTH AT ZIKLAG');
     await act(() => new Promise((r) => setTimeout(r, 30)));
     expect((await getTotals()).daysDone).toBe(0);
+    look.unmount();
+    open('/day/20?step=4');
+    await h1("TODAY'S PLAY");
+    await waitFor(async () => expect((await getTotals()).daysDone).toBe(1));
   });
 });
 

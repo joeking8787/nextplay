@@ -89,7 +89,7 @@ export function StepHeader({
   );
 }
 
-/** How far through the days we are. It follows the calendar, so it can't show a gap. */
+/** How many days he has read. A count, not which ones, so it can't show a gap. */
 export function DayDots({ day, total }: { day: number; total: number }) {
   return (
     <div className={ui.dots} aria-hidden="true">

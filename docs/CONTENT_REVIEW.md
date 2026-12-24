@@ -1,6 +1,6 @@
-# Content review (parents, before the start date)
+# Content review (parents, before he first opens the app)
 
-Claude Code builds the app; the parents own the content. Complete this checklist before Day 1 (default Sunday 31 January 2027). Edit `content/*.json` directly or ask Claude Code to make the changes in a PR, then run `npm run content:check`.
+Claude Code builds the app; the parents own the content. Complete this checklist before he first opens the app. Edit `content/*.json` directly or ask Claude Code to make the changes in a PR, then run `npm run content:check`.
 
 ## 1. Clips (11, picked by the parents on 22 Dec 2026)
 
@@ -58,7 +58,6 @@ Every verse is filled in from the **Berean Standard Bible (BSB)**, which is publ
 
 ## 5. Settings to confirm
 
-- [ ] Phase 1 start date (default Sunday 31 January 2027)
 - [ ] Pre-season start (default Monday 1 February 2027): Lock in and Reflect start showing on training days
 - [ ] The three training days (placeholder Tue, Thu, Sat) and the game day (Sunday)
 - [ ] Usual tip-off (default 6:00 pm; game Reflect opens 2 hours later)

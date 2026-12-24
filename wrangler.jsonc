@@ -1,0 +1,10 @@
+{
+  // The reminder sender (sender/). Setup: docs/REMINDERS.md. The app itself stays on GitHub Pages.
+  "name": "nextplay-sender",
+  "main": "sender/index.ts",
+  "compatibility_date": "2026-06-01",
+  "vars": { "APP_URL": "https://joeking8787.github.io/nextplay/" },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "durable_objects": { "bindings": [{ "name": "PHONES", "class_name": "Phones" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Phones"] }],
+}

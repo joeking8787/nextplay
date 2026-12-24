@@ -3,6 +3,8 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+import content from './content/config.json' with { type: 'json' };
+
 // The CSP meta tag in index.html blocks inline scripts. The dev server needs an
 // inline script for React Fast Refresh, so strip the tag in `vite dev` only.
 // Production builds (and `vite preview`) keep it.
@@ -16,11 +18,22 @@ function stripCspInDev(): Plugin {
   };
 }
 
+// The app may talk to one other address: the reminder sender, once it is set up.
+function allowSender(): Plugin {
+  const { senderUrl } = content.reminders as { senderUrl: string | null };
+  return {
+    name: 'allow-sender',
+    transformIndexHtml: (html) =>
+      senderUrl ? html.replace("connect-src 'self'", `connect-src 'self' ${senderUrl}`) : html,
+  };
+}
+
 export default defineConfig({
   base: './',
   plugins: [
     react(),
     stripCspInDev(),
+    allowSender(),
     VitePWA({
       // External registerSW.js, so the CSP needs no inline script.
       injectRegister: 'script',
@@ -51,6 +64,7 @@ export default defineConfig({
         // App shell: everything in dist/. Content JSON is bundled into the JS,
         // so it is precached with it. No runtime caching: nothing is fetched.
         globPatterns: ['**/*.{html,js,css,woff2,woff,png,svg,webp}'],
+        importScripts: ['push.js'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         // Take control on the first visit, so the app works offline straight away.

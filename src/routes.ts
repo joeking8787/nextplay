@@ -29,5 +29,6 @@ export const routeStubs: readonly RouteStub[] = [
   { path: '/journal', screen: 'Journal' },
   { path: '/journal/stones', screen: 'My Stones' },
   { path: '/settings', screen: 'Settings' },
+  { path: '/reminders', screen: 'Reminders' },
   { path: '/settings/car-ride', screen: 'Car-ride card' },
 ];

@@ -19,7 +19,7 @@ describe('M5 Lock in and Reflect', () => {
   it('shows Lock in and Reflect on Tue/Thu/Sat from 2 Feb 2027, not before 1 Feb', () => {
     expect(kinds('2027-01-31')).not.toContain('lockIn');
     expect(kinds('2027-02-01')).not.toContain('lockIn'); // Monday
-    expect(kinds('2027-02-02')).toEqual(['chosen', 'inspire', 'lockIn', 'reflect']);
+    expect(kinds('2027-02-02')).toEqual(['chosen', 'lockIn', 'reflect', 'book']);
     expect(kinds('2027-02-03')).not.toContain('reflect');
     expect(kinds('2027-02-04')).toContain('lockIn');
     expect(kinds('2027-02-06')).toContain('reflect');

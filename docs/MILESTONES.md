@@ -1,6 +1,6 @@
 # Milestones
 
-Each milestone is one pull request covering all its items; the item IDs (M2-1, M2-2, …) are checklist entries inside it. Turn each milestone into a GitHub issue with the milestone ID as a prefix. **Target: M1–M5 shipped before the Phase 1 start date (default Sunday 31 January 2027)**, because Lock in and Reflect start on Monday 1 February. M6 (Season mode) must ship before Sunday 28 February 2027. For an earlier pilot, ship M1–M3 and set an earlier start date.
+Each milestone is one pull request covering all its items; the item IDs (M2-1, M2-2, …) are checklist entries inside it. Turn each milestone into a GitHub issue with the milestone ID as a prefix. **Target: M1–M5 shipped before he first opens the app**, because Lock in and Reflect start on Monday 1 February. M6 (Season mode) must ship before Sunday 28 February 2027.
 
 ## M1: Scaffold and deploy
 
@@ -65,7 +65,7 @@ Done when:
 - [ ] With default settings, Today shows Lock in and Reflect on Tue/Thu/Sat from 2 Feb 2027 and not before 1 Feb.
 - [ ] Reflect shows "Target 3 · you logged 1. That's still a rep." style lines and never the word "missed".
 - [ ] A Lock in or Reflect not done disappears the next day and appears nowhere as missed.
-- [ ] Changing the start date or training days in Settings immediately changes Today and Days.
+- [ ] Changing the season dates or training days in Settings immediately changes Today.
 - [ ] Export → Reset app → Import restores totals, journal, kept cards and his plays.
 
 ## M6: Season mode (Phase 2), before 28 Feb 2027

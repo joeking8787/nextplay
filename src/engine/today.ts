@@ -30,9 +30,8 @@ export type MomentCard =
   | { type: 'chosen' }
   | { type: 'yesterdayPlay'; dayNumber: number }
   | { type: 'stoneCheck' }
-  | { type: 'countdown'; daysUntilStart: number; previewDay: 1 }
-  | { type: 'inspire'; variant: 'phase1Day'; dayNumber: number }
-  | { type: 'inspire'; variant: 'replay' }
+  /** The 28-day book: his next unread day, or none once he has read them all. */
+  | { type: 'book'; dayNumber?: number }
   | { type: 'inspire'; variant: 'short' }
   | { type: 'inspire'; variant: 'restScripture' }
   | ({ type: 'lockIn' } & SessionCard)
@@ -43,7 +42,6 @@ export interface TodayPlan {
   date: DateKey;
   state: AppStateName;
   dayType: DayType;
-  dayNumber: number;
   cards: MomentCard[];
 }
 
@@ -54,8 +52,10 @@ export interface TodayInput {
   routines?: readonly RoutineRow[];
   /** "We talked" already tapped for this week's Huddle. */
   huddleTalked?: boolean;
-  /** First open today, and he opened yesterday's day page. */
-  yesterdayPlay?: boolean;
+  /** First open today: the day he read yesterday. */
+  yesterdayPlay?: number;
+  /** His next unread day in the book. */
+  bookDay?: number;
   /** He has stones and hasn't opened this month's Season stone check. */
   stoneCheckDue?: boolean;
 }
@@ -66,51 +66,48 @@ export function buildToday({
   routines = [],
   huddleTalked,
   yesterdayPlay,
+  bookDay,
   stoneCheckDue,
 }: TodayInput): TodayPlan {
   const date = toDateKey(now);
-  const { state, dayNumber, daysUntilStart } = getAppState(settings, date);
+  const state = getAppState(settings, date);
   const dayType = getDayType(settings, date);
   // Worth before work: the Chosen line always comes first.
   const cards: MomentCard[] = [{ type: 'chosen' }];
 
-  if (state === 'before') {
-    cards.push({ type: 'countdown', daysUntilStart, previewDay: 1 });
-  } else if (state === 'phase1') {
-    if (yesterdayPlay && dayNumber >= 2)
-      cards.push({ type: 'yesterdayPlay', dayNumber: dayNumber - 1 });
-    cards.push({ type: 'inspire', variant: 'phase1Day', dayNumber });
-  } else if (state === 'gap') {
-    cards.push({ type: 'inspire', variant: 'replay' });
-  } else if (dayType === 'rest') {
-    if (stoneCheckDue && isFirstRestDayOfMonth(settings, date)) cards.push({ type: 'stoneCheck' });
-    cards.push({ type: 'inspire', variant: 'restScripture' });
-  } else {
-    cards.push({ type: 'inspire', variant: 'short' });
+  if (yesterdayPlay) cards.push({ type: 'yesterdayPlay', dayNumber: yesterdayPlay });
+
+  // Habits: set by the date and the week's practices and games, never by where he is in the book.
+  if (state === 'season') {
+    if (dayType !== 'rest') cards.push({ type: 'inspire', variant: 'short' });
+    else {
+      if (stoneCheckDue && isFirstRestDayOfMonth(settings, date))
+        cards.push({ type: 'stoneCheck' });
+      cards.push({ type: 'inspire', variant: 'restScripture' });
+    }
   }
 
-  // Lock in and Reflect only once the app has started (never in the countdown).
-  if (state !== 'before') {
-    const sessions = sessionsOn(settings, date);
-    for (const session of sessions) {
-      const { kind, id: sessionId } = session;
-      const tipoff = routineFor(routines, 'lockIn', kind, sessionId)?.tipoff ?? session.time;
-      const label = sessionLabel(session, sessions, tipoff, date);
-      const base = { kind, sessionId, ...(label ? { label } : {}) };
-      cards.push({ type: 'lockIn', ...base });
-      if (kind === 'practice') {
-        cards.push({ type: 'reflect', ...base, unlocked: true });
-      } else {
-        const unlocksAt = reflectUnlocksAt(settings, tipoff, date);
-        const unlocked = now.getTime() >= unlocksAt.getTime();
-        cards.push({ type: 'reflect', ...base, unlocksAt, unlocked });
-      }
+  const sessions = sessionsOn(settings, date);
+  for (const session of sessions) {
+    const { kind, id: sessionId } = session;
+    const tipoff = routineFor(routines, 'lockIn', kind, sessionId)?.tipoff ?? session.time;
+    const label = sessionLabel(session, sessions, tipoff, date);
+    const base = { kind, sessionId, ...(label ? { label } : {}) };
+    cards.push({ type: 'lockIn', ...base });
+    if (kind === 'practice') {
+      cards.push({ type: 'reflect', ...base, unlocked: true });
+    } else {
+      const unlocksAt = reflectUnlocksAt(settings, tipoff, date);
+      const unlocked = now.getTime() >= unlocksAt.getTime();
+      cards.push({ type: 'reflect', ...base, unlocksAt, unlocked });
     }
   }
 
   if (isHuddleTime(settings, now) && !huddleTalked) cards.push({ type: 'huddle' });
 
-  return { date, state, dayType, dayNumber, cards };
+  cards.push({ type: 'book', ...(bookDay ? { dayNumber: bookDay } : {}) });
+
+  return { date, state, dayType, cards };
 }
 
 /** Tells the day's sessions apart. One session needs no label. */

@@ -29,7 +29,7 @@ export function Videos() {
   const [week, setWeek] = useState('all');
   const [playing, setPlaying] = useState<number>(); // one at a time
   if (!settings) return null;
-  const chosen = chosenLineFor(settings, todayKey());
+  const chosen = chosenLineFor(todayKey());
   return (
     <>
       <main className={`${ui.page} ${ui.pageTabs}`}>

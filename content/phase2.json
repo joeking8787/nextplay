@@ -353,6 +353,6 @@
   "rotation": {
     "restDays": "In order, wrapping around; the index is stored in progress so it never repeats until all have been seen.",
     "gameDayCards": "In order, one per short Inspire; kept cards first.",
-    "huddleQuestions": "One per week, in order from gradingStart (Phase 1 Huddles from Day 7 use the same list from the start)."
+    "huddleQuestions": "One per week, in order from gradingStart. Before the season the same list rotates weekly."
   }
 }

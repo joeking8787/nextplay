@@ -111,17 +111,14 @@ export function huddleWeekOf(s: ScheduleSettings, date: DateKey): DateKey {
   return d;
 }
 
-/** One question per week, in order from gradingStart (Phase 1 Huddles start the list from Day 7). */
+/** One question per week, in order from gradingStart (before the season the same list rotates weekly). */
 export function huddleQuestion(
   s: ScheduleSettings,
   date: DateKey,
   questions: readonly string[] = phase2.huddleQuestions,
 ): string {
   const week = huddleWeekOf(s, date);
-  const anchor =
-    getAppState(s, week).state === 'phase2'
-      ? s.gradingStart
-      : addDays(s.phase1Start, s.huddleFromPhase1Day - 1);
+  const anchor = getAppState(s, week) === 'season' ? s.gradingStart : huddleWeekOf(s, '2026-01-04');
   const i = Math.max(0, Math.floor(daysBetween(anchor, week) / 7));
   return questions[i % questions.length] ?? '';
 }

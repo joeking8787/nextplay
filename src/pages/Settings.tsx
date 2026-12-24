@@ -10,6 +10,7 @@ import { config, moments } from '../content/load';
 import { exportData, importData, resetApp } from '../lib/backup';
 import { todayKey } from '../lib/dates';
 import { canInstall } from '../lib/install';
+import { remindersExist, turnOffReminders } from '../lib/push';
 import { hashPin, isPin } from '../lib/pin';
 import { sceneFor } from '../lib/scenes';
 import { loadSettings, saveSetting } from '../lib/settings';
@@ -87,16 +88,6 @@ export function Settings() {
       {settings && !locked && (
         <>
           <ScheduleFields settings={settings} onSaved={reload} />
-          <Field label="Preview any day">
-            <button
-              type="button"
-              className={ui.option}
-              aria-pressed={!!settings.previewAll}
-              onClick={() => void saveSetting('previewAll', !settings.previewAll).then(reload)}
-            >
-              {settings.previewAll ? 'Preview on: every day opens' : 'Preview off'}
-            </button>
-          </Field>
           <div className={ui.group}>
             <Row
               scene={sceneFor('carRide')}
@@ -110,6 +101,14 @@ export function Settings() {
               sub="One question for the family"
               to="/huddle"
             />
+            {remindersExist && (
+              <Row
+                scene={sceneFor('lockIn')}
+                title={moments.reminders.page.title}
+                sub={moments.reminders.settingsSub}
+                to="/reminders"
+              />
+            )}
             {canInstall() && (
               <Row
                 scene={sceneFor('install')}
@@ -192,7 +191,10 @@ export function Settings() {
               className={ui.btn}
               onClick={() => {
                 if (confirmReset < 1) return setConfirmReset(1);
-                void resetApp().then(() => navigate('/welcome', { replace: true }));
+                void turnOffReminders()
+                  .catch(() => undefined)
+                  .then(() => resetApp())
+                  .then(() => navigate('/welcome', { replace: true }));
               }}
             >
               {confirmReset ? 'Tap again to erase everything on this phone' : 'Reset app'}

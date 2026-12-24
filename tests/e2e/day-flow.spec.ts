@@ -41,12 +41,8 @@ test('Day 1: day page → Next play → reset rep → Today’s rep done → Tod
 test('Hear God Speak page shows the exact BSB verse', async ({ page }) => {
   const day = getDay(2);
   if (!day?.verse) return;
-  // Day 2 opens once Phase 1 has reached it; before that the app sends him to Days.
   await page.goto('./#/day/2');
-  const title = page.getByRole('heading', { level: 1, name: day.title });
-  const days = page.getByRole('heading', { level: 1, name: phase1.name });
-  await expect(title.or(days)).toBeVisible();
-  if (await days.isVisible()) return;
+  await expect(page.getByRole('heading', { level: 1, name: day.title })).toBeVisible();
   await expect(page.getByText(`“${day.verse.text}”`)).toBeVisible();
   await expect(page.getByText(`${day.verse.ref} · BSB`)).toBeVisible();
 });

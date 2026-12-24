@@ -30,6 +30,7 @@ const paths: [string, string][] = [
   ['#/journal', 'Journal'],
   ['#/journal/stones', 'My Stones'],
   ['#/settings', 'Settings'],
+  ['#/reminders', 'Reminders'],
   ['#/settings/car-ride', 'Car-ride card'],
   ['#/reset', 'SOS reset'],
 ];

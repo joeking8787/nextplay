@@ -10,8 +10,8 @@ Read `SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/DESIGN.md`,
 4. Worth before work: every session and every Today screen opens with a "Chosen" line before any task.
 5. Faith is never tracked or scored: no verse streaks, no devotion counts, no "days in the Word".
 6. Private by default: there is no parent view of journal entries, moods, Reflect answers or whether a routine was done. Parents only change settings and see the car-ride card.
-7. No personal data in the repo, issues or PRs: no real names, journal text or health details. User data lives only in IndexedDB on the device.
-8. No analytics, ads, trackers or third-party scripts. The only third-party request allowed is the YouTube privacy-enhanced player (`https://www.youtube-nocookie.com/embed/...`), created **only after the user taps play**, and only for clips with `"reviewed": true`.
+7. No personal data in the repo, issues or PRs: no real names, journal text or health details. User data lives only in IndexedDB on the device, except what rule 23 allows.
+8. No analytics, ads, trackers or third-party scripts. The only third-party requests allowed are the reminder sender (rule 23) and the YouTube privacy-enhanced player (`https://www.youtube-nocookie.com/embed/...`), created **only after the user taps play**, and only for clips with `"reviewed": true`.
 9. Offline-first: every screen except video playback works in Airplane mode.
 10. No single session over 10 minutes. **Reset now** opens the SOS screen in under 2 seconds from Today or Stones and asks nothing.
 11. **SOS resets are never logged or counted**: they don't touch Resets, Giants faced, the journal or any record that SOS was opened.
@@ -25,12 +25,14 @@ Read `SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/DESIGN.md`,
 19. Content lives in `content/*.json` and is validated at build time. Never hard-code dates, verses, questions, stones or clip IDs in components.
 20. **Stones anchor; they never score.** Never count, tick, rate, streak or chart his stones or his plays, never show "did you live your stones", and never suggest his stones make him chosen or help him win. Changing a stone is never framed as failing. His own stones and his Thank lines are private journal data.
 21. **Today's play is an invitation, not a task list.** Do it has no checkbox on the day page; the Yesterday's play card shows once a day, offers Did it · Not yet, and Not yet saves nothing and never says "missed".
+22. **Two independent streams.** The 28-day book has no dates and no locks: any day, any order. Habits (Lock in, Reflect, Season Inspire, stone check, Huddle) follow the parents' dates and week only. Neither may depend on the other.
+23. **Reminders are opt-in and know only the week.** The sender (`docs/REMINDERS.md`) may hold the push address, time zone, season dates and practice, game, Huddle and morning times, and nothing else. Nothing is sent before he turns them on. Reminders never land during a practice or game, open with worth before any task, and never say what wasn't done.
 
 ## Engineering rules
 
 - Stack: Vite + React + TypeScript (strict), React Router `HashRouter`, Dexie (IndexedDB), Zod, vite-plugin-pwa, Vitest, Playwright.
-- GitHub Pages compatible only: static output in `dist/`, relative asset paths (`base: './'`), hash routes, no server code.
-- All date logic goes through `src/lib/dates.ts` (calendar-date strings `YYYY-MM-DD`, no UTC drift). All day-type logic goes through `src/lib/schedule.ts`. Unit-test both, including DST and month boundaries, the Phase 1 → gap → Season transitions, and the Huddle and Reflect unlock times.
+- GitHub Pages compatible only: static output in `dist/`, relative asset paths (`base: './'`), hash routes. The only server code is the reminder sender in `sender/` (Cloudflare Worker, no npm dependencies).
+- All date logic goes through `src/lib/dates.ts` (calendar-date strings `YYYY-MM-DD`, no UTC drift). All day-type logic goes through `src/lib/schedule.ts`. Unit-test both, including DST and month boundaries, the preseason → Season transition, and the Huddle and Reflect unlock times.
 - One routine engine (`src/engine/`): Inspire, Lock in and Reflect are built from shared step components; the day type picks which moments show. Don't fork a second engine for Season mode.
 - Keep components small; content-driven templates (`InspirationDay`, `ScriptureDay`, `RestDay`) render any day from JSON.
 - Every PR: `npm run lint && npm run typecheck && npm test -- --run && npm run content:check && npm run build` must pass.

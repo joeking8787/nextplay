@@ -239,8 +239,8 @@
   },
   "welcomeBack": {
     "title": "WELCOME BACK. NEXT PLAY.",
-    "body": "Nothing to catch up on. Today is Day {day}, and it starts right here.",
-    "footer": "The days you were away are still in Days whenever you want them."
+    "body": "Nothing to catch up on. Your book is open at Day {day}, or pick any day you like.",
+    "footer": "All 28 days are in Days whenever you want them."
   },
   "welcome": {
     "title": "Welcome to Next Play",
@@ -272,6 +272,40 @@
     "resetLine": "Squeeze a fistful of shorts and breathe in twice through your nose. Let go and blow out slowly through your mouth. Eyes up. Say \"Next\".",
     "privacy": "Everything stays on this phone. Nobody else can see your journal, moods or answers. Not even your parents.",
     "button": "Get started"
+  },
+  "reminders": {
+    "messages": {
+      "morning": [
+        { "title": "You're chosen. Next play.", "body": "Which of your stones fits today?" },
+        { "title": "Morning. You're chosen.", "body": "Pick one stone to take with you today." },
+        { "title": "New day. You're already chosen.", "body": "Take a stone with you. Choose God's way once today." }
+      ],
+      "practice": { "title": "Practice at {time}", "body": "You're chosen before you start. Lock in and take a stone with you." },
+      "practiceUntimed": { "title": "Practice today", "body": "You're chosen before you start. Lock in before you go, and take a stone with you." },
+      "game": { "title": "Game at {time}", "body": "You're chosen before tip-off. Lock in and take a stone with you." },
+      "reflect": { "title": "Good to have you back", "body": "Whatever happened, you're chosen. Reflect is open if you want it." },
+      "huddle": { "title": "Sunday Huddle", "body": "One question for the family tonight, face to face." }
+    },
+    "welcome": { "title": "Reminders are on", "body": "This is what one looks like. Next play." },
+    "page": {
+      "title": "Reminders",
+      "line": "A nudge before practice and games, after them, and on Sunday for the Huddle.",
+      "morningLabel": "Morning reminder (optional)",
+      "morningNote": "A short one about your stones. Leave it empty for none.",
+      "privacy": "To send these, a small online sender keeps this phone's notification address, your practice and game times and your time zone. Never your name, journal, stones or answers. Turning reminders off deletes it.",
+      "turnOn": "Turn on reminders",
+      "turnOff": "Turn off reminders",
+      "notNow": "Not now",
+      "turnedOn": "Reminders are on. You'll get one now to show it works.",
+      "turnedOff": "Reminders are off.",
+      "blocked": "This phone is set to block them. You can allow notifications for Next Play in the phone's settings.",
+      "failed": "That didn't work. Check the internet and try again.",
+      "unavailable": "Reminders aren't available here. On an iPhone, open Next Play from its Home Screen icon."
+    },
+    "rowTitle": "Want reminders?",
+    "rowSub": "Before practice and games",
+    "settingsSub": "Turn them on or off on this phone",
+    "setupNote": "You can turn on reminders on the next screen."
   },
   "install": {
     "title": "Put Next Play on your Home Screen",

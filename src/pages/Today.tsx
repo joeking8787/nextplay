@@ -11,9 +11,10 @@ import { VideoLinkCard } from '../components/VideoTile';
 import { config, moments, phase1, phase2, stones } from '../content/load';
 import { buildToday, type MomentCard, type TodayInput } from '../engine/today';
 import { db, type RoutineRow } from '../lib/db';
-import { formatClock, todayKey } from '../lib/dates';
+import { addDays, formatClock, todayKey } from '../lib/dates';
 import { shouldOfferInstall } from '../lib/install';
-import { chosenLineFor, dayKeyFor, getDay, shouldShowWelcomeBack } from '../lib/phase1';
+import { chosenLineFor, getDay, nextInBook, readOn, shouldShowWelcomeBack } from '../lib/phase1';
+import { shouldOfferReminders } from '../lib/push';
 import { loadSettings, saveSetting, type Settings } from '../lib/settings';
 import { routinesFor } from '../lib/routines';
 import {
@@ -25,13 +26,13 @@ import {
   type ShortInspirePick,
 } from '../lib/season';
 import { sceneFor, weekBanner, type SceneImage } from '../lib/scenes';
-import { getAppState, routineFor } from '../lib/schedule';
+import { routineFor } from '../lib/schedule';
 import { getMyStones } from '../lib/stones';
 import { getTotals, type Totals } from '../lib/totals';
 import { formatDay, useAsync } from '../lib/useAsync';
 import { sceneForClip } from '../lib/videos';
 
-/** Phase 1 Inspire: a video card for a clip day, an image card for a Hear God Speak day. */
+/** A day of the book: a video card for a clip day, an image card for a Hear God Speak day. */
 function InspireCard({ n }: { n: number }) {
   const day = getDay(n);
   if (!day) return null;
@@ -42,14 +43,14 @@ function InspireCard({ n }: { n: number }) {
         clip={day.clip}
         scene={sceneForClip(n)}
         title={day.clipTitle}
-        sub={`Inspire · ${day.title} · ${day.minutes} min`}
+        sub={`Day ${n} · ${day.title} · ${day.minutes} min`}
       />
     );
   return (
     <InspireImageCard
       to={`/day/${n}`}
       scene={weekBanner(day.theme)}
-      kicker="Inspire"
+      kicker={`Day ${n}`}
       title={day.title}
       meta={`${day.kicker} · ${day.minutes} min`}
     />
@@ -124,24 +125,18 @@ function Moment({
   season?: SeasonExtras;
 }) {
   switch (card.type) {
-    case 'countdown':
-      return (
-        <section className={ui.stack}>
-          <p className={ui.muted}>Here's a look at Day 1 while you wait.</p>
-          <InspireCard n={1} />
-        </section>
-      );
     case 'inspire':
-      if (card.variant === 'phase1Day') return <InspireCard n={card.dayNumber} />;
       if (card.variant === 'short') return <ShortInspire pick={season?.short} />;
-      if (card.variant === 'restScripture') return <RestCard date={date} pick={season?.rest} />;
+      return <RestCard date={date} pick={season?.rest} />;
+    case 'book':
+      if (card.dayNumber) return <InspireCard n={card.dayNumber} />;
       return (
         <InspireImageCard
           to="/days"
           scene={sceneFor('days')}
-          kicker="Inspire"
+          kicker={phase1.name}
           title="Open any day"
-          meta="All 28 days stay in Days"
+          meta={config.copy.bookAllRead ?? ''}
         />
       );
     case 'lockIn':
@@ -209,7 +204,7 @@ async function loadExtras(
   const routines = await routinesFor(date);
   const settings = await loadSettings();
   const plan = buildToday({ settings, now: new Date() });
-  if (plan.state !== 'phase2') return { totals, routines };
+  if (plan.state !== 'season') return { totals, routines };
   // Only advance the rotation the moment shown today uses.
   const season: SeasonExtras =
     plan.dayType === 'rest'
@@ -237,15 +232,15 @@ async function loadToday(date: string): Promise<TodayState> {
   await saveSetting('lastOpenedDate', date);
   const routines = await routinesFor(date);
   const huddleTalked = await huddleTalkedThisWeek(settings, date);
-  const { dayNumber } = getAppState(settings, date);
+  const progress = await db.progress.toArray();
   const yesterdayPlay =
-    settings.yesterdayPlayShownFor !== date && !!(await db.progress.get(dayKeyFor(dayNumber - 1)));
+    settings.yesterdayPlayShownFor === date ? undefined : readOn(progress, addDays(date, -1));
   const stoneCheckDue =
     settings.seasonStoneCheckMonth !== date.slice(0, 7) && (await getMyStones()).length > 0;
   return {
     settings,
     welcomeBack,
-    inputs: { routines, huddleTalked, yesterdayPlay, stoneCheckDue },
+    inputs: { routines, huddleTalked, yesterdayPlay, bookDay: nextInBook(progress), stoneCheckDue },
   };
 }
 
@@ -263,7 +258,7 @@ export function Today() {
         <h1 className={ui.srOnly}>Today</h1>
         {state &&
           (state.welcomeBack && !dismissed ? (
-            <WelcomeBack settings={state.settings} onDone={() => setDismissed(true)} />
+            <WelcomeBack n={state.inputs?.bookDay} onDone={() => setDismissed(true)} />
           ) : (
             <TodayBody
               settings={state.settings}
@@ -293,11 +288,12 @@ function TodayBody({
   season?: SeasonExtras;
 }) {
   const plan = buildToday({ settings, now: new Date(), ...inputs });
-  const inSeason = plan.state === 'phase2';
-  const chosen = chosenLineFor(settings, plan.date);
-  const week = phase1.weeks.find((w) => w.week === Math.ceil(plan.dayNumber / 7));
+  const inSeason = plan.state === 'season';
+  const chosen = chosenLineFor(plan.date);
   const [chosenCard, ...rest] = plan.cards;
-  const cards = rest.filter((c) => !isRow(c));
+  const yesterday = rest.filter((c) => c.type === 'yesterdayPlay');
+  const book = rest.filter((c) => c.type === 'book');
+  const habits = rest.filter((c) => !isRow(c) && c.type !== 'yesterdayPlay' && c.type !== 'book');
   const rows = rest.filter(isRow);
   const moment = (card: MomentCard) => (
     <Moment
@@ -308,7 +304,6 @@ function TodayBody({
       season={season}
     />
   );
-  const { daysUntilStart } = getAppState(settings, plan.date);
   const [rough = '', routine] = (config.copy.roughDayLink ?? '').split(/(?<=\?) /);
   return (
     <>
@@ -316,7 +311,6 @@ function TodayBody({
         <div>
           <p className={ui.date}>
             {formatDay(plan.date)}
-            {plan.state === 'phase1' && week ? ` · Week ${week.week}: ${week.title}` : ''}
             {inSeason
               ? ` · ${DAY_TYPE_LABEL[plan.dayType]} · Season week ${seasonWeek(settings, plan.date)}`
               : ''}
@@ -328,25 +322,37 @@ function TodayBody({
         </Link>
       </header>
       {chosenCard && <ChosenCard text={chosen.text} refs={chosen.refs} />}
-      {cards.filter((c) => c.type === 'yesterdayPlay').map(moment)}
-      <section className={ui.stack}>
-        <div className={ui.headingRow}>
+      {yesterday.map((c) => moment(c))}
+      {(habits.length > 0 || rows.length > 0) && (
+        <section className={ui.stack} aria-label="Today">
           <h2 className={ui.heading}>Today</h2>
-          {plan.state === 'phase1' && (
-            <p className={ui.small}>
-              Day {plan.dayNumber} of {phase1.lengthDays}
-            </p>
-          )}
-          {plan.state === 'before' && (
-            <p className={ui.small}>
-              Day 1 starts in {daysUntilStart} {daysUntilStart === 1 ? 'day' : 'days'}
-            </p>
-          )}
+          {habits.map(moment)}
+          {rows.length > 0 && <div className={ui.group}>{rows.map(moment)}</div>}
+        </section>
+      )}
+      <section className={ui.stack} aria-label="Your book">
+        <div className={ui.headingRow}>
+          <h2 className={ui.heading}>Your book</h2>
+          <p className={ui.small}>
+            {totals?.daysDone ?? 0} of {phase1.lengthDays} done
+          </p>
         </div>
-        {plan.state === 'phase1' && <DayDots day={plan.dayNumber} total={phase1.lengthDays} />}
-        {cards.filter((c) => c.type !== 'yesterdayPlay').map(moment)}
+        <DayDots day={totals?.daysDone ?? 0} total={phase1.lengthDays} />
+        {book.map((c) => moment(c))}
+        <Link to="/days" className={ui.btn}>
+          Pick any day
+        </Link>
       </section>
-      {rows.length > 0 && <div className={ui.group}>{rows.map(moment)}</div>}
+      {shouldOfferReminders(settings) && (
+        <div className={ui.group}>
+          <Row
+            scene={sceneFor('lockIn')}
+            title={moments.reminders.rowTitle}
+            sub={moments.reminders.rowSub}
+            to="/reminders"
+          />
+        </div>
+      )}
       {shouldOfferInstall(settings) && (
         <div className={ui.group}>
           <Row
@@ -388,10 +394,9 @@ function TodayBody({
   );
 }
 
-function WelcomeBack({ settings, onDone }: { settings: Settings; onDone: () => void }) {
-  const plan = buildToday({ settings, now: new Date() });
+/** `n` is his next day in the book. */
+function WelcomeBack({ n, onDone }: { n?: number; onDone: () => void }) {
   const wb = moments.welcomeBack;
-  const n = plan.state === 'phase1' ? plan.dayNumber : undefined;
   return (
     <section aria-label="Welcome back" className={ui.stack}>
       <Banner scene={sceneFor('welcomeBack')} />

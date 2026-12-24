@@ -15,8 +15,8 @@ import { todayKey } from '../lib/dates';
 import { listEntries, listKept } from '../lib/journal';
 import { getDay } from '../lib/phase1';
 import { sceneFor } from '../lib/scenes';
-import { getAppState } from '../lib/schedule';
-import { loadSettings } from '../lib/settings';
+import { nextInBook } from '../lib/phase1';
+import { db } from '../lib/db';
 import { getStonesState, viewOf } from '../lib/stones';
 import { formatDay, useAsync } from '../lib/useAsync';
 
@@ -56,14 +56,14 @@ function leadIn(e: JournalRow): string {
   return '';
 }
 
-/** Today's question from the day he's on: Day 1 before the start, none after Day 28. */
-function promptFor(dayNumber: number): string | undefined {
-  const day = getDay(Math.max(1, dayNumber));
+/** The question from his next day in the book; none once he has read them all. */
+function promptFor(dayNumber = 0): string | undefined {
+  const day = getDay(dayNumber);
   return day?.type === 'inspiration' ? day.journalPrompt : day?.prompt;
 }
 
 const load = async () => ({
-  dayNumber: getAppState(await loadSettings(), todayKey()).dayNumber,
+  dayNumber: nextInBook(await db.progress.toArray()),
   entries: await listEntries(),
   kept: await listKept(),
   stones: await getStonesState(),
@@ -88,15 +88,9 @@ export function Journal() {
               {data.stones.status === 'draft' && (
                 <span className={ui.pill}>{config.copy.draftLabel}</span>
               )}
-              {data.stones.mine.length || data.dayNumber >= stones.moments.pick.day ? (
-                <Link to="/journal/stones" className={ui.link}>
-                  {data.stones.mine.length ? 'Edit' : 'Pick my stones'}
-                </Link>
-              ) : (
-                <Link to="/day/1/stones?look" className={ui.link}>
-                  {config.copy.stonesLookAhead}
-                </Link>
-              )}
+              <Link to="/journal/stones" className={ui.link}>
+                {data.stones.mine.length ? 'Edit' : 'Pick my stones'}
+              </Link>
             </div>
             {data.stones.mine.length > 0 ? (
               <div className={ui.chips}>
@@ -107,7 +101,9 @@ export function Journal() {
                 ))}
               </div>
             ) : (
-              <p className={ui.muted}>You'll pick your stones on Day {stones.moments.pick.day}.</p>
+              <p className={ui.muted}>
+                Pick them any time, or on Day {stones.moments.pick.day} of the book.
+              </p>
             )}
           </section>
         )}

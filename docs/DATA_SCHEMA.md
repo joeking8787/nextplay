@@ -31,17 +31,15 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
   "contentVersion": "2026-12-21",
   "anchors": { "preseasonStart": "2027-02-01", "gradingStart": "2027-02-28" },
   "defaults": {
-    "phase1StartStrategy": "gradingStartMinusLength",
-    "phase1Start": null,
     "trainingDays": ["tue", "thu", "sat"],
     "gameDay": "sun",
     "defaultTipoff": "18:00",
     "postGameUnlockHours": 2,
     "huddleDay": "sun",
     "huddleFrom": "17:00",
-    "huddleFromPhase1Day": 7,
     "welcomeBackAfterDays": 3
   },
+  "reminders": { "senderUrl": null, "beforeMinutes": 60, "practiceMinutes": 120, "untimedAt": "07:30", "quietFrom": "21:30", "quietUntil": "06:00" },
   "resetCue": { "id": "ball-blow-next", "name": "Ball it up · Blow it out · Next", "short": "Ball · Blow · Next", "seconds": 30, "steps": ["(ball, blow, next; see file)"], "fistsCue": "Fists? Ball it up.", "coachingPoints": ["..."] },
   "copy": { "welcomeBack": "Welcome back. Next play.", "...": "..." },
   "playCards": ["(Goliath, Next shot, Stuck question; see file)"],
@@ -53,7 +51,7 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
 
 `scenes` says which image each screen, week banner and clip uses. `content:check` fails when a file is missing from `public/scenes/`.
 
-`phase1Start: null` with strategy `gradingStartMinusLength` means default start = `gradingStart − phase1.lengthDays` (2027-01-31 for 28 days).
+The 28-day book has no dates. `anchors` drive the habits stream only (SPEC §2, Two streams).
 
 ### `content/phase1.json`
 
@@ -248,7 +246,6 @@ db.version(2).stores({
 
 | key | type | example |
 | --- | --- | --- |
-| `phase1Start` | ISO date | `"2027-01-31"` |
 | `preseasonStart` | ISO date | `"2027-02-01"` |
 | `gradingStart` | ISO date | `"2027-02-28"` |
 | `sessions` | `{ id, kind: 'practice' \| 'game', day, time? }[]` | the usual week, no limit; `[{ "id": "game-sun", "kind": "game", "day": "sun", "time": "15:00" }]` |
@@ -256,13 +253,14 @@ db.version(2).stores({
 | `defaultTipoff` | HH:MM | `"18:00"` |
 | `huddleFrom` | HH:MM | `"17:00"` |
 | `athleteName` | string | chosen by the athlete; stays on device |
-| `inspireTime` | string | `"6:45 am"`, only shown in the Shortcuts guide |
+| `inspireTime` | HH:MM | `"06:45"`; morning reminder, empty for none |
+| `remindersAsked` | boolean | he answered the reminders row once, so Today stops offering it |
+| `remindersSent` | string | what the sender was last told, while reminders are on; never exported or imported |
 | `parentPinHash` | string | `sha256(salt + pin)` |
 | `installAsked` | boolean | he answered the Home Screen prompt once (either way), so it isn't shown again |
 | `onboarded` | boolean | `true` |
 | `lastOpenedDate` | ISO date | used for "Welcome back" |
 | `welcomeBackShownFor` | ISO date | so it shows once per return |
-| `previewAll` | boolean | parent Preview: every Phase 1 day can be opened |
 | `starredStones` | StoneId[] | stones he starred before picking (Day 1-7) |
 | `stonesStatus` | `'none' \| 'draft' \| 'carried'` | `draft` after the first save, `carried` after Day 28's moment |
 | `yesterdayPlayShownFor` | ISO date | so the Yesterday's play card shows once a day |
@@ -283,6 +281,8 @@ Days done is the row count of `progress`. Totals only go up; there is no subtrac
 ```ts
 { dayKey: 'p1-05', firstOpenedAt: '2027-02-04T07:12:00+08:00', completedResetAt?: string }
 ```
+
+`firstOpenedAt` is when he first read the day through to Today's play. Looking at its first pages saves nothing.
 
 ### `routines`
 

@@ -10,12 +10,10 @@ import { MyStoneTiles, StarButton, StoneTile } from '../components/Stones';
 import s from '../components/stones.module.css';
 import ui from '../components/ui.module.css';
 import { stones } from '../content/load';
-import { todayKey } from '../lib/dates';
-import { getDay, lastOpenableDay } from '../lib/phase1';
+import { getDay } from '../lib/phase1';
 import { sceneFor } from '../lib/scenes';
 import { carryStones, getStonesState, viewOf, type StonesState } from '../lib/stones';
 import { useAsync } from '../lib/useAsync';
-import { useSettings } from '../lib/useSettings';
 import { StonesEditor } from './MyStones';
 
 const { intro, moments } = stones;
@@ -27,12 +25,10 @@ export function StoneMoment() {
 
 function Moment({ n }: { n: number }) {
   const day = getDay(n);
-  const settings = useSettings();
   const [state] = useAsync(() => getStonesState());
   const [changing, setChanging] = useState(false);
   if (!day) return <Navigate to="/days" replace />;
-  if (!settings || !state) return null;
-  if (n > lastOpenableDay(settings, todayKey())) return <Navigate to="/days" replace />;
+  if (!state) return null;
   const next = `/day/${n}/reset`;
   if (!day.stoneMoment) return <Navigate to={next} replace />;
 

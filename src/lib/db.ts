@@ -8,7 +8,6 @@ import type { TeamSession } from './schedule.ts';
 export type TotalKey = 'giants' | 'goliath' | 'resets';
 
 export interface SettingsValues {
-  phase1Start: DateKey;
   preseasonStart: DateKey;
   gradingStart: DateKey;
   sessions: TeamSession[];
@@ -22,10 +21,13 @@ export interface SettingsValues {
   parentPinHash: string;
   /** He answered the Home Screen prompt once, either way: don't ask again. */
   installAsked: boolean;
+  /** He answered the reminders row once, either way. */
+  remindersAsked: boolean;
+  /** What the sender was last told, while reminders are on. This phone only: never in a backup. */
+  remindersSent: string;
   onboarded: boolean;
   lastOpenedDate: DateKey;
   welcomeBackShownFor: DateKey;
-  previewAll: boolean;
   starredStones: StoneId[];
   stonesStatus: 'none' | 'draft' | 'carried';
   yesterdayPlayShownFor: DateKey;
@@ -44,6 +46,7 @@ export interface TotalRow {
 }
 export interface ProgressRow {
   dayKey: string;
+  /** When he first read the day through to Today's play. */
   firstOpenedAt: string;
   completedResetAt?: string;
 }

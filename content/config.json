@@ -1,13 +1,11 @@
 {
   "appName": "NEXT PLAY",
-  "contentVersion": "2026-12-22",
+  "contentVersion": "2026-12-24",
   "anchors": {
     "preseasonStart": "2027-02-01",
     "gradingStart": "2027-02-28"
   },
   "defaults": {
-    "phase1StartStrategy": "gradingStartMinusLength",
-    "phase1Start": null,
     "trainingDays": [
       "tue",
       "thu",
@@ -19,8 +17,15 @@
     "postGameUnlockHours": 2,
     "huddleDay": "sun",
     "huddleFrom": "17:00",
-    "huddleFromPhase1Day": 7,
     "welcomeBackAfterDays": 3
+  },
+  "reminders": {
+    "senderUrl": null,
+    "beforeMinutes": 60,
+    "practiceMinutes": 120,
+    "untimedAt": "07:30",
+    "quietFrom": "21:30",
+    "quietUntil": "06:00"
   },
   "resetCue": {
     "name": "Ball it up · Blow it out · Next",
@@ -68,7 +73,7 @@
     "journalHeader": "Private. Only you can read this.",
     "settingsPrivacy": "Settings can't open his journal or moods. By design.",
     "roughDayLink": "Rough day? There's a routine for that.",
-    "reminderNote": "The app can't send reminders. Set an iPhone Shortcut to open Next Play at this time.",
+    "reminderNote": "The app can't send reminders yet. Set an iPhone Shortcut to open Next Play at this time.",
     "ownWordsLabel": "My words",
     "todaysPlayTitle": "TODAY'S PLAY",
     "catchLine": "Catch the lie. Then say it out loud:",
@@ -86,9 +91,8 @@
     "stonesEditHint": "Change your stones any time in Journal.",
     "questionYes": "That's it. {answer}.",
     "questionOther": "Here's the one to hold on to: {answer}.",
-    "daysNextOpen": "Day {day} opens {date}. A new day opens each morning, and every open day stays here.",
-    "daysAllOpen": "All 28 days stay here to revisit.",
-    "stonesLookAhead": "Look ahead"
+    "daysAnyOrder": "Read them in any order. Go back or skip ahead whenever you like.",
+    "bookAllRead": "You've read all 28. Open any day again."
   },
   "playCards": [
     {

@@ -9,7 +9,7 @@ import { config, phase1 } from '../content/load';
 import { buildToday } from '../engine/today';
 import { db } from '../lib/db';
 import { todayKey } from '../lib/dates';
-import { countsAsDone, dayKeyFor, dayStepTotal, getDay } from '../lib/phase1';
+import { dayKeyFor, dayStepTotal, getDay } from '../lib/phase1';
 import { sceneFor } from '../lib/scenes';
 import { markDayDone, getTotals, type Totals } from '../lib/totals';
 import { useSettings } from '../lib/useSettings';
@@ -29,7 +29,7 @@ export function Done() {
     const today = todayKey();
     void (async () => {
       // The day page already marks it; this is idempotent.
-      if (countsAsDone(settings, n, today)) await markDayDone(dayKeyFor(n));
+      if (day) await markDayDone(dayKeyFor(n));
       setTotals(await getTotals());
       const plan = buildToday({ settings, now: new Date() });
       const lockedIn = await db.routines
@@ -39,7 +39,7 @@ export function Done() {
         .count();
       setUpNext(plan.cards.some((c) => c.type === 'lockIn') && lockedIn === 0);
     })();
-  }, [settings, n]);
+  }, [settings, n, day]);
 
   const total = day ? dayStepTotal(day) : 6;
   return (

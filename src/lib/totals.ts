@@ -37,7 +37,7 @@ export async function addReset(database: NextPlayDB = db): Promise<void> {
   await database.transaction('rw', database.totals, () => bump(database, 'resets', 1));
 }
 
-/** First open of a Phase 1 day counts it in Days done. Opening it again changes nothing. */
+/** Reading a day through counts it in Days done. Reading it again changes nothing. */
 export async function markDayDone(
   dayKey: string,
   now: Date = new Date(),

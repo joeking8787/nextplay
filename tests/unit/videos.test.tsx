@@ -7,7 +7,6 @@ import { App } from '../../src/App';
 import { phase1 } from '../../src/content/load';
 import { Phase1 } from '../../src/content/schema';
 import { resetApp } from '../../src/lib/backup';
-import { saveSetting } from '../../src/lib/settings';
 import { videoWeeks } from '../../src/lib/videos';
 
 const clipDays = phase1.days.flatMap((d) =>
@@ -25,10 +24,7 @@ async function open() {
 }
 
 describe('Videos library', () => {
-  beforeEach(async () => {
-    await resetApp();
-    await saveSetting('phase1Start', '2099-01-01'); // every later day is still locked
-  });
+  beforeEach(() => resetApp());
   afterEach(() => vi.restoreAllMocks());
 
   it('lists every clip once, in day order, with the stone as its virtue', () => {
@@ -38,7 +34,7 @@ describe('Videos library', () => {
     expect(all.find((v) => v.day === 3)?.virtue.name).toBe('HUMBLE');
   });
 
-  it('shows caption and virtue, and a play button even while the days are locked', async () => {
+  it('shows caption and virtue, and a play button', async () => {
     const { container } = await open();
     for (const d of clipDays) {
       const card = within(screen.getByRole('article', { name: d.clipTitle }));

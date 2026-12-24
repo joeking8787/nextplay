@@ -43,10 +43,10 @@ describe('db', () => {
 describe('settings', () => {
   it('saved values override config defaults', async () => {
     expect(await loadSettings(db)).toMatchObject(defaultSettings());
-    await saveSetting('phase1Start', '2027-01-24', db);
+    await saveSetting('preseasonStart', '2027-01-24', db);
     await saveSetting('trainingDays', ['mon', 'wed'], db);
     const s = await loadSettings(db);
-    expect(s.phase1Start).toBe('2027-01-24');
+    expect(s.preseasonStart).toBe('2027-01-24');
     expect(s.trainingDays).toEqual(['mon', 'wed']);
     expect(s.gradingStart).toBe('2027-02-28');
   });

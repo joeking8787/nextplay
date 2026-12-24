@@ -43,7 +43,7 @@ The app is a static PWA on GitHub Pages. It has no accounts, no server and no an
 | User | Needs |
 | --- | --- |
 | Athlete (13) | A 2–4 minute daily session; a reset he can do anywhere; private journalling; no guilt for missed days |
-| Parents (admin) | Set the start date and season days; preview any day; know content is safe; never read his journal; a car-ride card and Huddle question for after games |
+| Parents (admin) | Set the season dates and the week's practices and games; open any day; know content is safe; never read his journal; a car-ride card and Huddle question for after games |
 
 ### Core vocabulary (use consistently in UI copy)
 
@@ -67,7 +67,7 @@ The app is a static PWA on GitHub Pages. It has no accounts, no server and no an
 
 | Total | Counts | Shown on |
 | --- | --- | --- |
-| Days done | Phase 1 days opened at least once (max 28) | Today progress row, Days, Done |
+| Days done | Days of the book read through to Today's play at least once (max 28) | Today progress row, Days, Done |
 | Giants faced | Every rep he logs: reps entered in Reflect plus "+1" taps on any play card | Today, Stones |
 | Goliath reps | The Goliath subset of Giants faced | Today, Stones, Lock in target |
 | Resets | Reset reps finished in sessions, Lock in and the drill. **SOS resets are never counted** | Stones |
@@ -95,16 +95,25 @@ Rules for the engine:
 - Lock in and Reflect are **before and after** only. Nothing in the app is used during a practice or game (see Out of scope).
 - Every moment can be skipped. A skipped moment is never mentioned again.
 
+### Two streams
+
+Next Play runs two streams that never affect each other:
+
+1. **The book.** 28 day devotions, all open from the start. He can read them in any order, go back, or skip ahead. "Day 5" is a page number, not a date. Today shows his bookmark: the next unread day after the last one he read. When he has read all 28 he can open any of them again.
+2. **Habits.** Lock in, Reflect, the Season Inspire card, the stone check and the Sunday Huddle. These follow the parents' dates and the week's practices and games only, wherever he is in the book.
+
 ### Day types and which moments show on Today
 
-| Day type | Phase 1 (from `phase1Start`) | Phase 2 Season Mode (from `gradingStart`) |
-| --- | --- | --- |
-| `training` | Inspire (today's numbered day) + **Lock in** (before practice) + **Reflect** (after practice) | Short Inspire (Chosen line + kept verse card, 1 min) + Lock in (2–3 min) + Reflect (2 min) |
-| `game` | Not used in Phase 1 (grading starts after Day 28) | Short Inspire + **game Lock in** (8–10 min) + game Reflect, unlocked **2 hours after tip-off** + Huddle on Sunday evening |
-| `rest` | Inspire only (today's numbered day) | A "Hear God Speak" page (reuses the Phase 1 scripture template) |
-| `huddle` | Sunday evening overlay, from Day 7 | Sunday evening overlay |
+The book card shows every day, after the habits.
 
-`training` days are the days with a practice in `sessions`, on or after `preseasonStart`. A day with several practices or games shows a Lock in and a Reflect for each, in time order, and each game Reflect unlocks from its own tip-off. A day with both is a `game` day. Before `preseasonStart`, every Phase 1 day is a rest day (Inspire only).
+| Day type | Before the season | Season Mode (from `gradingStart`) |
+| --- | --- | --- |
+| `training` | **Lock in** (before practice) + **Reflect** (after practice) | Short Inspire (Chosen line + kept verse card, 1 min) + Lock in (2–3 min) + Reflect (2 min) |
+| `game` | Not used before the season | Short Inspire + **game Lock in** (8–10 min) + game Reflect, unlocked **2 hours after tip-off** + Huddle on Sunday evening |
+| `rest` | The book only | A "Hear God Speak" page (reuses the Phase 1 scripture template) |
+| `huddle` | Sunday evening overlay | Sunday evening overlay |
+
+`training` days are the days with a practice in `sessions`, on or after `preseasonStart`. A day with several practices or games shows a Lock in and a Reflect for each, in time order, and each game Reflect unlocks from its own tip-off. A day with both is a `game` day. Before `preseasonStart`, every day is a rest day (the book only).
 
 ## 3. Phases
 
@@ -117,7 +126,7 @@ Why 28 days:
 - Brief, well-designed mindset interventions can shift how teenagers appraise stress (Yeager et al., 2022, *Nature*), so the content does not need to be long; repetition matters more.
 - Habits keep strengthening well beyond a month (median about 66 days to automaticity in Lally et al., 2010). Phase 1 lays the foundation and Phase 2 keeps the same daily habit going, which takes the total past 66 days.
 - Engagement with wellbeing apps drops off after a few weeks, so a clear finish line (Day 28) helps.
-- With the default start, the 28 days run exactly alongside February pre-season training (3x weekly), so the athlete uses Lock in, the reset and Reflect in real sessions, and Day 28 lands on the eve of the first grading game.
+- He can read the 28 days alongside February pre-season training (3x weekly) while Lock in, the reset and Reflect run in real sessions, but neither waits for the other.
 
 Alternative: a 40-day version (Goliath taunted Israel for 40 days, 1 Samuel 17:16) is supported by the schema (`lengthDays`) but needs 12 more days of content. Ship 28 first.
 
@@ -143,7 +152,7 @@ Clip days and Bible devotions are spread so every week has at least two clips an
 
 Every Inspire day page ends with **Today's play** (Say it · Thank · Do it, from the day's `sayIt` and `doIt`), then **Next play** → the stone moment on Days 1, 7, 14, 21, 24 and 28 → one **Ball it up · Blow it out · Next** rep (about 30 seconds) → the Done screen ("Today's rep done", with the Do it line repeated). The daily habit behind it is **Catch · Swap · Thank · Next** (`phase1.habit`). Details in `docs/STONES.md` §3.
 
-**Lock in and Reflect in Phase 1.** On each configured training day from `preseasonStart` (default Monday 1 February 2027, three sessions a week), Today also shows a **Lock in** card before practice and a **Reflect** card after practice (section 2). With the defaults that is 12 pre-season practices inside the 28 days, so the reset and the controllable are rehearsed in real sessions before grading starts. Lock in and Reflect do not change the day number or Days done; only opening the day's Inspire page counts toward Days done.
+**Lock in and Reflect before the season.** On each configured training day from `preseasonStart` (default Monday 1 February 2027, three sessions a week), Today also shows a **Lock in** card before practice and a **Reflect** card after practice (section 2). With the defaults that is 12 pre-season practices, so the reset and the controllable are rehearsed in real sessions before grading starts. Lock in and Reflect do not change his place in the book or Days done; only reading a day through to Today's play counts toward Days done.
 
 ### 3a. Five Stones (all phases)
 
@@ -165,7 +174,7 @@ Begins automatically on `gradingStart` (default Sunday 28 February 2027). It is 
 | `rest` | All other days | A "Hear God Speak" page (reuses the Phase 1 scripture template) |
 | `huddle` | Sunday evening (overlay, after 5 pm) | One family conversation question, answered face to face |
 
-Season content comes from `content/phase2.json` (verses for rest days, Huddle questions, game-day truth cards). Phase 1 days stay available to revisit in Days.
+Season content comes from `content/phase2.json` (verses for rest days, Huddle questions, game-day truth cards). The book stays open in Days all season.
 
 ### After the content runs out: his playbook
 
@@ -178,13 +187,12 @@ The 28 days and the season content are the course. When they run out, the app be
 - **Lifetime totals** (Giants faced, Goliath reps, Resets) keep growing and never reset.
 - **New seasons restart the engine.** A parent sets new season dates in Settings; the three moments start again with his playbook, his kept cards and his totals. No new content is needed from the parents.
 
-## 4. Configurable start date
+## 4. Dates and schedule
 
 Nothing is hard-coded. `content/config.json` supplies defaults; the parent Settings screen overrides them and saves to IndexedDB.
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| `phase1Start` | `gradingStart − lengthDays` = 2027-01-31 | Any date. Changing it recalculates everything |
 | `preseasonStart` | 2027-02-01 | Lock in and Reflect start showing on training days from this date |
 | `gradingStart` | 2027-02-28 | Phase 2 Day 1 |
 | `sessions` | Practices Tue, Thu, Sat; game Sun (placeholder, from `trainingDays` and `gameDay` in config) | The usual week: any number of practices and games, several on one day if needed, each with a day and an optional time |
@@ -196,30 +204,28 @@ Nothing is hard-coded. `content/config.json` supplies defaults; the parent Setti
 
 ```
 todayKey   = local calendar date, "YYYY-MM-DD"
-dayNumber  = daysBetween(phase1Start, todayKey) + 1      // date-only arithmetic
-
-if todayKey < phase1Start         → state "before"  (countdown; Day 1 preview allowed)
-else if dayNumber <= lengthDays   → state "phase1"  (today's session = day dayNumber)
-else if todayKey < gradingStart   → state "gap"     (Phase 1 complete; any day can be replayed)
-else                              → state "phase2"  (Season mode; day type by weekday)
+if todayKey < gradingStart        → state "preseason"
+else                              → state "season"  (Season mode; day type by weekday)
 
 dayType(todayKey):
-  if any game session on weekday and state == "phase2"               → "game"
+  if any game session on weekday and state == "season"               → "game"
   if any practice session on weekday and todayKey >= preseasonStart  → "training"
   else                                                               → "rest"
-huddle overlay: weekday == "sun" and local time >= huddleFrom and (state == "phase2" or dayNumber >= 7)
+huddle overlay: weekday == "sun" and local time >= huddleFrom
 ```
 
 `daysBetween` must work on calendar dates (parse `YYYY-MM-DD` into `Date.UTC(y, m-1, d)` and divide by 86,400,000), so daylight-saving changes and time zones never shift a day.
 
 ### Missed days
 
-- Today's session is always the calendar day. There is no catch-up pressure.
-- Every unlocked earlier day is in the **Days** list and can be opened at any time.
-- Future days are locked, except in parent Preview mode. Their clips are not: every clip can be watched any time in **Videos**. The day's question, truth card and reset still wait for the day.
-- No streaks, no "missed" counts. Totals only go up ("Days done" = days opened at least once).
+- The book has no dates, so no day of it can be missed. It opens where he left it.
+- No streaks, no "missed" counts. Totals only go up ("Days done" = days read at least once).
 - After 3+ days away, Home shows "Welcome back. Next play." once.
 - A Lock in or Reflect that wasn't done simply disappears at the end of the day. It is never listed as missed.
+
+### Reminders
+
+If he turns them on, his phone gets push reminders before and after practices and games, on Sunday for the Huddle, and in the morning about his stones if he picks a time. They follow the habits stream only, never the book. Timing, wording and what the sender may know are in `docs/REMINDERS.md`.
 
 ## 5. Hard moments and parents
 
@@ -257,17 +263,17 @@ Reached from Reflect ("Rough one"), from SOS ("Still rough") and from a small "R
 ```
 First launch in a phone browser → Install (Home Screen steps; Not now → never asked again)
 First launch → Welcome (what this is, private by default)
-            → Parent setup (PIN, start date, training days, game day)  [can be skipped; defaults apply]
+            → Parent setup (PIN, training days, game day)  [can be skipped; defaults apply]
             → Athlete setup (pick a name for himself in the app, reminder time note)
             → Today
 
-Today (Phase 1)
+Today (before the season)
   ├─ Chosen card (identity line)
-  ├─ Yesterday's play card (from Day 2, first open of the day): Did it · Not yet
-  ├─ Inspire card: "Day 5 of 28 · Inspired by Others · 3 min"  → Day page (stone spotlight, Today's play) → Stone moment (Days 1, 7, 14, 21, 24, 28) → Reset rep → Done ("Today's rep done") → Today
+  ├─ Yesterday's play card (if he read a day yesterday, first open of the day): Did it · Not yet
+  ├─ Book card: "Day 5 · 3 min"  → Day page (stone spotlight, Today's play) → Stone moment (Days 1, 7, 14, 21, 24, 28) → Reset rep → Done ("Today's rep done") → Today
   ├─ Lock in card (training days from preseasonStart): "Before training · 3 min" → Lock in → Today
   ├─ Reflect card (training days, after practice): "After training · 2 min" → Reflect → Today (or → Rough day)
-  ├─ Phase progress: 28 small stones, opened days filled (no streak)
+  ├─ Your book: next unread day, "n of 28 done" (a count, no streak), Pick any day
   ├─ Totals: Days done · Giants faced
   ├─ "Rough day?" link → Rough day
   ├─ Settings gear (asks for the parent PIN) → Settings
@@ -286,10 +292,10 @@ Today (Season mode)
 
 Welcome back (3+ days away, once) → Today
 Videos → every clip by week, with its caption and virtue; tap to play in place
-Days → 28 days by week; opened, today, locked; open any unlocked day; Season mode date
+Days → 28 days by week; done, up next; open any day in any order
 Stones → My 5 Stones (tap → stone detail; Change → My Stones editor) · Reset now · reset drill · play cards (Goliath, Next shot, Stuck question, his own) → play card · kept verse cards · lifetime totals
 Journal → My Stones (his five, Edit → My Stones editor) · all entries, newest first (Write a line, Hear God Speak answers, Reflect best reps, thanks, yesterday's play, stone changes); filters All · Lion & bear · Kept cards · Stones; private
-Settings (parent, PIN) → dates, training/game days, tip-off, preview any day, car-ride card, Huddle, export/import, reset app, About (version and Bible attribution)
+Settings (parent, PIN) → dates, training/game days, tip-off, car-ride card, Huddle, export/import, reset app, About (version and Bible attribution)
 SOS → I'm good. Next play. (back) · Still rough → Rough day
 Rough day → What's still true → I'll go find Mum or Dad · I'm OK for now → Today
 Huddle → We talked → Today
@@ -306,6 +312,7 @@ Hash-based (see ARCHITECTURE).
 | `#/setup/parent` | Parent setup |
 | `#/setup/athlete` | Athlete setup |
 | `#/` | Today (Phase 1 or Season mode; Welcome back shows here once) |
+| `#/reminders` | Turn push reminders on or off, and the morning time |
 | `#/day/:n` | Phase 1 day page (inspiration or scripture) |
 | `#/day/:n/stones` | Stone moment for that day (intro, pick, check, season or carry) |
 | `#/day/:n/reset` | Reset rep at the end of a session |
@@ -406,4 +413,4 @@ If `clip` is `null`, or `reviewed` is false, the video tile shows "Clip coming s
 
 ## 8. Out of scope for v1
 
-Accounts, cloud sync, push notifications (use an iPhone Shortcuts automation instead), parent dashboards, social features (including sending messages or summaries to parents), analytics, Apple Watch, voice notes (planned for v2), and anything used **during** games or practices (Lock in and Reflect are before and after only).
+Accounts, cloud sync, notifications to parents, parent dashboards, social features (including sending messages or summaries to parents), analytics, Apple Watch, voice notes (planned for v2), and anything used **during** games or practices (Lock in and Reflect are before and after only).

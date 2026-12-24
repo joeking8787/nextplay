@@ -1,4 +1,4 @@
-// Export / Import / Reset app (Settings). The PIN hash is never exported.
+// Export / Import / Reset app (Settings). The PIN hash and reminder address are never exported.
 import { db, type NextPlayDB } from './db.ts';
 
 const TABLES = [
@@ -12,6 +12,8 @@ const TABLES = [
   'myStones',
   'rotation',
 ] as const;
+/** Belong to this phone: never exported, never imported. */
+const PHONE_ONLY = new Set(['parentPinHash', 'remindersSent']);
 type TableName = (typeof TABLES)[number];
 export interface Backup {
   app: 'nextplay';
@@ -25,12 +27,12 @@ export async function exportData(database: NextPlayDB = db): Promise<Backup> {
   for (const name of TABLES) {
     const rows = await database.table(name).toArray();
     tables[name] =
-      name === 'settings' ? rows.filter((r: { key: string }) => r.key !== 'parentPinHash') : rows;
+      name === 'settings' ? rows.filter((r: { key: string }) => !PHONE_ONLY.has(r.key)) : rows;
   }
   return { app: 'nextplay', schema: 2, exportedAt: new Date().toISOString(), tables };
 }
 
-/** Replaces everything except the PIN with the backup's contents. */
+/** Replaces everything except this phone's PIN and reminders with the backup's contents. */
 export async function importData(data: unknown, database: NextPlayDB = db): Promise<void> {
   // Schema 1 files say `version: 1` and have no myStones table: it is left empty.
   const b = data as { app?: string; schema?: number; version?: number; tables?: unknown } | null;
@@ -48,7 +50,7 @@ export async function importData(data: unknown, database: NextPlayDB = db): Prom
     'rw',
     TABLES.map((n) => database.table(n)),
     async () => {
-      const pin = await database.settings.get('parentPinHash');
+      const kept = await database.settings.bulkGet(['parentPinHash', 'remindersSent']);
       for (const name of TABLES) {
         const t = database.table(name);
         await t.clear();
@@ -56,11 +58,11 @@ export async function importData(data: unknown, database: NextPlayDB = db): Prom
         if (!Array.isArray(rows)) continue;
         const clean =
           name === 'settings'
-            ? rows.filter((r) => (r as { key?: string }).key !== 'parentPinHash')
+            ? rows.filter((r) => !PHONE_ONLY.has((r as { key?: string }).key ?? ''))
             : rows;
         if (clean.length) await t.bulkPut(clean);
       }
-      if (pin) await database.settings.put(pin);
+      await database.settings.bulkPut(kept.filter((r) => r !== undefined));
     },
   );
 }

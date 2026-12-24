@@ -15,6 +15,7 @@ import { MyStones } from './pages/MyStones';
 import { Placeholder } from './pages/Placeholder';
 import { PlayCard } from './pages/PlayCard';
 import { Reflect } from './pages/Reflect';
+import { Reminders } from './pages/Reminders';
 import { ResetRep } from './pages/ResetRep';
 import { RestDay } from './pages/RestDay';
 import { Rough } from './pages/Rough';
@@ -25,6 +26,7 @@ import { StoneMoment } from './pages/StoneMoment';
 import { Stones } from './pages/Stones';
 import { Today } from './pages/Today';
 import { Videos } from './pages/Videos';
+import { syncReminders } from './lib/push';
 import { routeStubs } from './routes';
 
 // Screens built so far; every other route is still a placeholder.
@@ -51,6 +53,7 @@ const built: Record<string, ReactElement> = {
   '/lockin/:kind': <LockIn />,
   '/reflect/:kind': <Reflect />,
   '/settings': <Settings />,
+  '/reminders': <Reminders />,
   '/settings/car-ride': <CarRide />,
   '/rest/:date': <RestDay />,
   '/huddle': <Huddle />,
@@ -65,8 +68,20 @@ function useScrollTop() {
   }, [pathname, type]);
 }
 
+/** Keeps the sender's copy of the week up to date: on opening, moving screens and leaving. */
+function useReminderSync() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const sync = () => void syncReminders().catch(() => undefined);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, [pathname]);
+}
+
 export function App() {
   useScrollTop();
+  useReminderSync();
   return (
     <Routes>
       {routeStubs.map(({ path, screen }) => (
