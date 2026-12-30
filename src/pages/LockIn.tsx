@@ -6,9 +6,11 @@ import { TruthCard } from '../components/Cards';
 import { Chips, Stepper } from '../components/Form';
 import { Icon } from '../components/Icon';
 import { Hero, Row } from '../components/Scene';
+import { ScienceNote } from '../components/ScienceNote';
 import ui from '../components/ui.module.css';
 import { config, moments, stones } from '../content/load';
 import { BreathRing, ResetSteps, useBreath } from '../engine/steps/BreathRing';
+import { resetCueFor } from '../lib/cues';
 import { todayKey } from '../lib/dates';
 import { sceneFor } from '../lib/scenes';
 import { getMyStones, viewOf } from '../lib/stones';
@@ -37,6 +39,8 @@ export function LockIn() {
   const valid = KINDS.includes(kind);
   const spec = valid ? li[kind] : li.practice;
   const choices = (kind === 'test' && li.test.controllables) || moments.controllables;
+  const notMyJob = li.notMyJob?.[kind === 'test' ? 'test' : 'court'];
+  const anchor = moments.processCues?.[kind === 'test' ? 'schoolAnchor' : 'courtAnchor'];
   const [controllable, setControllable] = useState<string>();
   const [own, setOwn] = useState('');
   const [writing, setWriting] = useState(false);
@@ -99,9 +103,11 @@ export function LockIn() {
         )}
       </Hero>
 
-      <Step n={++n} title="Pick one controllable">
+      <Step n={++n} title="My Job / Not My Job">
+        {anchor && <p className={ui.strong}>{anchor}</p>}
+        <p className={ui.cardText}>My job: pick one.</p>
         <Chips
-          label="Controllable"
+          label="My job"
           options={choices}
           value={writing ? undefined : controllable}
           onChange={(c) => {
@@ -123,6 +129,8 @@ export function LockIn() {
             Write my own
           </button>
         )}
+        {notMyJob && <p className={ui.muted}>Not my job: {notMyJob.join(' · ')}</p>}
+        <ScienceNote ids={['challenge-point', 'stopping-point']} />
       </Step>
 
       {has('takeStone') && myStones.length > 0 && (
@@ -199,7 +207,7 @@ export function LockIn() {
       )}
 
       <Step n={n + 1} title="One reset rep">
-        <ResetSteps active={active} />
+        <ResetSteps active={active} chips={resetCueFor(kind === 'test' ? 'desk' : 'court').chips} />
         <BreathRing active={active} />
       </Step>
 

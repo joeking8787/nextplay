@@ -405,6 +405,13 @@ export const Scenes = z.strictObject({
 /** What a notification says. Short, so a phone shows it whole. */
 const ReminderMessage = z.strictObject({ title: text.max(40), body: text.max(110) });
 
+/** How the reset looks on court or, silently, at a desk: what to do at ball, blow and next. */
+const ResetContext = z.strictObject({
+  label: text,
+  scenario: text,
+  steps: z.tuple([text, text, text]),
+});
+
 export const Config = z.strictObject({
   appName: text,
   contentVersion: isoDate,
@@ -450,7 +457,13 @@ export const Config = z.strictObject({
     fistsCue: text,
     coachingPoints: z.array(text),
     practiceLine: text,
+    contexts: z.strictObject({ court: ResetContext, desk: ResetContext }).optional(),
   }),
+  /** "Why this works": two or three plain sentences each, no links. */
+  scienceNotes: z
+    .array(z.strictObject({ id: text, title: text, body: text.max(300) }))
+    .refine((s) => new Set(s.map((x) => x.id)).size === s.length, 'duplicate science note id')
+    .optional(),
   copy: z.record(z.string(), z.string()),
   playCards: z.array(PlayCard).min(1),
   playCardNote: z.string().optional(),
@@ -504,6 +517,10 @@ export const Moments = z.strictObject({
     .array(z.strictObject({ id: text, text: text, refs: text /* pointer only */ }))
     .min(1),
   controllables: z.array(text).min(1),
+  /** Lock in shows an anchor; the reset rep and drill rotate the rest. */
+  processCues: z
+    .strictObject({ courtAnchor: text, schoolAnchor: text, rotating: z.array(text).min(1) })
+    .optional(),
   lockIn: z.strictObject({
     practice: LockInKind,
     game: LockInKind,
@@ -513,6 +530,9 @@ export const Moments = z.strictObject({
       max: z.number().int().min(1),
       default: z.number().int().min(0),
     }),
+    notMyJob: z
+      .strictObject({ court: z.array(text).min(1), test: z.array(text).min(1) })
+      .optional(),
     bodyLine: text,
     imagery: z.strictObject({
       minutes: z.number(),
@@ -532,6 +552,17 @@ export const Moments = z.strictObject({
     didIDoIt: z.array(text).length(3),
     targetLine: z.strictObject({ met: text, under: text, zero: text }),
     lockedNote: z.string().includes('{time}'),
+    stoppingPoint: z
+      .strictObject({
+        title: text,
+        note: text,
+        controlledLabel: text,
+        dataLabel: text,
+        dataPlaceholder: text,
+        truthLabel: text,
+        truthChips: z.array(text).min(1),
+      })
+      .optional(),
     breathPrayer: z.strictObject({ in: text, out: text }),
   }),
   sos: z.strictObject({

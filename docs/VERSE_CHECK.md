@@ -133,6 +133,7 @@ These print a reference under our own words. They are not quotations, so they ca
 | 1 Samuel 17:34–47 | Goliath play card (`config.playCards`) |
 | Lamentations 3:22–23 | Next shot play card |
 | 2 Timothy 1:7 | Stuck question play card |
+| Psalm 37:23–24 | Slipped step play card |
 | Ephesians 2:10 | Chosen line chosen-02 |
 
 ## Notes for parents

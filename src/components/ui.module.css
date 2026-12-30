@@ -818,6 +818,22 @@ a.row:active {
   flex-direction: column;
   gap: 10px;
 }
+.chipsCenter {
+  justify-content: center;
+}
+/* "Why this works", closed until tapped */
+.science summary {
+  min-height: var(--np-tap);
+  display: flex;
+  align-items: center;
+  color: var(--np-text-2);
+  font-size: var(--np-size-callout);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.science p + p {
+  margin-top: var(--np-space-3);
+}
 /* a disabled fieldset around the locked Reflect */
 .fieldset {
   margin: 0;

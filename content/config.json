@@ -1,6 +1,6 @@
 {
   "appName": "NEXT PLAY",
-  "contentVersion": "2026-12-24",
+  "contentVersion": "2026-12-30",
   "anchors": {
     "preseasonStart": "2027-02-01",
     "gradingStart": "2027-02-28"
@@ -60,8 +60,60 @@
       "Blow it out slowly: the out-breath is at least twice as long as the breath in. Never a quick puff.",
       "Keep it a squeeze: never a punch, a slam or anything a referee could read as aggression."
     ],
-    "practiceLine": "Picture it: you just missed an open three. Ball it up. Blow it out. Next one's going in."
+    "practiceLine": "Picture it: you just missed an open three. Ball it up. Blow it out. Next one's going in.",
+    "contexts": {
+      "court": {
+        "label": "Court",
+        "scenario": "Picture it: you just missed an open three…",
+        "steps": [
+          "Squeeze your shorts or the ball, double breath in",
+          "Let go, blow out slow",
+          "Eyes on the rim. Free data. Say \"next\""
+        ]
+      },
+      "desk": {
+        "label": "Desk (silent)",
+        "scenario": "Picture it: you just spotted a slip on a math quiz…",
+        "steps": [
+          "Squeeze the pen tight, quiet double breath in through your nose",
+          "Loosen your grip, blow out slow, no sound",
+          "Circle the slipped step. Next question"
+        ]
+      }
+    }
   },
+  "scienceNotes": [
+    {
+      "id": "challenge-point",
+      "title": "Misses mean it's hard enough",
+      "body": "If you get everything right, it's probably too easy to teach you much. If you get everything wrong, it's probably too hard. Practice tends to work best in between, where a few misses show you what to adjust."
+    },
+    {
+      "id": "moser-signal",
+      "title": "Your brain checks mistakes",
+      "body": "In a 2011 Michigan State study (Moser et al.), people who believed ability can grow showed a stronger brain attention signal just after a mistake. They were also more accurate on the next try. It's one small study, so it's a clue, not a promise."
+    },
+    {
+      "id": "stopping-point",
+      "title": "Look once, then stop",
+      "body": "Going over a mistake once can help you learn from it. Going over it again and again mostly makes you feel worse, and can keep you awake. A short look with a clear end makes it easier to put down."
+    },
+    {
+      "id": "self-distancing",
+      "title": "Name the shot, not yourself",
+      "body": "Saying \"short, next\" describes the shot. Saying \"I'm terrible\" judges you. Sticking to plain facts can take some of the heat out, so you can notice it, check it, pick a fix and go."
+    },
+    {
+      "id": "physiological-sigh",
+      "title": "Why the long breath out",
+      "body": "A slow breath out can bring your heart rate down a little. In a 2023 Stanford study, people who did this double breath in and long breath out for five minutes a day felt better and breathed slower. One breath does less than five minutes, but it's quick and works anywhere."
+    },
+    {
+      "id": "neuroplasticity",
+      "title": "Resets are reps too",
+      "body": "Your brain changes with practice: what you repeat gets easier to do without thinking. One reset won't change much. Lots of them can make it your habit, the same way free throws do."
+    }
+  ],
   "copy": {
     "welcomeBack": "Welcome back. Next play.",
     "dayDone": "Today's rep is done. Next play.",
@@ -92,6 +144,7 @@
     "questionYes": "That's it. {answer}.",
     "questionOther": "Here's the one to hold on to: {answer}.",
     "daysAnyOrder": "Read them in any order. Go back or skip ahead whenever you like.",
+    "scienceTitle": "Why this works · 30s",
     "bookAllRead": "You've read all 28. Open any day again."
   },
   "playCards": [
@@ -149,6 +202,26 @@
       ],
       "truth": "One question doesn't decide who you are. You're chosen before the test, during it and after it.",
       "verseRef": "2 Timothy 1:7",
+      "countsAs": "giant",
+      "usedFor": [
+        "test"
+      ]
+    },
+    {
+      "id": "slipped-step",
+      "name": "SLIPPED STEP",
+      "number": "04",
+      "subtitle": "Simple mistake · \"Free data\"",
+      "if": "I catch a simple mistake on a math quiz…",
+      "say": "\"Free data. Check the steps, not the score.\"",
+      "do": [
+        "Squeeze the pen tight, quiet double breath in",
+        "Loosen your grip, slow breath out",
+        "Circle the slipped step and fix it",
+        "Next question"
+      ],
+      "truth": "A slipped step shows you what to fix. It says nothing about who you are. You're chosen either way.",
+      "verseRef": "Psalm 37:23-24",
       "countsAs": "giant",
       "usedFor": [
         "test"
