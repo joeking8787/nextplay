@@ -75,8 +75,8 @@
         "label": "Desk (silent)",
         "scenario": "Picture it: you just spotted a slip on a math quiz…",
         "steps": [
-          "Drop the pen, quiet double breath in through your nose",
-          "Blow out slow, no sound",
+          "Squeeze the pen tight, quiet double breath in through your nose",
+          "Loosen your grip, blow out slow, no sound",
           "Circle the slipped step. Next question"
         ]
       }
@@ -215,8 +215,8 @@
       "if": "I catch a simple mistake on a math quiz…",
       "say": "\"Free data. Check the steps, not the score.\"",
       "do": [
-        "Drop the pen",
-        "Quiet double breath in, slow breath out",
+        "Squeeze the pen tight, quiet double breath in",
+        "Loosen your grip, slow breath out",
         "Circle the slipped step and fix it",
         "Next question"
       ],
