@@ -1,10 +1,12 @@
-// Reflect (SPEC §7): how did it go → controllable → reps vs target → best rep → breath prayer.
+// Reflect (SPEC §7): how did it go → controllable → reps vs target → 2-minute stop (best rep,
+// free data, a truth) → breath prayer.
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { Chips, Stepper } from '../components/Form';
 import { Icon } from '../components/Icon';
 import { Hero, Row } from '../components/Scene';
+import { ScienceNote } from '../components/ScienceNote';
 import ui from '../components/ui.module.css';
 import { moments } from '../content/load';
 import { formatClock, todayKey } from '../lib/dates';
@@ -15,6 +17,7 @@ import { useSettings } from '../lib/useSettings';
 import { useAsync } from '../lib/useAsync';
 
 const rf = moments.reflect;
+const stop = rf.stoppingPoint;
 const HOW = { Good: 'good', OK: 'ok' } as const;
 type How = keyof typeof HOW | 'Rough one';
 const DID = { Yes: 'yes', Some: 'some', 'Not today': 'notToday' } as const;
@@ -31,6 +34,8 @@ export function Reflect() {
   const [how, setHow] = useState<How>();
   const [reps, setReps] = useState(0);
   const [best, setBest] = useState('');
+  const [freeData, setFreeData] = useState('');
+  const [truth, setTruth] = useState('');
   if (kind !== 'practice' && kind !== 'game') return <Navigate to="/" replace />;
   // Game Reflect stays locked until tip-off + 2 h (SPEC §3): he can see it, not fill it in.
   if (kind === 'game' && (!settings || !loaded)) return null;
@@ -54,6 +59,8 @@ export function Reflect() {
       target,
       controllable: lockIn?.controllable,
       bestRep: best,
+      freeData,
+      unchangedTruth: truth,
     });
     navigate('/');
   };
@@ -115,15 +122,44 @@ export function Reflect() {
           </p>
         </section>
 
-        <section className={ui.card} aria-label="One line">
-          <h2 className={ui.cardLabel}>One line · best rep</h2>
+        <section className={ui.card} aria-label={stop?.title ?? 'One line'}>
+          <h2 className={ui.cardLabel}>{stop?.title ?? 'One line · best rep'}</h2>
+          {stop && <p className={ui.muted}>{stop.note}</p>}
+          {stop && <p className={ui.cardText}>{stop.controlledLabel}</p>}
           <input
             className={ui.input}
-            aria-label="Best rep"
+            aria-label={stop?.controlledLabel ?? 'Best rep'}
             value={best}
             onChange={(e) => setBest(e.target.value)}
           />
           <p className={ui.muted}>Goes in your journal as Lion &amp; bear. Only you can see it.</p>
+          {stop && (
+            <>
+              <p className={ui.cardText}>{stop.dataLabel}</p>
+              <input
+                className={ui.input}
+                aria-label={stop.dataLabel}
+                placeholder={stop.dataPlaceholder}
+                value={freeData}
+                onChange={(e) => setFreeData(e.target.value)}
+              />
+              <p className={ui.cardText}>{stop.truthLabel}</p>
+              <Chips
+                label={stop.truthLabel}
+                options={stop.truthChips}
+                value={truth}
+                onChange={(t) => setTruth(t === truth ? '' : t)}
+              />
+              <input
+                className={ui.input}
+                aria-label={`${stop.truthLabel}, my own words`}
+                placeholder="Or my own words"
+                value={truth}
+                onChange={(e) => setTruth(e.target.value)}
+              />
+            </>
+          )}
+          <ScienceNote ids={['moser-signal', 'stopping-point']} />
         </section>
 
         <section className={ui.soft} aria-label="Breath prayer">

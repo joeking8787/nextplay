@@ -82,11 +82,11 @@ Every routine in the app, from a Phase 1 morning to a grading-game Sunday, is ma
 | --- | --- | --- | --- |
 | **Inspire** | Before the day | Chosen line → Yesterday's play check-in (from Day 2, once a day) → the day's page with stone spotlight and **Today's play** → stone moment (Days 1, 7, 14, 21, 24, 28) → one reset rep | 2–4 min (Day 1 and Day 7 up to 6 min) |
 | **Lock in** | Before a hard thing: practice, a game, a test, between tournament games | Pick **one controllable** → take a stone (optional, once he has stones) → set a **Goliath-rep target** → read **one play card** → one reset rep | 2–3 min (practice, test); 8–10 min (game) |
-| **Reflect** | After practice and games | How did it go → did I do my controllable → log reps against the target → one line (best rep) → breath prayer | 2 min (practice); 3–4 min (game) |
+| **Reflect** | After practice and games | How did it go → did I do my controllable → log reps against the target → 2-minute stop (best rep, free data, one truth; all optional) → breath prayer | 2 min (practice); 3–4 min (game) |
 
 Rules for the engine:
 
-- **One controllable, not three.** He picks one from a short list (Goliath reps, Open shots taken, Talk on defence, Box-outs, Sprint back, Effort on D), or writes his own. Fewer choices before a game means less to think about.
+- **One controllable, not three.** He picks one from a short list (Goliath reps, Open shots taken, Talk on defence, Box-outs, Sprint back, Effort on D, Hold follow-through), or writes his own. Fewer choices before a game means less to think about. The card is headed **My Job / Not My Job**: a process anchor ("Check the rep, not the rim.", or "Check the steps, not the score." before a test) sits above the chips, and a muted line below names what isn't his job. That line is read only.
 - **The Goliath-rep target** is a number from 1 to 5. Reflect shows the target next to what he logged, with no "missed" wording: "Target 3 · you logged 4" or "Target 3 · you logged 1. That's still a rep."
 - **The play card** is the one that fits the moment: Goliath before practice and games, Stuck Question before a test. He can swap it with one tap.
 - **Game Lock in** adds two steps after the play card: 2 minutes of imagery (Goliath, miss and recover, my highlight) and a closing card, "The battle is the LORD's."
@@ -232,7 +232,7 @@ If he turns them on, his phone gets push reminders before and after practices an
 ### SOS reset (one tap, no logging)
 
 - The **Reset now** button sits at the bottom of Today, in thumb reach, above the tab bar, and is also in Stones. One tap opens the SOS screen in under 2 seconds with no questions.
-- The SOS screen is dark and calm: the three step chips (Ball it up · Blow it out · Next), the breathing ring and one line of words. It plays the reset once and loops if left open.
+- The SOS screen is dark and calm: the three step chips (Ball it up · Blow it out · Next), the breathing ring and one line of words. It plays the reset once and loops if left open. A Court · Desk (silent) switch changes the wording only; it starts on Court every time and is never saved.
 - **Nothing is logged.** SOS resets don't add to Resets, Giants faced or the journal, and nothing records that SOS was opened.
 - Two ways out: **"I'm good. Next play."** (back to where he was) and **"Still rough"** (opens the rough day routine).
 
@@ -293,7 +293,7 @@ Today (Season mode)
 Welcome back (3+ days away, once) → Today
 Videos → every clip by week, with its caption and virtue; tap to play in place
 Days → 28 days by week; done, up next; open any day in any order
-Stones → My 5 Stones (tap → stone detail; Change → My Stones editor) · Reset now · reset drill · play cards (Goliath, Next shot, Stuck question, his own) → play card · kept verse cards · lifetime totals
+Stones → My 5 Stones (tap → stone detail; Change → My Stones editor) · Reset now · reset drill · play cards (Goliath, Next shot, Stuck question, Slipped step, his own) → play card · kept verse cards · lifetime totals
 Journal → My Stones (his five, Edit → My Stones editor) · all entries, newest first (Write a line, Hear God Speak answers, Reflect best reps, thanks, yesterday's play, stone changes); filters All · Lion & bear · Kept cards · Stones; private
 Settings (parent, PIN) → dates, training/game days, tip-off, car-ride card, Huddle, export/import, reset app, About (version and Bible attribution)
 SOS → I'm good. Next play. (back) · Still rough → Rough day
@@ -379,12 +379,12 @@ If `clip` is `null`, or `reviewed` is false, the video tile shows "Clip coming s
 1. Top bar: close button · context pill ("Training at 5:30 pm" or "Tip-off in 52 min")
 2. Kicker: `Lock in · Before training · 3 min` (or `Before the game · 9 min`, `Before the test · 2 min`)
 3. Title: `LOCK IN`
-4. Step 1 card, expanded: **Pick one controllable** (chips, one selected, "Write my own")
+4. Step 1 card, expanded: **My Job / Not My Job** (process anchor, pick one controllable from chips, one selected, "Write my own")
 4a. Optional step, only once he has stones: **Take a stone** (his five as chips; choosing one shows its God's way line)
 5. Step 2 card: **Goliath-rep target** (− number +, 1–5)
 6. Step 3 card: **My play card** (title + I SAY line; tap opens the card; "Swap")
 7. Game only: Step 4 imagery (2 min) and Step 5 "The battle is the LORD's"
-8. Last step: **One reset rep** (Ball · Blow · Next)
+8. Last step: **One reset rep** (Ball · Blow · Next; desk wording before a test)
 9. Primary button: **Lock in. Go play.** → Today
 
 ### Reflect
@@ -394,7 +394,7 @@ If `clip` is `null`, or `reviewed` is false, the video tile shows "Clip coming s
 3. **How did it go?** Good · OK · Rough one (Rough one → rough day routine)
 4. **My controllable**: did I do it? Yes · Some · Not today
 5. **Goliath reps**: − number + with "Target 3" beside it
-6. **One line**: best rep (text box)
+6. **2-minute stop**, three optional private lines, then close the app: one thing I controlled well (saved as Lion & bear), one piece of free data (plain facts), one truth that didn't change (chips or his own words)
 7. Breath prayer card: "Breathe in: *I am chosen.* Breathe out: *The battle is yours.*"
 8. Primary button: **Done. Next play.** → Today
 

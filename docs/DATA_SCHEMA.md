@@ -40,9 +40,10 @@ All verse text is the **Berean Standard Bible (BSB)**, copied exactly. Two shape
     "welcomeBackAfterDays": 3
   },
   "reminders": { "senderUrl": null, "beforeMinutes": 60, "practiceMinutes": 120, "untimedAt": "07:30", "quietFrom": "21:30", "quietUntil": "06:00" },
-  "resetCue": { "id": "ball-blow-next", "name": "Ball it up · Blow it out · Next", "short": "Ball · Blow · Next", "seconds": 30, "steps": ["(ball, blow, next; see file)"], "fistsCue": "Fists? Ball it up.", "coachingPoints": ["..."] },
+  "resetCue": { "id": "ball-blow-next", "name": "Ball it up · Blow it out · Next", "short": "Ball · Blow · Next", "seconds": 30, "steps": ["(ball, blow, next; see file)"], "fistsCue": "Fists? Ball it up.", "coachingPoints": ["..."], "contexts": { "court": "{ label, scenario, steps[3] }", "desk": "same shape" } },
+  "scienceNotes": ["{ id, title, body }: the closed \"Why this works\" notes"],
   "copy": { "welcomeBack": "Welcome back. Next play.", "...": "..." },
-  "playCards": ["(Goliath, Next shot, Stuck question; see file)"],
+  "playCards": ["(Goliath, Next shot, Stuck question, Slipped step; see file)"],
   "scripture": { "translation": "BSB", "attribution": "...", "fallbackWhenTextMissing": "Open your Bible to {ref}." },
   "video": { "host": "https://www.youtube-nocookie.com/embed/", "onlyReviewed": true, "loadOnTap": true },
   "scenes": { "images": { "chosen": { "file": "chosen.webp", "alt": "...", "position": "50% 70%" } }, "screens": { "today": "chosen" }, "weeks": { "chosen": { "banner": "chosen", "videos": ["getup", "chosen"] } }, "videoPositions": ["50% 50%"] }
@@ -67,7 +68,7 @@ The 28-day book has no dates. `anchors` drive the habits stream only (SPEC §2, 
 
 ### `content/moments.json`
 
-`chosenLines[]`, `controllables[]`, `lockIn` (`practice` / `game` / `test` step lists, `target` range, `imagery` scenes, `battleCard`), `reflect` (choices, target lines, breath prayer), `sos`, `roughDay` (feelings, `truthCards[]`, `helpline`), `carRide`, `welcomeBack`, `install` (Home Screen steps per platform), `welcome` (first-launch copy: purpose, Chosen line, four `routine` steps, reset, privacy).
+`chosenLines[]`, `controllables[]`, `processCues` (`courtAnchor`, `schoolAnchor`, `rotating[]`), `lockIn` (`practice` / `game` / `test` step lists, `target` range, `notMyJob`, `imagery` scenes, `battleCard`), `reflect` (choices, target lines, `stoppingPoint`, breath prayer), `sos`, `roughDay` (feelings, `truthCards[]`, `helpline`), `carRide`, `welcomeBack`, `install` (Home Screen steps per platform), `welcome` (first-launch copy: purpose, Chosen line, four `routine` steps, reset, privacy).
 
 ### Zod schema (`src/content/schema.ts`)
 
@@ -316,7 +317,7 @@ A Lock in or Reflect that wasn't done has no row. Nothing lists missed routines.
   prompt: string,
   choice?: string,
   text?: string,              // max 2,000 chars
-  lionBear: boolean,          // Reflect best reps are tagged true; he can tag any entry
+  lionBear: boolean,          // Reflect best reps are tagged true (its "Free data: …" and "Truth: …" lines are false); he can tag any entry
   createdAt: string, updatedAt: string
 }
 ```

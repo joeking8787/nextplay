@@ -28,8 +28,20 @@
     "Talk on defence",
     "Box-outs",
     "Sprint back",
-    "Effort on D"
+    "Effort on D",
+    "Hold follow-through"
   ],
+  "processCues": {
+    "courtAnchor": "Check the rep, not the rim.",
+    "schoolAnchor": "Check the steps, not the score.",
+    "rotating": [
+      "Misses are free data.",
+      "Fix the next, not the last.",
+      "My part. Let go.",
+      "One rep. Not the whole game.",
+      "Loved first. Rep second."
+    ]
+  },
   "lockIn": {
     "practice": {
       "kicker": "Before training",
@@ -70,6 +82,7 @@
         "One question at a time",
         "Skip it, blow it out, come back",
         "Check my work",
+        "Write every math line",
         "Ask for help"
       ]
     },
@@ -77,6 +90,19 @@
       "min": 1,
       "max": 5,
       "default": 3
+    },
+    "notMyJob": {
+      "court": [
+        "Rim bounce",
+        "Ref's call",
+        "Scoreboard",
+        "What others think"
+      ],
+      "test": [
+        "Quiz total",
+        "Classmates' pace",
+        "One blank question"
+      ]
     },
     "bodyLine": "Heart pumping? That's your body getting ready. Use it.",
     "imagery": {
@@ -136,6 +162,19 @@
       "zero": "Target {target} · no reps logged today. Next play."
     },
     "lockedNote": "Opens at {time}, two hours after tip-off.",
+    "stoppingPoint": {
+      "title": "2-minute stop",
+      "note": "All optional. Only you can see these. Then close the app.",
+      "controlledLabel": "One thing I controlled well",
+      "dataLabel": "One piece of free data",
+      "dataPlaceholder": "Just facts, e.g. rushed release",
+      "truthLabel": "One truth that didn't change",
+      "truthChips": [
+        "Loved first. Rep second.",
+        "I'm still chosen.",
+        "The score was never my worth."
+      ]
+    },
     "breathPrayer": {
       "in": "I am chosen.",
       "out": "The battle is yours."

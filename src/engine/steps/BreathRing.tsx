@@ -64,15 +64,15 @@ export function StepNames({ active }: { active: number }) {
   );
 }
 
-/** Numbered rows with what to do at each step. */
-export function ResetSteps({ active }: { active: number }) {
+/** Numbered rows with what to do at each step. `chips` swaps in the court or desk wording. */
+export function ResetSteps({ active, chips }: { active: number; chips?: string[] }) {
   return (
     <ol className={ui.numbered}>
       {steps.map((s, n) => (
         <li key={s.id} aria-current={n === active ? 'step' : undefined}>
           <b>{n + 1}</b>
           <div>
-            <strong>{s.label}</strong> · {s.chip}
+            <strong>{s.label}</strong> · {chips?.[n] ?? s.chip}
           </div>
         </li>
       ))}

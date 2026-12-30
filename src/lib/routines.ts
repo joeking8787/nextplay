@@ -35,7 +35,7 @@ export async function saveLockIn(
   await addReset(database);
 }
 
-/** Saves a Reflect: reps go to Giants faced (and Goliath reps), best rep to the journal. */
+/** Saves a Reflect: reps go to Giants faced (and Goliath reps), his lines to the journal. */
 export async function saveReflect(
   r: Pick<
     RoutineRow,
@@ -49,21 +49,30 @@ export async function saveReflect(
     | 'controllable'
   > & {
     bestRep?: string;
+    freeData?: string;
+    unchangedTruth?: string;
   },
   database: NextPlayDB = db,
 ): Promise<void> {
-  const { bestRep, ...row } = r;
+  const { bestRep, freeData, unchangedTruth, ...row } = r;
   await database.routines.add({ ...row, moment: 'reflect', createdAt: new Date().toISOString() });
   if (row.repsLogged && row.repsLogged > 0)
     await addGiants(row.repsLogged, { goliath: true }, database);
-  if (bestRep?.trim()) {
+  // The Journal shows only the text, so the two extra lines carry their own label.
+  const lines = [
+    { prompt: 'Best rep', label: '', text: bestRep, lionBear: true },
+    { prompt: 'Free data', label: 'Free data: ', text: freeData, lionBear: false },
+    { prompt: 'Truth', label: 'Truth: ', text: unchangedTruth, lionBear: false },
+  ];
+  for (const { prompt, label, text, lionBear } of lines) {
+    if (!text?.trim()) continue;
     const entry: Omit<JournalRow, 'id' | 'createdAt' | 'updatedAt'> = {
       dayKey: `reflect-${row.date}`,
       date: row.date,
       type: 'reflect',
-      prompt: 'Best rep',
-      text: bestRep.trim(),
-      lionBear: true,
+      prompt,
+      text: label + text.trim(),
+      lionBear,
     };
     await addEntry(entry, database);
   }

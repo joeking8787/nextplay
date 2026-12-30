@@ -3,10 +3,12 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
 import { BackButton } from '../components/Chrome';
+import { CueToggle } from '../components/CueToggle';
 import { SceneImg } from '../components/Scene';
 import ui from '../components/ui.module.css';
 import { config, moments } from '../content/load';
 import { BreathRing, StepNames, useBreath } from '../engine/steps/BreathRing';
+import { resetCueFor, type Cue } from '../lib/cues';
 import { sceneFor } from '../lib/scenes';
 
 const { steps } = config.resetCue;
@@ -16,8 +18,10 @@ export function Sos() {
   // His taps on Next play the reset once; left open after that, it loops (SPEC §5).
   const [played, setPlayed] = useState(false);
   const [active, setActive] = useBreath(played);
+  const [cue, setCue] = useState<Cue>('court'); // on this screen only, never saved
   const sos = moments.sos;
-  const step = steps[active];
+  const line =
+    cue === 'court' && steps[active]?.id === 'blow' ? sos.line : resetCueFor(cue).chips[active];
   const next = () => {
     setActive(active + 1);
     if (active + 1 === steps.length - 1) setPlayed(true);
@@ -35,7 +39,8 @@ export function Sos() {
         </div>
         <StepNames active={active} />
         <BreathRing active={active} />
-        <p className={`${ui.strong} ${ui.center}`}>{step?.id === 'blow' ? sos.line : step?.chip}</p>
+        <p className={`${ui.strong} ${ui.center}`}>{line}</p>
+        <CueToggle cue={cue} onChange={setCue} />
         <p className={`${ui.small} ${ui.center}`}>{sos.footer}</p>
         <div className={`${ui.footer} ${ui.footerStack}`}>
           {played ? (
